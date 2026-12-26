@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cineva — AI Short-Form Video Production & Analytics Studio</title>
+  <link rel="icon" type="image/png" href="./cineva-icon.png" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141417;
+      --border: rgba(212, 161, 94, 0.28);
+      --gold: #d4a15e;
+      --ivory: #f4f3ef;
+      --muted: #b0aea5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top center, #1e1810 0%, var(--bg) 56%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--gold); }
+    main {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+      flex: 1;
+    }
+    .hero { text-align: center; margin-bottom: 56px; }
+    .hero img {
+      width: 108px;
+      height: 108px;
+      border-radius: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 60px rgba(212, 161, 94, 0.22);
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .accent { color: var(--gold); }
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h2 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">
+      <img src="./cineva-icon.png" alt="Cineva logo" />
+      <span>CINEVA</span>
+    </a>
+    <nav>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./cineva-icon.png" alt="Cineva App Icon" />
+      <h1>Craft <span class="accent">Cinema-Grade</span> Short Videos &amp; Publish Safely</h1>
+      <p class="lead">
+        Cineva is a creator-focused video production studio for short-form commerce and storytelling
+        on TikTok. Compose vertical 9:16 videos, pass strict multimodal quality checks, publish
+        through official OAuth APIs, and review daily performance analytics to refine every episode.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Official API Publishing</h2>
+        <p>Connect your TikTok account via OAuth 2.0 PKCE to send verified drafts or approved posts using official TikTok Content Posting APIs.</p>
+      </article>
+      <article class="card">
+        <h2>Strict Quality Verification</h2>
+        <p>Every video passes resolution, audio loudness (-14 LUFS), safe-zone legibility, and visual quality gates before publishing.</p>
+      </article>
+      <article class="card">
+        <h2>Privacy-First Analytics</h2>
+        <p>Read-only video performance metrics are stored locally for the creator to track views, likes, comments, and shares over time.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Cineva Studio. All rights reserved.</div>
+    <div>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

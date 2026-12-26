@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting TikTok — Cineva Studio</title>
+  <link rel="icon" type="image/png" href="./cineva-icon.png" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141417;
+      --border: rgba(212, 161, 94, 0.35);
+      --gold: #d4a15e;
+      --ivory: #f4f3ef;
+      --muted: #b0aea5;
+      --err: #ef6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top center, #1e1810 0%, var(--bg) 60%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    img { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 18px; }
+    h1 { font-size: 1.4rem; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #0b0b0c;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .err { color: var(--err); }
+    .note { margin-top: 18px; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./cineva-icon.png" alt="Cineva logo" />
+    <h1 id="title">Completing TikTok Connection…</h1>
+    <p id="message">Redirecting securely back to your local Cineva Studio backend to finish the OAuth PKCE handshake.</p>
+    <a id="fallback-btn" class="btn" href="http://localhost:8000/api/auth/oauth/tiktok/callback" style="display:none;">
+      Complete Connection in Local Cineva
+    </a>
+    <p class="note">No authorization codes are stored on this page. It only forwards directly to <code>localhost:8000</code>.</p>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var error = params.get("error");
+      var errorDesc = params.get("error_description");
+      var titleEl = document.getElementById("title");
+      var msgEl = document.getElementById("message");
+      var btnEl = document.getElementById("fallback-btn");
+
+      if (error) {
+        titleEl.textContent = "Authorization Cancelled or Denied";
+        titleEl.className = "err";
+        msgEl.textContent = (errorDesc || error || "TikTok returned an authorization error.");
+        return;
+      }
+
+      var qs = window.location.search || "";
+      var localUrl = "http://localhost:8000/api/auth/oauth/tiktok/callback" + qs;
+      btnEl.href = localUrl;
+      btnEl.style.display = "inline-block";
+
+      if (params.get("code") && params.get("state")) {
+        window.location.replace(localUrl);
+      } else {
+        titleEl.textContent = "Ready for TikTok OAuth Callback";
+        msgEl.textContent = "Open this page via TikTok Login Kit from your local Cineva Studio app.";
+      }
+    })();
+  </script>
+</body>
+</html>
