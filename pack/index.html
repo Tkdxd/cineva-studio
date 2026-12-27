@@ -532,6 +532,75 @@
       padding: 32px 12px;
       font-size: 13px;
     }
+    .notif-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-link {
+      background: transparent;
+      border: 0;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .notif-card {
+      display: block;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .notif-card.unread {
+      border-color: rgba(229, 72, 77, 0.45);
+    }
+    .unread-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .notif-cta {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .tab-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+    }
+    .tab-badge.show { display: block; }
+    .setup-details > summary {
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setup-details > summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+    .setup-details[open] > summary::after { content: "−"; }
+    .setup-details[open] > summary { margin-bottom: 12px; }
 
     /* Frosted Obsidian Bottom Tab Bar */
     .tab-bar {
@@ -715,8 +784,55 @@
     </section>
 
     <section class="tab-panel" id="tab-notify">
-      <div class="info-card">
-        <h2>Thông báo trực tiếp trên iPhone</h2>
+      <div class="notif-hdr">
+        <div class="section-cap" style="margin:0;">Thông báo gần đây <span id="unreadCountLabel"></span></div>
+        <button class="btn-link" type="button" id="markAllReadBtn">Đánh dấu đã đọc</button>
+      </div>
+      <div id="notifyFeed">
+        <a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/EXPA02/" data-notif-id="pack_EXPA02_2026-12-28" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/EXPA02/">
+  <div class="card-head">
+    <span class="mono-id">28/12/2026</span>
+    <span class="status-tag ok">Video mới</span>
+  </div>
+  <div class="name">Video sẵn sàng · EXPA02 (21:00)</div>
+  <div class="sub">Thang Máy Tầng B2 Lúc 2 Giờ Sáng · JEV 0.8381 · khung 21:00 ngày 28/12/2026.</div>
+</a>
+<a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/#tab-metrics" data-notif-id="metrics_2026-12-27" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/#tab-metrics">
+  <div class="card-head">
+    <span class="mono-id">27/12/2026</span>
+    <span class="status-tag ">Số liệu</span>
+  </div>
+  <div class="name">Đồng bộ số liệu 22:30 (+121 views, +8 tim)</div>
+  <div class="sub">Top: Đi làm về trễ và bị Boss Mèo Xám duyệt đơn (69 views, 8 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.</div>
+</a>
+<a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/" data-notif-id="pack_EXPC01V5_2026-12-27" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">
+  <div class="card-head">
+    <span class="mono-id">27/12/2026</span>
+    <span class="status-tag ok">Video mới</span>
+  </div>
+  <div class="name">Video sẵn sàng · EXPC01V5 (19:45)</div>
+  <div class="sub">Matcha Uji Bọt Mịn Chuẩn Quán · JEV 0.8316 · khung 19:45 ngày 27/12/2026.</div>
+</a>
+<a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/" data-notif-id="pack_EXPA01V3_2026-12-27" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">
+  <div class="card-head">
+    <span class="mono-id">27/12/2026</span>
+    <span class="status-tag ok">Video mới</span>
+  </div>
+  <div class="name">Video sẵn sàng · EXPA01V3 (21:00)</div>
+  <div class="sub">Đơn Hàng 3 Giờ Sáng · JEV 0.8293 · khung 21:00 ngày 27/12/2026.</div>
+</a>
+<a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/" data-notif-id="pack_NEWS01V2_2026-12-27" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">
+  <div class="card-head">
+    <span class="mono-id">27/12/2026</span>
+    <span class="status-tag ok">Video mới</span>
+  </div>
+  <div class="name">Video sẵn sàng · NEWS01V2 (12:00)</div>
+  <div class="sub">Boss Mèo Xám Ánh Mắt Phán Xét · JEV 0.8336 · khung 12:00 ngày 27/12/2026.</div>
+</a>
+      </div>
+
+      <details class="info-card setup-details" id="pushSetupDetails">
+        <summary>Cài đặt thông báo đẩy &amp; Ghim iPhone</summary>
         <p>Thông báo đẩy thẳng từ icon <strong>Cineva Packs</strong>. Chạm vào là mở ngay trong app ghim.</p>
         <div class="diag-row">
           <span class="diag-dot" id="pwaModeDot"></span>
@@ -728,23 +844,21 @@
           <button id="copyPushBtn" class="act-secondary" type="button">Sao chép mã kích hoạt</button>
         </div>
         <p id="pushStatus" class="push-msg"></p>
-      </div>
-
-      <div class="info-card">
-        <h2>Ghim ứng dụng (iOS 16.4+)</h2>
-        <ol>
-          <li>Xóa icon cũ trên Màn hình chính nếu bạn đã ghim từ bản trước.</li>
-          <li>Mở trang này bằng <strong>Safari</strong>, chọn <strong>Chia sẻ</strong> rồi <strong>Thêm vào MH chính</strong>.</li>
-          <li>Mở icon <strong>Cineva Packs</strong> vừa ghim, vào mục <strong>Thông báo</strong> để kích hoạt.</li>
-        </ol>
-      </div>
-
-      <div class="info-card">
-        <details>
-          <summary>Kênh dự phòng (tùy chọn)</summary>
-          <p>Nếu chưa dùng Web Push trực tiếp, hệ thống vẫn hỗ trợ kênh dự phòng qua ứng dụng ngoài.</p>
-        </details>
-      </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <h2>Ghim ứng dụng (iOS 16.4+)</h2>
+          <ol>
+            <li>Xóa icon cũ trên Màn hình chính nếu bạn đã ghim từ bản trước.</li>
+            <li>Mở trang này bằng <strong>Safari</strong>, chọn <strong>Chia sẻ</strong> rồi <strong>Thêm vào MH chính</strong>.</li>
+            <li>Mở icon <strong>Cineva Packs</strong> vừa ghim, vào mục <strong>Thông báo</strong> để kích hoạt.</li>
+          </ol>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <details>
+            <summary>Kênh dự phòng (tùy chọn)</summary>
+            <p>Nếu chưa dùng Web Push trực tiếp, hệ thống vẫn hỗ trợ kênh dự phòng qua ứng dụng ngoài.</p>
+          </details>
+        </div>
+      </details>
     </section>
   </div>
 
@@ -762,6 +876,7 @@
       <span>Số liệu</span>
     </button>
     <button class="tab-btn" type="button" data-tab="tab-notify">
+      <span class="tab-badge" id="notifyBadge"></span>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Thông báo</span>
     </button>
@@ -769,11 +884,14 @@
 
   <script>
     const KEY_PREFIX = "cineva_posted_";
+    const NOTIF_READ_KEY = "cineva_notif_read_v1";
     const VAPID_PUBLIC_KEY = "BPOsphh_lttM3hxVtpMbl4fw20uJsN8iFJ98R8vyLZhyvbT9RQw78JDEPWgmGojpO6e43VCRuHWsUMneZeI6NRM";
     const INITIAL_PACKS = [{"product_id": "EXPA02", "product_name": "Thang Máy Tầng B2 Lúc 2 Giờ Sáng", "slug": "thang-may-tang-b2-2h-sang", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8381, "size_mb": 37.69, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/thang-may-tang-b2-2h-sang_viral_final.mp4", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-27T18:33:10+00:00", "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPC01V5", "product_name": "Matcha Uji Bọt Mịn Chuẩn Quán", "slug": "matcha-uji-zen-clean", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8316, "size_mb": 6.39, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:40:18+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "EXPA01V3", "product_name": "Đơn Hàng 3 Giờ Sáng", "slug": "don-hang-3h-sang-v3", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8293, "size_mb": 22.41, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:11:02+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "NEWS01V2", "product_name": "Boss Mèo Xám Ánh Mắt Phán Xét", "slug": "boss-meo-xam-hot-news", "slot_vn": "12:00", "pillar": "pillar_b_pet_cat_boss_fast_cut", "jev_score": 0.8336, "size_mb": 28.59, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:06:22+00:00", "schedule_date_dmy": "27/12/2026"}];
+    const INITIAL_NOTIFICATIONS = [{"id": "pack_EXPA02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPA02 (21:00)", "message": "Thang Máy Tầng B2 Lúc 2 Giờ Sáng · JEV 0.8381 · khung 21:00 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "date_vn": "2026-12-28", "created_at": "2026-12-27T18:33:10+00:00"}, {"id": "metrics_2026-12-27", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+121 views, +8 tim)", "message": "Top: Đi làm về trễ và bị Boss Mèo Xám duyệt đơn (69 views, 8 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-27", "created_at": "2026-12-27T15:30:32+00:00"}, {"id": "pack_EXPC01V5_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPC01V5 (19:45)", "message": "Matcha Uji Bọt Mịn Chuẩn Quán · JEV 0.8316 · khung 19:45 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:40:18+00:00"}, {"id": "pack_EXPA01V3_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPA01V3 (21:00)", "message": "Đơn Hàng 3 Giờ Sáng · JEV 0.8293 · khung 21:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:11:02+00:00"}, {"id": "pack_NEWS01V2_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · NEWS01V2 (12:00)", "message": "Boss Mèo Xám Ánh Mắt Phán Xét · JEV 0.8336 · khung 12:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:06:22+00:00"}];
     const BASE_URL = "https://tkdxd.github.io/cineva-studio";
     const DAILY_SLOTS = [{"slot": "12:00", "label": "Pillar B · Boss Mèo Xám", "mood": "playful_pizzicato"}, {"slot": "19:45", "label": "Pillar C · Commercial Matcha VFX", "mood": "zen_koto_asmr"}, {"slot": "21:00", "label": "Pillar A · Horror Twist 3h Sáng", "mood": "suspense_pulse"}];
     const VN_WEEKDAYS = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    let allNotifications = INITIAL_NOTIFICATIONS.slice();
     let currentFilter = "all";
     let metricsLoaded = false;
 
@@ -1057,6 +1175,124 @@
       });
     }
 
+    function getReadNotifSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(NOTIF_READ_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch (_e) {
+        return new Set();
+      }
+    }
+
+    function saveReadNotifSet(readSet) {
+      try {
+        localStorage.setItem(NOTIF_READ_KEY, JSON.stringify(Array.from(readSet).slice(-120)));
+      } catch (_e) {}
+    }
+
+    function formatVnTimeDate(isoStr, fallbackYmd) {
+      if (isoStr) {
+        const dt = new Date(isoStr);
+        if (!isNaN(dt.getTime())) {
+          const tPart = new Intl.DateTimeFormat("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(dt);
+          const dPart = formatDmy(getVnYmd(dt));
+          return tPart + " · " + dPart;
+        }
+      }
+      return formatDmy(fallbackYmd || getVnYmd(new Date()));
+    }
+
+    function mergePackFallbacksIntoNotifications(list) {
+      const seen = new Set(list.map(function(x) { return String(x.id || ""); }));
+      const merged = list.slice();
+      allPacks.forEach(function(p) {
+        const pid = String(p.product_id || "");
+        if (!pid) return;
+        const d = packDateVn(p);
+        const nid = "pack_" + pid + "_" + d;
+        if (seen.has(nid)) return;
+        seen.add(nid);
+        const slot = String(p.slot_vn || "");
+        const jevS = (typeof p.jev_score === "number") ? p.jev_score.toFixed(4) : "N/A";
+        merged.push({
+          id: nid,
+          kind: "video_ready",
+          title: "Video sẵn sàng · " + pid + (slot ? (" (" + slot + ")") : ""),
+          message: String(p.product_name || pid) + " · JEV " + jevS + " · khung " + slot + " ngày " + formatDmy(d) + ".",
+          url: String(p.public_pack_url || (BASE_URL + "/pack/" + pid + "/")),
+          date_vn: d,
+          created_at: String(p.published_at || ""),
+        });
+      });
+      merged.sort(function(a, b) {
+        return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+      });
+      return merged;
+    }
+
+    function renderNotifications() {
+      const feedEl = document.getElementById("notifyFeed");
+      const badgeEl = document.getElementById("notifyBadge");
+      const countEl = document.getElementById("unreadCountLabel");
+      const items = mergePackFallbacksIntoNotifications(allNotifications);
+      const readSet = getReadNotifSet();
+      const unreadCount = items.reduce(function(acc, n) {
+        return acc + (readSet.has(String(n.id || "")) ? 0 : 1);
+      }, 0);
+      if (badgeEl) badgeEl.classList.toggle("show", unreadCount > 0);
+      if (countEl) countEl.textContent = unreadCount > 0 ? ("(" + unreadCount + " mới)") : "";
+      if (!feedEl) return;
+      if (items.length === 0) {
+        feedEl.innerHTML = '<div class="empty">Chưa có thông báo nào. Khi có video mới hoặc đồng bộ số liệu 22:30 sẽ hiện tại đây.</div>';
+        return;
+      }
+      feedEl.innerHTML = items.map(function(n) {
+        const nid = String(n.id || "");
+        const unread = !readSet.has(nid);
+        const kind = String(n.kind || "system");
+        const tagLbl = kind === "video_ready" ? "Video mới" : (kind === "metrics_sync" ? "Số liệu" : "Hệ thống");
+        const tagCls = kind === "video_ready" ? "ok" : (kind === "metrics_sync" ? "" : "warn");
+        const url = String(n.url || (BASE_URL + "/pack/"));
+        const tsLabel = formatVnTimeDate(n.created_at, n.date_vn);
+        const cta = kind === "metrics_sync" ? "Xem số liệu →" : "Mở gói đăng →";
+        return (
+          '<a class="slate-card notif-card' + (unread ? ' unread' : '') + '" href="' + esc(url) + '" data-notif-id="' + esc(nid) + '" data-notif-url="' + esc(url) + '">' +
+            '<div class="card-head">' +
+              '<span class="mono-id">' + (unread ? '<span class="unread-dot"></span>' : '') + esc(tsLabel) + '</span>' +
+              '<span class="status-tag ' + tagCls + '">' + esc(tagLbl) + '</span>' +
+            '</div>' +
+            '<div class="name">' + esc(n.title || "Thông báo Cineva") + '</div>' +
+            '<div class="sub">' + esc(n.message || "") + '</div>' +
+            '<div class="notif-cta">' + esc(cta) + '</div>' +
+          '</a>'
+        );
+      }).join("");
+    }
+
+    async function refreshNotificationsFromServer() {
+      try {
+        const resp = await fetch("./notifications.json?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) return;
+        const fresh = await resp.json();
+        if (Array.isArray(fresh)) {
+          allNotifications = fresh;
+          renderNotifications();
+        }
+      } catch (_e) {}
+    }
+
+    function syncPushSetupDisclosure() {
+      const el = document.getElementById("pushSetupDetails");
+      if (!el) return;
+      const granted = (typeof Notification !== "undefined") && Notification.permission === "granted";
+      el.open = !granted;
+    }
+
     function switchTab(tabId) {
       const aliases = { "metrics": "tab-metrics", "notify": "tab-notify", "schedule": "tab-schedule", "products": "tab-products" };
       const resolved = aliases[tabId] || tabId;
@@ -1064,6 +1300,7 @@
       document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === resolved); });
       if (history.replaceState) history.replaceState(null, "", "#" + resolved);
       if (resolved === "tab-metrics" && !metricsLoaded) loadMetrics();
+      if (resolved === "tab-notify") refreshNotificationsFromServer();
     }
 
     async function loadMetrics() {
@@ -1243,7 +1480,32 @@
       });
     });
 
+    document.getElementById("markAllReadBtn").addEventListener("click", function() {
+      const readSet = getReadNotifSet();
+      mergePackFallbacksIntoNotifications(allNotifications).forEach(function(n) {
+        if (n.id) readSet.add(String(n.id));
+      });
+      saveReadNotifSet(readSet);
+      renderNotifications();
+    });
+
     document.addEventListener("click", function(ev) {
+      const notifCard = ev.target.closest(".notif-card[data-notif-id]");
+      if (notifCard) {
+        const nid = notifCard.getAttribute("data-notif-id");
+        const nurl = notifCard.getAttribute("data-notif-url") || "";
+        const readSet = getReadNotifSet();
+        if (nid) {
+          readSet.add(nid);
+          saveReadNotifSet(readSet);
+          renderNotifications();
+        }
+        if (nurl.indexOf("#tab-metrics") !== -1) {
+          ev.preventDefault();
+          switchTab("tab-metrics");
+        }
+        return;
+      }
       const dateBtn = ev.target.closest(".date-pill[data-date]");
       if (dateBtn) {
         selectedDate = dateBtn.getAttribute("data-date");
@@ -1260,14 +1522,17 @@
 
     initServiceWorker();
     updatePushDiagnostics();
+    syncPushSetupDisclosure();
     renderScheduleForDate(selectedDate);
     renderProductsGrouped();
+    renderNotifications();
     const initHash = (window.location.hash || "").replace("#", "");
     if (["tab-schedule", "tab-products", "tab-metrics", "tab-notify", "schedule", "products", "metrics", "notify"].includes(initHash)) {
       switchTab(initHash);
     }
     syncPostedUI();
     refreshPacksFromServer();
+    refreshNotificationsFromServer();
   </script>
 </body>
 </html>

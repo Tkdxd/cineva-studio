@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pack_EXPA02_2026-12-28",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · EXPA02 (21:00)",
+    "message": "Thang Máy Tầng B2 Lúc 2 Giờ Sáng · JEV 0.8381 · khung 21:00 ngày 28/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/",
+    "date_vn": "2026-12-28",
+    "created_at": "2026-12-27T18:33:10+00:00"
+  },
+  {
+    "id": "metrics_2026-12-27",
+    "kind": "metrics_sync",
+    "title": "Đồng bộ số liệu 22:30 (+121 views, +8 tim)",
+    "message": "Top: Đi làm về trễ và bị Boss Mèo Xám duyệt đơn (69 views, 8 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
+    "date_vn": "2026-12-27",
+    "created_at": "2026-12-27T15:30:32+00:00"
+  },
+  {
+    "id": "pack_EXPC01V5_2026-12-27",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · EXPC01V5 (19:45)",
+    "message": "Matcha Uji Bọt Mịn Chuẩn Quán · JEV 0.8316 · khung 19:45 ngày 27/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/",
+    "date_vn": "2026-12-27",
+    "created_at": "2026-12-27T04:40:18+00:00"
+  },
+  {
+    "id": "pack_EXPA01V3_2026-12-27",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · EXPA01V3 (21:00)",
+    "message": "Đơn Hàng 3 Giờ Sáng · JEV 0.8293 · khung 21:00 ngày 27/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/",
+    "date_vn": "2026-12-27",
+    "created_at": "2026-12-27T04:11:02+00:00"
+  },
+  {
+    "id": "pack_NEWS01V2_2026-12-27",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · NEWS01V2 (12:00)",
+    "message": "Boss Mèo Xám Ánh Mắt Phán Xét · JEV 0.8336 · khung 12:00 ngày 27/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/",
+    "date_vn": "2026-12-27",
+    "created_at": "2026-12-27T04:06:22+00:00"
+  }
+]
