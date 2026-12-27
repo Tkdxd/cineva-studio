@@ -95,6 +95,56 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .hdr-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .date-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+    .date-strip::-webkit-scrollbar { display: none; }
+    .date-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .date-pill.active {
+      background: var(--ink);
+      color: #0B0B0C;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .day-note {
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .date-group { margin-bottom: 14px; }
+    .date-group-hdr { margin-top: 4px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -533,62 +583,56 @@
       <div>
         <div class="wordmark"><span class="rec-dot"></span><span>CINEVA STUDIO</span></div>
         <h1>Production <em>Desk</em></h1>
+        <div class="hdr-date" id="hdrDate">Hôm nay · Thứ 2, 28/12/2026</div>
       </div>
-      <div class="counter" id="readyCount">3/3 sẵn sàng</div>
+      <div class="counter" id="readyCount">0/3 sẵn sàng</div>
     </header>
 
     <section class="tab-panel active" id="tab-schedule">
-      <div class="rail">
-        <div class="tc-row" data-pid="NEWS01V2">
-  <div class="tc-col"><span class="tc-time">12:00</span><span class="tc-dot ok"></span></div>
-  <div class="slate-card">
+      <div class="date-strip" id="dateStrip" role="tablist" aria-label="Chọn ngày">
+        <button class="date-pill active" type="button" role="tab" data-date="2026-12-28">Hôm nay · 28/12/2026</button>
+<button class="date-pill" type="button" role="tab" data-date="2026-12-27">Hôm qua · 27/12/2026 (3/3)</button>
+      </div>
+      <div class="day-note" id="dayNote">Chưa có video nào cho ngày 28/12/2026 — lịch 07:30 sáng sẽ tự động dựng. Chạm ngày khác phía trên để xem lại video đã tạo.</div>
+      <div class="rail" id="scheduleRail">
+        <div class="tc-row">
+  <div class="tc-col"><span class="tc-time dim">12:00</span><span class="tc-dot warn"></span></div>
+  <div class="slate-card pending">
     <div class="card-head">
-      <span class="mono-id">NEWS01V2</span>
-      <span class="status-tag ok">Sẵn sàng</span>
+      <span class="mono-id">28/12/2026 · CHỜ DUYỆT</span>
+      <span class="status-tag warn">QA ≥ 0.80</span>
     </div>
-    <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
-    <div class="sub">Pillar B · Boss Mèo Xám · playful_pizzicato · JEV 0.8336</div>
-    <div class="card-actions">
-      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">Mở gói đăng</a>
-      <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">Đã hẹn lịch</button>
-    </div>
+    <div class="name">Pillar B · Boss Mèo Xám</div>
+    <div class="sub">Âm thanh: playful_pizzicato · Chờ lịch 07:30 tự dựng &amp; vượt QA ≥ 0.80.</div>
   </div>
 </div>
-<div class="tc-row" data-pid="EXPC01V5">
-  <div class="tc-col"><span class="tc-time">19:45</span><span class="tc-dot ok"></span></div>
-  <div class="slate-card">
+<div class="tc-row">
+  <div class="tc-col"><span class="tc-time dim">19:45</span><span class="tc-dot warn"></span></div>
+  <div class="slate-card pending">
     <div class="card-head">
-      <span class="mono-id">EXPC01V5</span>
-      <span class="status-tag ok">Sẵn sàng</span>
+      <span class="mono-id">28/12/2026 · CHỜ DUYỆT</span>
+      <span class="status-tag warn">QA ≥ 0.80</span>
     </div>
-    <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
-    <div class="sub">Pillar C · Commercial Matcha VFX · zen_koto_asmr · JEV 0.8316</div>
-    <div class="card-actions">
-      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">Mở gói đăng</a>
-      <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">Đã hẹn lịch</button>
-    </div>
+    <div class="name">Pillar C · Commercial Matcha VFX</div>
+    <div class="sub">Âm thanh: zen_koto_asmr · Chờ lịch 07:30 tự dựng &amp; vượt QA ≥ 0.80.</div>
   </div>
 </div>
-<div class="tc-row" data-pid="EXPA01V3">
-  <div class="tc-col"><span class="tc-time">21:00</span><span class="tc-dot ok"></span></div>
-  <div class="slate-card">
+<div class="tc-row">
+  <div class="tc-col"><span class="tc-time dim">21:00</span><span class="tc-dot warn"></span></div>
+  <div class="slate-card pending">
     <div class="card-head">
-      <span class="mono-id">EXPA01V3</span>
-      <span class="status-tag ok">Sẵn sàng</span>
+      <span class="mono-id">28/12/2026 · CHỜ DUYỆT</span>
+      <span class="status-tag warn">QA ≥ 0.80</span>
     </div>
-    <div class="name">Đơn Hàng 3 Giờ Sáng</div>
-    <div class="sub">Pillar A · Horror Twist 3h Sáng · suspense_pulse · JEV 0.8293</div>
-    <div class="card-actions">
-      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">Mở gói đăng</a>
-      <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">Đã hẹn lịch</button>
-    </div>
+    <div class="name">Pillar A · Horror Twist 3h Sáng</div>
+    <div class="sub">Âm thanh: suspense_pulse · Chờ lịch 07:30 tự dựng &amp; vượt QA ≥ 0.80.</div>
   </div>
 </div>
 <div class="tc-row">
   <div class="tc-col"><span class="tc-time dim">22:30</span><span class="tc-dot auto"></span></div>
   <div class="slate-card sync">
     <div class="card-head">
-      <span class="mono-id">AUTO SYNC</span>
+      <span class="mono-id">28/12/2026 · AUTO SYNC</span>
       <span class="status-tag">Hằng ngày</span>
     </div>
     <div class="name">Đồng bộ số liệu TikTok</div>
@@ -605,9 +649,11 @@
         <button class="filter-pill" type="button" data-filter="posted">Đã hẹn</button>
       </div>
       <div id="productsList">
-        <div class="prod-card slate-card" data-pid="EXPC01V5">
+        <div class="date-group" data-group-date="2026-12-27">
+  <div class="section-cap date-group-hdr">Hôm qua · 27/12/2026</div>
+  <div class="prod-card slate-card" data-pid="EXPC01V5" data-date="2026-12-27">
   <div class="card-head">
-    <span class="mono-id">19:45 VN · EXPC01V5</span>
+    <span class="mono-id">27/12/2026 · 19:45 VN · EXPC01V5</span>
     <span class="status-tag">JEV 0.8316</span>
   </div>
   <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
@@ -616,10 +662,9 @@
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">Đã hẹn lịch</button>
   </div>
-</div>
-<div class="prod-card slate-card" data-pid="EXPA01V3">
+</div><div class="prod-card slate-card" data-pid="EXPA01V3" data-date="2026-12-27">
   <div class="card-head">
-    <span class="mono-id">21:00 VN · EXPA01V3</span>
+    <span class="mono-id">27/12/2026 · 21:00 VN · EXPA01V3</span>
     <span class="status-tag">JEV 0.8293</span>
   </div>
   <div class="name">Đơn Hàng 3 Giờ Sáng</div>
@@ -628,10 +673,9 @@
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">Đã hẹn lịch</button>
   </div>
-</div>
-<div class="prod-card slate-card" data-pid="NEWS01V2">
+</div><div class="prod-card slate-card" data-pid="NEWS01V2" data-date="2026-12-27">
   <div class="card-head">
-    <span class="mono-id">12:00 VN · NEWS01V2</span>
+    <span class="mono-id">27/12/2026 · 12:00 VN · NEWS01V2</span>
     <span class="status-tag">JEV 0.8336</span>
   </div>
   <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
@@ -640,6 +684,7 @@
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">Đã hẹn lịch</button>
   </div>
+</div>
 </div>
       </div>
     </section>
@@ -706,8 +751,247 @@
   <script>
     const KEY_PREFIX = "cineva_posted_";
     const VAPID_PUBLIC_KEY = "BPOsphh_lttM3hxVtpMbl4fw20uJsN8iFJ98R8vyLZhyvbT9RQw78JDEPWgmGojpO6e43VCRuHWsUMneZeI6NRM";
+    const INITIAL_PACKS = [{"product_id": "EXPC01V5", "product_name": "Matcha Uji Bọt Mịn Chuẩn Quán", "slug": "matcha-uji-zen-clean", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8316, "size_mb": 6.39, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:40:18+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "EXPA01V3", "product_name": "Đơn Hàng 3 Giờ Sáng", "slug": "don-hang-3h-sang-v3", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8293, "size_mb": 22.41, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:11:02+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "NEWS01V2", "product_name": "Boss Mèo Xám Ánh Mắt Phán Xét", "slug": "boss-meo-xam-hot-news", "slot_vn": "12:00", "pillar": "pillar_b_pet_cat_boss_fast_cut", "jev_score": 0.8336, "size_mb": 28.59, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:06:22+00:00", "schedule_date_dmy": "27/12/2026"}];
+    const BASE_URL = "https://tkdxd.github.io/cineva-studio";
+    const DAILY_SLOTS = [{"slot": "12:00", "label": "Pillar B · Boss Mèo Xám", "mood": "playful_pizzicato"}, {"slot": "19:45", "label": "Pillar C · Commercial Matcha VFX", "mood": "zen_koto_asmr"}, {"slot": "21:00", "label": "Pillar A · Horror Twist 3h Sáng", "mood": "suspense_pulse"}];
+    const VN_WEEKDAYS = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
     let currentFilter = "all";
     let metricsLoaded = false;
+
+    function getVnYmd(dateObj) {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(dateObj || new Date());
+    }
+
+    function shiftYmd(ymd, deltaDays) {
+      const parts = String(ymd).split("-").map(Number);
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + deltaDays));
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(dt.getUTCDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+
+    function formatDmy(ymd) {
+      const parts = String(ymd || "").split("-");
+      if (parts.length !== 3) return String(ymd || "");
+      return parts[2] + "/" + parts[1] + "/" + parts[0];
+    }
+
+    function formatVnFull(ymd) {
+      const parts = String(ymd || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return String(ymd || "");
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      return VN_WEEKDAYS[dt.getUTCDay()] + ", " + formatDmy(ymd);
+    }
+
+    function packDateVn(p) {
+      const s = String((p && p.schedule_date_vn) || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const pub = String((p && p.published_at) || "").trim();
+      if (pub) {
+        const dt = new Date(pub);
+        if (!isNaN(dt.getTime())) return getVnYmd(dt);
+      }
+      return getVnYmd(new Date());
+    }
+
+    let allPacks = INITIAL_PACKS.slice();
+    let selectedDate = getVnYmd(new Date());
+
+    function getDayLabel(ymd, todayYmd, yesterdayYmd, count, includeCount) {
+      const dmy = formatDmy(ymd);
+      if (ymd === todayYmd) return includeCount ? ("Hôm nay · " + dmy + " (" + count + "/3)") : ("Hôm nay · " + dmy);
+      if (ymd === yesterdayYmd) return includeCount ? ("Hôm qua · " + dmy + " (" + count + "/3)") : ("Hôm qua · " + dmy);
+      return includeCount ? (dmy + " (" + count + "/3)") : formatVnFull(ymd);
+    }
+
+    function buildByDateSlot(packs) {
+      const sorted = packs.slice().sort(function(a, b) {
+        const dc = packDateVn(b).localeCompare(packDateVn(a));
+        if (dc !== 0) return dc;
+        return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+      });
+      const byDateSlot = {};
+      sorted.forEach(function(p) {
+        const d = packDateVn(p);
+        const sl = String(p.slot_vn || "").trim();
+        if (!d || !sl) return;
+        if (!byDateSlot[d]) byDateSlot[d] = {};
+        if (!byDateSlot[d][sl]) byDateSlot[d][sl] = p;
+      });
+      return { sorted: sorted, byDateSlot: byDateSlot };
+    }
+
+    function renderScheduleForDate(ymd) {
+      const todayYmd = getVnYmd(new Date());
+      const yesterdayYmd = shiftYmd(todayYmd, -1);
+      const indexed = buildByDateSlot(allPacks);
+      const byDateSlot = indexed.byDateSlot;
+      const dateSet = new Set([todayYmd, ymd]);
+      indexed.sorted.forEach(function(p) { dateSet.add(packDateVn(p)); });
+      const allDates = [todayYmd].concat(
+        Array.from(dateSet).filter(function(d) { return d !== todayYmd; }).sort(function(a, b) { return b.localeCompare(a); })
+      );
+
+      const stripEl = document.getElementById("dateStrip");
+      if (stripEl) {
+        stripEl.innerHTML = allDates.map(function(d) {
+          const bucket = byDateSlot[d] || {};
+          const cnt = DAILY_SLOTS.reduce(function(acc, item) { return acc + (bucket[item.slot] ? 1 : 0); }, 0);
+          const lbl = d === todayYmd
+            ? ("Hôm nay · " + formatDmy(d) + (cnt > 0 ? " (" + cnt + "/3)" : ""))
+            : getDayLabel(d, todayYmd, yesterdayYmd, cnt, true);
+          return '<button class="date-pill' + (d === ymd ? ' active' : '') + '" type="button" role="tab" data-date="' + esc(d) + '">' + esc(lbl) + '</button>';
+        }).join("");
+      }
+
+      const selBucket = byDateSlot[ymd] || {};
+      const readyCnt = DAILY_SLOTS.reduce(function(acc, item) { return acc + (selBucket[item.slot] ? 1 : 0); }, 0);
+      const dmy = formatDmy(ymd);
+
+      const hdrDateEl = document.getElementById("hdrDate");
+      if (hdrDateEl) {
+        const prefix = ymd === todayYmd ? "Hôm nay · " : (ymd === yesterdayYmd ? "Hôm qua · " : "Lịch ngày · ");
+        hdrDateEl.textContent = prefix + formatVnFull(ymd);
+      }
+      const readyEl = document.getElementById("readyCount");
+      if (readyEl) readyEl.textContent = readyCnt + "/3 sẵn sàng";
+
+      const noteEl = document.getElementById("dayNote");
+      if (noteEl) {
+        if (readyCnt === 0) {
+          noteEl.style.display = "";
+          noteEl.textContent = ymd === todayYmd
+            ? ("Chưa có video nào cho ngày " + dmy + " — lịch 07:30 sáng sẽ tự động dựng. Chạm ngày khác phía trên để xem lại video đã tạo.")
+            : ("Không có video nào được ghi nhận cho ngày " + dmy + ".");
+        } else {
+          noteEl.style.display = "none";
+        }
+      }
+
+      const railEl = document.getElementById("scheduleRail");
+      if (railEl) {
+        const cards = DAILY_SLOTS.map(function(item) {
+          const m = selBucket[item.slot];
+          if (m) {
+            const pid = String(m.product_id || "");
+            const name = String(m.product_name || pid);
+            const jevS = (typeof m.jev_score === "number") ? m.jev_score.toFixed(4) : "N/A";
+            const packUrl = String(m.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
+            return (
+              '<div class="tc-row" data-pid="' + esc(pid) + '">' +
+                '<div class="tc-col"><span class="tc-time">' + esc(item.slot) + '</span><span class="tc-dot ok"></span></div>' +
+                '<div class="slate-card">' +
+                  '<div class="card-head">' +
+                    '<span class="mono-id">' + esc(dmy) + ' · ' + esc(pid) + '</span>' +
+                    '<span class="status-tag ok">Sẵn sàng</span>' +
+                  '</div>' +
+                  '<div class="name">' + esc(name) + '</div>' +
+                  '<div class="sub">' + esc(item.label) + ' · ' + esc(item.mood) + ' · JEV ' + esc(jevS) + '</div>' +
+                  '<div class="card-actions">' +
+                    '<a class="act-primary" href="' + esc(packUrl) + '">Mở gói đăng</a>' +
+                    '<button class="act-toggle" type="button" data-toggle-pid="' + esc(pid) + '">Đã hẹn lịch</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+          return (
+            '<div class="tc-row">' +
+              '<div class="tc-col"><span class="tc-time dim">' + esc(item.slot) + '</span><span class="tc-dot warn"></span></div>' +
+              '<div class="slate-card pending">' +
+                '<div class="card-head">' +
+                  '<span class="mono-id">' + esc(dmy) + ' · CHỜ DUYỆT</span>' +
+                  '<span class="status-tag warn">QA ≥ 0.80</span>' +
+                '</div>' +
+                '<div class="name">' + esc(item.label) + '</div>' +
+                '<div class="sub">Âm thanh: ' + esc(item.mood) + ' · Chờ lịch 07:30 tự dựng &amp; vượt QA ≥ 0.80.</div>' +
+              '</div>' +
+            '</div>'
+          );
+        });
+        cards.push(
+          '<div class="tc-row">' +
+            '<div class="tc-col"><span class="tc-time dim">22:30</span><span class="tc-dot auto"></span></div>' +
+            '<div class="slate-card sync">' +
+              '<div class="card-head">' +
+                '<span class="mono-id">' + esc(dmy) + ' · AUTO SYNC</span>' +
+                '<span class="status-tag">Hằng ngày</span>' +
+              '</div>' +
+              '<div class="name">Đồng bộ số liệu TikTok</div>' +
+              '<div class="sub">Cập nhật tăng trưởng 24h và sinh toa thuốc sáng hôm sau.</div>' +
+            '</div>' +
+          '</div>'
+        );
+        railEl.innerHTML = cards.join("");
+      }
+    }
+
+    function renderProductsGrouped() {
+      const listEl = document.getElementById("productsList");
+      if (!listEl) return;
+      const todayYmd = getVnYmd(new Date());
+      const yesterdayYmd = shiftYmd(todayYmd, -1);
+      const indexed = buildByDateSlot(allPacks);
+      if (indexed.sorted.length === 0) {
+        listEl.innerHTML = '<div class="empty">Chưa có sản phẩm nào đạt chuẩn QA ≥ 0.80.</div>';
+        return;
+      }
+      const groups = {};
+      indexed.sorted.forEach(function(p) {
+        const d = packDateVn(p);
+        if (!groups[d]) groups[d] = [];
+        groups[d].push(p);
+      });
+      const htmlGroups = Object.keys(groups).sort(function(a, b) { return b.localeCompare(a); }).map(function(d) {
+        const dmy = formatDmy(d);
+        const grpLabel = getDayLabel(d, todayYmd, yesterdayYmd, groups[d].length, false);
+        const cards = groups[d].map(function(p) {
+          const pid = String(p.product_id || "");
+          const name = String(p.product_name || pid);
+          const slot = String(p.slot_vn || "");
+          const pillar = String(p.pillar || "");
+          const sizeMb = Number(p.size_mb || 0).toFixed(1);
+          const jevS = (typeof p.jev_score === "number") ? p.jev_score.toFixed(4) : "N/A";
+          const packUrl = String(p.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
+          return (
+            '<div class="prod-card slate-card" data-pid="' + esc(pid) + '" data-date="' + esc(d) + '">' +
+              '<div class="card-head">' +
+                '<span class="mono-id">' + esc(dmy) + ' · ' + esc(slot) + ' VN · ' + esc(pid) + '</span>' +
+                '<span class="status-tag">JEV ' + esc(jevS) + '</span>' +
+              '</div>' +
+              '<div class="name">' + esc(name) + '</div>' +
+              '<div class="sub">' + esc(pillar) + ' · ' + esc(sizeMb) + ' MB</div>' +
+              '<div class="card-actions">' +
+                '<a class="act-primary" href="' + esc(packUrl) + '">Lưu Ảnh &amp; Copy</a>' +
+                '<button class="act-toggle" type="button" data-toggle-pid="' + esc(pid) + '">Đã hẹn lịch</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+        return '<div class="date-group" data-group-date="' + esc(d) + '"><div class="section-cap date-group-hdr">' + esc(grpLabel) + '</div>' + cards + '</div>';
+      }).join("");
+      listEl.innerHTML = htmlGroups;
+    }
+
+    async function refreshPacksFromServer() {
+      try {
+        const resp = await fetch("./packs.json?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) return;
+        const fresh = await resp.json();
+        if (Array.isArray(fresh)) {
+          allPacks = fresh;
+          renderScheduleForDate(selectedDate);
+          renderProductsGrouped();
+          syncPostedUI();
+        }
+      } catch (_e) {}
+    }
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
@@ -745,6 +1029,12 @@
         const done = isPosted(card.getAttribute("data-pid"));
         const show = currentFilter === "all" || (currentFilter === "posted" && done) || (currentFilter === "pending" && !done);
         card.style.display = show ? "" : "none";
+      });
+      document.querySelectorAll("#productsList .date-group").forEach(function(grp) {
+        const hasVisible = Array.from(grp.querySelectorAll(".prod-card")).some(function(c) {
+          return c.style.display !== "none";
+        });
+        grp.style.display = hasVisible ? "" : "none";
       });
     }
 
@@ -935,6 +1225,13 @@
     });
 
     document.addEventListener("click", function(ev) {
+      const dateBtn = ev.target.closest(".date-pill[data-date]");
+      if (dateBtn) {
+        selectedDate = dateBtn.getAttribute("data-date");
+        renderScheduleForDate(selectedDate);
+        syncPostedUI();
+        return;
+      }
       const btn = ev.target.closest("[data-toggle-pid]");
       if (!btn) return;
       const pid = btn.getAttribute("data-toggle-pid");
@@ -944,11 +1241,14 @@
 
     initServiceWorker();
     updatePushDiagnostics();
+    renderScheduleForDate(selectedDate);
+    renderProductsGrouped();
     const initHash = (window.location.hash || "").replace("#", "");
     if (["tab-schedule", "tab-products", "tab-metrics", "tab-notify", "schedule", "products", "metrics", "notify"].includes(initHash)) {
       switchTab(initHash);
     }
     syncPostedUI();
+    refreshPacksFromServer();
   </script>
 </body>
 </html>
