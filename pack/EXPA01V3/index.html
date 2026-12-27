@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>EXPA01V3 · Hẹn 21:00 VN · Cineva 1-Click</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #f5f7fb;
+      --muted: #a6b0c3;
+      --accent: #fe2c55;
+      --teal: #25f4ee;
+      --ok: #22c55e;
+      --gold: #f5c542;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(254,44,85,0.20), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(37,244,238,0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .hub-link { color: var(--teal); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .brand { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+    .badge-slot { color: #091016; background: var(--teal); border-color: transparent; }
+    .badge-jev { color: #191202; background: var(--gold); border-color: transparent; }
+    h1 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; word-break: break-word; }
+    .vid-preview {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 14px;
+      background: #050608;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .preview {
+      background: rgba(0,0,0,0.34);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform .12s ease, opacity .12s ease, box-shadow .2s ease;
+    }
+    .btn:active { transform: scale(0.985); opacity: 0.92; }
+    .btn-hero {
+      background: linear-gradient(135deg, #fe2c55, #ff5d38);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(254,44,85,0.38);
+      margin-bottom: 10px;
+    }
+    .btn-hero.loading {
+      opacity: 0.88;
+    }
+    .btn-studio {
+      background: #ffffff;
+      color: #0b0d12;
+      margin-bottom: 12px;
+    }
+    .btn-studio.pulse {
+      box-shadow: 0 0 0 3px rgba(37,244,238,0.65), 0 10px 26px rgba(37,244,238,0.28);
+      animation: pulseGlow 1.3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(37,244,238,0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(37,244,238,0.25); }
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .btn-sec {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 10px;
+      border-radius: 14px;
+    }
+    .toast {
+      display: none;
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(34,197,94,0.16);
+      border: 1px solid rgba(34,197,94,0.45);
+      color: #b7f7cd;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+    .tip {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 4px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .tip strong { color: #e2e8f0; }
+    body { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+    .tab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(11,13,18,0.88);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-decoration: none;
+      color: #9aa5b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 12px;
+    }
+    .tab-item span.ico { font-size: 17px; line-height: 1; }
+    .tab-item.active { color: #25f4ee; background: rgba(37,244,238,0.10); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="hub-link" href="https://tkdxd.github.io/cineva-studio/pack/">← Tất cả gói hôm nay</a>
+      <span class="brand">CINEVA 1-CLICK</span>
+    </div>
+    <div class="card">
+      <div class="badges">
+        <span class="badge badge-slot">⏰ Hẹn 21:00 VN</span>
+        <span class="badge badge-jev">JEV 0.8293</span>
+        <span class="badge">22.4 MB · 9:16</span>
+        <span class="badge">5 Hashtag</span>
+      </div>
+      <h1>Đơn Hàng 3 Giờ Sáng</h1>
+      <div class="meta">EXPA01V3 · don-hang-3h-sang-v3 · pillar_a_horror_story_twist</div>
+
+      <video id="vidPreview" class="vid-preview" playsinline muted controls preload="metadata" src="./don-hang-3h-sang-v3_viral_final.mp4"></video>
+
+      <div class="preview" id="captionPreview">Đơn hàng lạ lúc 3 giờ sáng, mở hộp ra là chiếc đồng hồ đã mất năm xưa... Còn bạn có dám mở cửa không? ⏰
+
+#truyenma #kinhdi #nhatkyacmong #xuhuong #cineva</div>
+
+      <div class="toast" id="toast">✅ Đã lưu vào Ảnh &amp; copy sẵn Caption + 5 Hashtag!</div>
+
+      <button class="btn btn-hero" type="button" id="oneClickBtn">⏳ Đang chuẩn bị video lưu vào Ảnh...</button>
+      <button class="btn btn-studio" type="button" id="openStudioBtn">🎬 Mở TikTok Studio (Hẹn 21:00)</button>
+
+      <div class="row">
+        <button class="btn btn-sec" type="button" id="copyOnlyBtn">📋 Chỉ Copy Caption</button>
+        <a class="btn btn-sec" href="./don-hang-3h-sang-v3_viral_final.mp4" download="don-hang-3h-sang-v3_viral_final.mp4" id="dlOnlyLink">⬇️ Tải file MP4</a>
+      </div>
+
+      <p class="tip">
+        Bấm nút đỏ → chọn <strong>Lưu video</strong> (vào thẳng mục <strong>Ảnh</strong>) → bấm <strong>Mở TikTok Studio</strong> → chọn video → <strong>Dán</strong> → <strong>Lên lịch 21:00</strong>.
+      </p>
+    </div>
+  </div>
+  <nav class="tab-bar" aria-label="Điều hướng Cineva">
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-schedule"><span class="ico">📅</span><span>Lịch</span></a>
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-products"><span class="ico">🎬</span><span>Sản phẩm</span></a>
+    <a class="tab-item active" href="#top"><span class="ico">⚡</span><span>Đang xem</span></a>
+  </nav>
+  <script>
+    const POST_TEXT = "Đơn hàng lạ lúc 3 giờ sáng, mở hộp ra là chiếc đồng hồ đã mất năm xưa... Còn bạn có dám mở cửa không? ⏰\n\n#truyenma #kinhdi #nhatkyacmong #xuhuong #cineva";
+    const VIDEO_URL = "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4";
+    const SAME_ORIGIN_URL = "./don-hang-3h-sang-v3_viral_final.mp4";
+    const FILENAME = "don-hang-3h-sang-v3_viral_final.mp4";
+    const TAG_COUNT = 5;
+    const READY_LABEL = "⚡ 1-CLICK: Copy Caption + Lưu vào Ảnh";
+    let cachedFile = null;
+
+    const heroBtn = document.getElementById("oneClickBtn");
+
+    function copySync(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_e) {}
+      document.body.removeChild(ta);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      return ok;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function triggerDownload() {
+      const a = document.createElement("a");
+      a.href = SAME_ORIGIN_URL || VIDEO_URL;
+      a.download = FILENAME;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function preloadVideoForPhotosSave() {
+      if (!SAME_ORIGIN_URL) {
+        return;
+      }
+      heroBtn.classList.add("loading");
+      try {
+        const res = await fetch(SAME_ORIGIN_URL, { cache: "force-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = parseInt(res.headers.get("content-length") || "0", 10);
+        let blob;
+        if (res.body && res.body.getReader && total > 0) {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const step = await reader.read();
+            if (step.done) break;
+            chunks.push(step.value);
+            received += step.value.length;
+            const pct = Math.min(99, Math.round((received / total) * 100));
+            heroBtn.textContent = "⏳ Đang chuẩn bị video lưu vào Ảnh... " + pct + "%";
+          }
+          blob = new Blob(chunks, { type: "video/mp4" });
+        } else {
+          blob = await res.blob();
+        }
+        cachedFile = new File([blob], FILENAME, { type: "video/mp4" });
+        heroBtn.textContent = READY_LABEL;
+      } catch (_err) {
+        heroBtn.textContent = "⚡ 1-CLICK: Copy Caption + Tải Video";
+      } finally {
+        heroBtn.classList.remove("loading");
+      }
+    }
+
+    preloadVideoForPhotosSave();
+
+    heroBtn.addEventListener("click", function() {
+      copySync(POST_TEXT);
+      if (cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] })) {
+        navigator.share({ files: [cachedFile] }).then(function() {
+          showToast("✅ Đã lưu vào Ảnh & copy sẵn Caption + " + TAG_COUNT + " Hashtag!");
+          document.getElementById("openStudioBtn").classList.add("pulse");
+        }).catch(function(err) {
+          if (err && err.name === "AbortError") {
+            showToast("📋 Đã copy Caption + " + TAG_COUNT + " Hashtag — bấm lại nếu cần lưu video.");
+          } else {
+            triggerDownload();
+            showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+            document.getElementById("openStudioBtn").classList.add("pulse");
+          }
+        });
+      } else {
+        triggerDownload();
+        showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+        document.getElementById("openStudioBtn").classList.add("pulse");
+      }
+    });
+
+    document.getElementById("copyOnlyBtn").addEventListener("click", function() {
+      copySync(POST_TEXT);
+      showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag!");
+    });
+
+    document.getElementById("openStudioBtn").addEventListener("click", function() {
+      const start = Date.now();
+      let leftPage = false;
+      const onVis = function() {
+        if (document.hidden) { leftPage = true; }
+      };
+      document.addEventListener("visibilitychange", onVis, { once: true });
+      window.location.href = "tiktokstudio://";
+      setTimeout(function() {
+        document.removeEventListener("visibilitychange", onVis);
+        if (!leftPage && !document.hidden && Date.now() - start < 2400) {
+          window.location.href = "https://www.tiktok.com/tiktokstudio/upload";
+        }
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

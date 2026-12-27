@@ -10,5 +10,17 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4",
     "published_at": "2026-12-27T04:06:22+00:00"
+  },
+  {
+    "product_id": "EXPA01V3",
+    "product_name": "Đơn Hàng 3 Giờ Sáng",
+    "slug": "don-hang-3h-sang-v3",
+    "slot_vn": "21:00",
+    "pillar": "pillar_a_horror_story_twist",
+    "jev_score": 0.8293,
+    "size_mb": 22.41,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4",
+    "published_at": "2026-12-27T04:11:02+00:00"
   }
 ]
