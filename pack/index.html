@@ -4,8 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cineva Packs" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Cineva · Quản Lý Lịch &amp; Gói Đăng TikTok</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -47,17 +51,29 @@
     .status-pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .status-pill.ok { background: rgba(34,197,94,0.18); color: #86efac; }
     .status-pill.wait { background: rgba(245,197,66,0.16); color: #fde68a; }
+    .status-pill.warn { background: rgba(254,44,85,0.18); color: #fda4af; }
     .status-pill.auto { background: rgba(168,85,247,0.20); color: #d8b4fe; }
     .name { font-size: 15.5px; font-weight: 750; margin-bottom: 4px; }
     .sub { font-size: 12.5px; color: #a6b0c3; line-height: 1.4; }
     .card-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; margin-top: 12px; }
-    .act-primary { display: flex; align-items: center; justify-content: center; text-decoration: none; background: linear-gradient(135deg, #fe2c55, #ff5d38); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 8px; border-radius: 12px; }
+    .act-primary { display: flex; align-items: center; justify-content: center; text-decoration: none; background: linear-gradient(135deg, #fe2c55, #ff5d38); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 8px; border-radius: 12px; border: 0; cursor: pointer; width: 100%; }
+    .act-secondary { display: flex; align-items: center; justify-content: center; background: rgba(37,244,238,0.14); color: #67e8f9; border: 1px solid rgba(37,244,238,0.38); font-weight: 800; font-size: 13px; padding: 10px 8px; border-radius: 12px; cursor: pointer; width: 100%; margin-top: 8px; }
     .act-toggle { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #f1f5f9; font-weight: 700; font-size: 12.5px; padding: 10px 8px; border-radius: 12px; cursor: pointer; }
     .act-toggle.done { background: rgba(34,197,94,0.22); border-color: rgba(34,197,94,0.55); color: #86efac; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; }
+    .kpi-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; color: #f8fafc; }
+    .kpi-delta { font-size: 11.5px; color: #86efac; font-weight: 700; margin-top: 2px; }
+    .metric-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; }
+    .token-box { width: 100%; min-height: 76px; background: rgba(0,0,0,0.45); color: #67e8f9; border: 1px solid rgba(37,244,238,0.35); border-radius: 10px; padding: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; margin-top: 10px; word-break: break-all; }
+    .push-msg { font-size: 12.5px; color: #fde68a; margin-top: 8px; line-height: 1.45; }
+    .push-msg.ok { color: #86efac; }
     .empty { color: #a6b0c3; text-align: center; padding: 26px 12px; }
     .info-card h2 { font-size: 16px; margin: 0 0 8px; }
     .info-card ol { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.6; }
     .info-card p { margin: 8px 0 0; color: #94a3b8; font-size: 12.5px; line-height: 1.5; }
+    details summary { cursor: pointer; color: #94a3b8; font-size: 12.5px; font-weight: 700; }
     .tab-bar {
       position: fixed;
       left: 0;
@@ -65,10 +81,10 @@
       bottom: 0;
       z-index: 50;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
-      background: rgba(11,13,18,0.90);
+      padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(11,13,18,0.92);
       border-top: 1px solid rgba(255,255,255,0.12);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -82,9 +98,9 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 12px;
       cursor: pointer;
     }
@@ -97,7 +113,7 @@
     <div class="hdr">
       <div>
         <h1>⚡ Cineva Studio Hub</h1>
-        <p class="lead">Tải được mọi nơi (4G/5G/tắt máy tính). Bấm <strong>Chia sẻ → Thêm vào MH chính</strong> để ghim thành app!</p>
+        <p class="lead">Tải mọi nơi (4G/5G/tắt Mac). Ghim thành app trên iPhone để nhận <strong>thông báo trực tiếp</strong>!</p>
       </div>
       <div class="counter" id="readyCount">3/3 sẵn sàng</div>
     </div>
@@ -195,19 +211,39 @@
       </div>
     </section>
 
+    <section class="tab-panel" id="tab-metrics">
+      <div id="metricsRoot">
+        <div class="info-card"><p>Đang tải số liệu TikTok mới nhất…</p></div>
+      </div>
+    </section>
+
     <section class="tab-panel" id="tab-notify">
       <div class="info-card">
-        <h2>🔔 Nhận thông báo về iPhone mỗi khi xong video</h2>
-        <ol>
-          <li>Cài app miễn phí <strong>ntfy</strong> trên App Store.</li>
-          <li>Mở app → dấu <strong>+</strong> → dán mã kênh riêng tư (Cineva gửi riêng trong chat, <em>không hiển thị công khai trên web</em>).</li>
-          <li>Từ đó mỗi khi có video đạt chuẩn <strong>JEV ≥ 0.80</strong>, iPhone tự báo chuông — chạm vào là mở thẳng trang <strong>1-Click Lưu vào Ảnh</strong>!</li>
-        </ol>
-        <p>Tùy chọn khác: có thể gắn thêm <strong>Telegram Bot</strong> hoặc <strong>Webhook</strong> trong file cấu hình nội bộ của Cineva.</p>
+        <h2>🔔 Thông báo trực tiếp trên iPhone (Không cần ntfy)</h2>
+        <p>Chạm vào thông báo là <strong>mở thẳng bên trong icon Cineva Packs</strong> (không bật Safari).</p>
+        <p id="pwaModeText" class="push-msg"></p>
+        <button id="enablePushBtn" class="act-primary" type="button" style="margin-top:12px;">🔔 Bật thông báo trực tiếp trên iPhone</button>
+        <div id="pushTokenWrap" style="display:none;">
+          <textarea id="pushTokenBox" class="token-box" readonly></textarea>
+          <button id="copyPushBtn" class="act-secondary" type="button">📋 Copy mã kích hoạt gửi cho Cineva</button>
+        </div>
+        <p id="pushStatus" class="push-msg"></p>
       </div>
+
       <div class="info-card">
-        <h2>📌 Mẹo ghim cố định trên iPhone</h2>
-        <p>Trên Safari bấm nút <strong>Chia sẻ</strong> (ô vuông có mũi tên lên) → chọn <strong>Thêm vào MH chính</strong>. Icon <strong>Cineva Packs</strong> sẽ nằm ngay màn hình chính như app thật.</p>
+        <h2>📌 Hướng dẫn ghim app (iOS 16.4+)</h2>
+        <ol>
+          <li>Nếu trước đó đã ghim icon cũ, hãy <strong>xóa icon cũ</strong> trên Màn hình chính.</li>
+          <li>Mở trang này bằng <strong>Safari</strong> → bấm <strong>Chia sẻ</strong> → <strong>Thêm vào MH chính</strong>.</li>
+          <li>Mở lại icon <strong>Cineva Packs</strong> vừa ghim → vào tab <strong>Thông báo</strong> → bấm <strong>Bật thông báo trực tiếp</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="info-card">
+        <details>
+          <summary>Kênh dự phòng (ntfy — không bắt buộc)</summary>
+          <p>Nếu chưa bật Web Push trực tiếp, bạn vẫn có thể tạm dùng app <strong>ntfy</strong> làm kênh dự phòng.</p>
+        </details>
       </div>
     </section>
   </div>
@@ -215,12 +251,21 @@
   <nav class="tab-bar" aria-label="Pinned Tabs">
     <button class="tab-btn active" type="button" data-tab="tab-schedule"><span class="ico">📅</span><span>Lịch hôm nay</span></button>
     <button class="tab-btn" type="button" data-tab="tab-products"><span class="ico">🎬</span><span>Sản phẩm</span></button>
+    <button class="tab-btn" type="button" data-tab="tab-metrics"><span class="ico">📊</span><span>Số liệu</span></button>
     <button class="tab-btn" type="button" data-tab="tab-notify"><span class="ico">🔔</span><span>Thông báo</span></button>
   </nav>
 
   <script>
     const KEY_PREFIX = "cineva_posted_";
+    const VAPID_PUBLIC_KEY = "BPOsphh_lttM3hxVtpMbl4fw20uJsN8iFJ98R8vyLZhyvbT9RQw78JDEPWgmGojpO6e43VCRuHWsUMneZeI6NRM";
     let currentFilter = "all";
+    let metricsLoaded = false;
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
+        return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch];
+      });
+    }
 
     function isPosted(pid) {
       try { return localStorage.getItem(KEY_PREFIX + pid) === "1"; } catch (_e) { return false; }
@@ -256,10 +301,160 @@
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.toggle("active", p.id === tabId); });
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === tabId); });
-      if (history.replaceState) history.replaceState(null, "", "#" + tabId);
+      const aliases = { "metrics": "tab-metrics", "notify": "tab-notify", "schedule": "tab-schedule", "products": "tab-products" };
+      const resolved = aliases[tabId] || tabId;
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.toggle("active", p.id === resolved); });
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === resolved); });
+      if (history.replaceState) history.replaceState(null, "", "#" + resolved);
+      if (resolved === "tab-metrics" && !metricsLoaded) loadMetrics();
     }
+
+    async function loadMetrics() {
+      const root = document.getElementById("metricsRoot");
+      try {
+        const resp = await fetch("./metrics_latest.json?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        metricsLoaded = true;
+        const tot = data.totals || {};
+        const top = data.top_video || null;
+        const nvp = data.next_video_prescription || {};
+        const diags = (data.diagnoses || []).join(", ") || "ổn định";
+        const updated = data.updated_at ? new Date(data.updated_at).toLocaleString("vi-VN") : "—";
+        let htmlOut =
+          '<div class="kpi-grid">' +
+            '<div class="kpi-box"><div class="kpi-label">Tổng Views</div><div class="kpi-val">' + esc(tot.views || 0) + '</div><div class="kpi-delta">+' + esc(tot.views_delta_24h || 0) + ' / 24h</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Tổng Tim</div><div class="kpi-val">' + esc(tot.likes || 0) + '</div><div class="kpi-delta">+' + esc(tot.likes_delta_24h || 0) + ' / 24h</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Bình luận</div><div class="kpi-val">' + esc(tot.comments || 0) + '</div><div class="kpi-delta">Share: ' + esc(tot.shares || 0) + '</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Video theo dõi</div><div class="kpi-val">' + esc(tot.unique_videos || 0) + '</div><div class="kpi-delta">Cập nhật tự động</div></div>' +
+          '</div>';
+        if (top) {
+          htmlOut +=
+            '<div class="info-card">' +
+              '<div class="item-top"><span class="slot">🏆 Top Video</span><span class="status-pill ok">' + esc(top.like_rate_pct) + '% tim</span></div>' +
+              '<div class="name">' + esc(top.title) + '</div>' +
+              '<div class="sub">' + esc(top.views) + ' views · ' + esc(top.likes) + ' likes · ' + esc(top.duration_sec) + 's</div>' +
+            '</div>';
+        }
+        htmlOut +=
+          '<div class="info-card">' +
+            '<h2>💊 Toa thuốc ngày mai (07:30)</h2>' +
+            '<div class="sub">Chẩn đoán: <strong>' + esc(diags) + '</strong></div>' +
+            '<div class="metric-row"><span>Hook đầu video</span><strong>' + esc(nvp.opening_shot_scale || "extreme_closeup_action") + ' ≤ ' + esc(nvp.max_opening_shot_sec || 1.2) + 's</strong></div>' +
+            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>20–28s (sàn ≥ 18s)</strong></div>' +
+            '<div class="metric-row"><span>CTA tranh luận cuối clip</span><strong>' + (nvp.debate_question_loop_cta ? "BẬT" : "TẮT") + '</strong></div>' +
+            '<p>Đồng bộ lần cuối: ' + esc(updated) + '</p>' +
+          '</div>';
+        (data.videos || []).forEach(function(v) {
+          const pillCls = v.benchmark_status === "tier2_breakout" ? "ok" : (v.benchmark_status === "tier1_passed" ? "ok" : "warn");
+          const pillTxt = v.benchmark_status === "tier2_breakout" ? "Tier-2" : (v.benchmark_status === "tier1_passed" ? "Tier-1" : "<100 views");
+          htmlOut +=
+            '<div class="prod-card">' +
+              '<div class="item-top"><span class="slot dim">' + esc(v.duration_sec) + 's</span><span class="status-pill ' + pillCls + '">' + pillTxt + '</span></div>' +
+              '<div class="name">' + esc(v.title) + '</div>' +
+              '<div class="sub">' + esc(v.views) + ' views (+' + esc(v.views_delta_24h) + ') · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt · ' + esc(v.shares) + ' share</div>' +
+            '</div>';
+        });
+        root.innerHTML = htmlOut;
+      } catch (_err) {
+        root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay. Thử mở lại sau ít phút.</p></div>';
+      }
+    }
+
+    function urlB64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = window.atob(base64);
+      const out = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) out[i] = rawData.charCodeAt(i);
+      return out;
+    }
+
+    function encodeTokenB64Url(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return "CINEVA_PUSH:" + window.btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function updatePushDiagnostics() {
+      const modeEl = document.getElementById("pwaModeText");
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const hasPush = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+      if (isStandalone && hasPush) {
+        modeEl.className = "push-msg ok";
+        modeEl.textContent = "✅ Đang mở trong app ghim Cineva Packs — sẵn sàng bật thông báo trực tiếp!";
+      } else if (!isStandalone) {
+        modeEl.className = "push-msg";
+        modeEl.textContent = "⚠️ Bạn đang mở trong Safari. Hãy bấm Chia sẻ → Thêm vào MH chính, rồi mở từ icon Cineva Packs để bật thông báo trực tiếp!";
+      } else {
+        modeEl.className = "push-msg";
+        modeEl.textContent = "⚠️ Thiết bị/phiên bản iOS chưa hỗ trợ Web Push (cần iOS 16.4+).";
+      }
+    }
+
+    async function initServiceWorker() {
+      if (!("serviceWorker" in navigator)) return null;
+      try {
+        return await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    document.getElementById("enablePushBtn").addEventListener("click", async function() {
+      const statusEl = document.getElementById("pushStatus");
+      const tokenWrap = document.getElementById("pushTokenWrap");
+      const tokenBox = document.getElementById("pushTokenBox");
+      statusEl.className = "push-msg";
+      if (!VAPID_PUBLIC_KEY) {
+        statusEl.textContent = "Chưa cấu hình VAPID public key.";
+        return;
+      }
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        statusEl.textContent = "Hãy mở icon Cineva Packs đã ghim trên Màn hình chính (iOS 16.4+) rồi bấm lại.";
+        return;
+      }
+      try {
+        statusEl.textContent = "Đang xin quyền thông báo…";
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          statusEl.textContent = "Bạn chưa cấp quyền thông báo. Vào Cài đặt → Cineva Packs → Thông báo để bật lại.";
+          return;
+        }
+        const reg = (await initServiceWorker()) || (await navigator.serviceWorker.ready);
+        await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY),
+          });
+        }
+        const token = encodeTokenB64Url(sub.toJSON());
+        tokenBox.value = token;
+        tokenWrap.style.display = "block";
+        statusEl.className = "push-msg ok";
+        statusEl.textContent = "✅ Đã tạo mã kích hoạt! Bấm nút Copy bên trên rồi dán gửi vào chat cho Cineva để hoàn tất.";
+      } catch (err) {
+        statusEl.textContent = "Không kích hoạt được: " + (err && err.message ? err.message : String(err));
+      }
+    });
+
+    document.getElementById("copyPushBtn").addEventListener("click", async function() {
+      const box = document.getElementById("pushTokenBox");
+      const btn = document.getElementById("copyPushBtn");
+      try {
+        await navigator.clipboard.writeText(box.value);
+        btn.textContent = "✅ Đã copy! Dán vào chat cho Cineva nhé";
+      } catch (_e) {
+        box.focus();
+        box.select();
+        document.execCommand("copy");
+        btn.textContent = "✅ Đã chọn & copy mã!";
+      }
+    });
 
     document.querySelectorAll(".tab-btn").forEach(function(btn) {
       btn.addEventListener("click", function() { switchTab(btn.getAttribute("data-tab")); });
@@ -281,8 +476,10 @@
       syncPostedUI();
     });
 
+    initServiceWorker();
+    updatePushDiagnostics();
     const initHash = (window.location.hash || "").replace("#", "");
-    if (["tab-schedule", "tab-products", "tab-notify"].includes(initHash)) {
+    if (["tab-schedule", "tab-products", "tab-metrics", "tab-notify", "schedule", "products", "metrics", "notify"].includes(initHash)) {
       switchTab(initHash);
     }
     syncPostedUI();

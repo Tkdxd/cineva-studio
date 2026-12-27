@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-27T15:30:32+00:00",
+  "totals": {
+    "unique_videos": 4,
+    "views": 121,
+    "views_delta_24h": 121,
+    "likes": 8,
+    "likes_delta_24h": 8,
+    "comments": 0,
+    "shares": 0
+  },
+  "top_video": {
+    "video_id": "7723828051963907349",
+    "title": "Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng tr",
+    "duration_sec": 15.0,
+    "views": 69,
+    "views_delta_24h": 69,
+    "likes": 8,
+    "likes_delta_24h": 8,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "like_rate_pct": 11.59,
+    "comment_share_rate_pct": 0.0,
+    "benchmark_status": "trust_hook_warning",
+    "published_at": "2026-12-27T05:00:00+00:00",
+    "captured_at": "2026-12-27T15:30:31+00:00"
+  },
+  "diagnoses": [
+    "weak_opening_hook",
+    "low_social_trigger"
+  ],
+  "next_video_prescription": {
+    "min_jev_aesthetic_score": 0.8,
+    "opening_shot_scale": "extreme_closeup_action",
+    "max_opening_shot_sec": 1.2,
+    "stop_stack_sfx_boost": true,
+    "debate_question_loop_cta": true,
+    "video_type_mix_delta": {
+      "entertainment": 18.0,
+      "storytelling": 10.0
+    }
+  },
+  "videos": [
+    {
+      "video_id": "7723828051963907349",
+      "title": "Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng tr",
+      "duration_sec": 15.0,
+      "views": 69,
+      "views_delta_24h": 69,
+      "likes": 8,
+      "likes_delta_24h": 8,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "like_rate_pct": 11.59,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-27T05:00:00+00:00",
+      "captured_at": "2026-12-27T15:30:31+00:00"
+    },
+    {
+      "video_id": "7723872209055272212",
+      "title": "Rót một dòng matcha ngọc bích, bọt mịn chuẩn quán tại nhà 🍵💚 Bạn thích uống đá lạnh hay ",
+      "duration_sec": 8.0,
+      "views": 32,
+      "views_delta_24h": 32,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-27T12:45:00+00:00",
+      "captured_at": "2026-12-27T15:30:31+00:00"
+    },
+    {
+      "video_id": "7723833020049968405",
+      "title": "Đơn hàng lạ lúc 3 giờ sáng, mở hộp ra là chiếc đồng hồ đã mất năm xưa... Còn bạn có dám ",
+      "duration_sec": 13.0,
+      "views": 20,
+      "views_delta_24h": 20,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-27T14:00:00+00:00",
+      "captured_at": "2026-12-27T15:30:31+00:00"
+    },
+    {
+      "video_id": "7634937448396508436",
+      "title": "Bạn sẽ làm gì nếu shipper giao đến một suất ăn... không phải dành cho người sống? 😱 Ai t",
+      "duration_sec": 151.0,
+      "views": 0,
+      "views_delta_24h": 0,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-05-02T13:00:00+00:00",
+      "captured_at": "2026-12-27T15:30:31+00:00"
+    }
+  ]
+}
