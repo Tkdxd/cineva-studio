@@ -56,7 +56,17 @@
     .badge-slot { color: #091016; background: var(--teal); border-color: transparent; }
     .badge-jev { color: #191202; background: var(--gold); border-color: transparent; }
     h1 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; }
-    .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; word-break: break-word; }
+    .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; word-break: break-word; }
+    .vid-preview {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 14px;
+      background: #050608;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
     .preview {
       background: rgba(0,0,0,0.34);
       border: 1px solid rgba(255,255,255,0.10);
@@ -88,6 +98,9 @@
       color: #fff;
       box-shadow: 0 10px 26px rgba(254,44,85,0.38);
       margin-bottom: 10px;
+    }
+    .btn-hero.loading {
+      opacity: 0.88;
     }
     .btn-studio {
       background: #ffffff;
@@ -134,6 +147,37 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
     .tip strong { color: #e2e8f0; }
+    body { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+    .tab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(11,13,18,0.88);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-decoration: none;
+      color: #9aa5b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 12px;
+    }
+    .tab-item span.ico { font-size: 17px; line-height: 1; }
+    .tab-item.active { color: #25f4ee; background: rgba(37,244,238,0.10); }
   </style>
 </head>
 <body>
@@ -152,30 +196,42 @@
       <h1>Boss Mèo Xám Ánh Mắt Phán Xét</h1>
       <div class="meta">NEWS01V2 · boss-meo-xam-hot-news · pillar_b_pet_cat_boss_fast_cut</div>
 
+      <video id="vidPreview" class="vid-preview" playsinline muted controls preload="metadata" src="./boss-meo-xam-hot-news_viral_final.mp4"></video>
+
       <div class="preview" id="captionPreview">Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng trải qua cảnh này điểm danh!
 
 #bossmeo #meoxam #meovuinhon #xuhuong #cineva</div>
 
-      <div class="toast" id="toast">✅ Đã copy Caption + 5 Hashtag &amp; đang tải MP4!</div>
+      <div class="toast" id="toast">✅ Đã lưu vào Ảnh &amp; copy sẵn Caption + 5 Hashtag!</div>
 
-      <button class="btn btn-hero" type="button" id="oneClickBtn">⚡ 1-CLICK: Copy Caption + Tải Video</button>
+      <button class="btn btn-hero" type="button" id="oneClickBtn">⏳ Đang chuẩn bị video lưu vào Ảnh...</button>
       <button class="btn btn-studio" type="button" id="openStudioBtn">🎬 Mở TikTok Studio (Hẹn 12:00)</button>
 
       <div class="row">
         <button class="btn btn-sec" type="button" id="copyOnlyBtn">📋 Chỉ Copy Caption</button>
-        <a class="btn btn-sec" href="https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4" download="boss-meo-xam-hot-news_viral_final.mp4" id="dlOnlyLink">⬇️ Tải lại MP4</a>
+        <a class="btn btn-sec" href="./boss-meo-xam-hot-news_viral_final.mp4" download="boss-meo-xam-hot-news_viral_final.mp4" id="dlOnlyLink">⬇️ Tải file MP4</a>
       </div>
 
       <p class="tip">
-        <strong>Mẹo iPhone (2 bước):</strong> Bấm nút <strong>↓</strong> trên Safari → chọn file MP4 → nút <strong>Chia sẻ</strong> → <strong>Lưu video</strong> vào Ảnh.<br/>
-        Sau đó bấm <strong>Mở TikTok Studio</strong> → dấu <strong>+</strong> → Dán → <strong>Lên lịch 12:00</strong>.
+        Bấm nút đỏ → chọn <strong>Lưu video</strong> (vào thẳng mục <strong>Ảnh</strong>) → bấm <strong>Mở TikTok Studio</strong> → chọn video → <strong>Dán</strong> → <strong>Lên lịch 12:00</strong>.
       </p>
     </div>
   </div>
+  <nav class="tab-bar" aria-label="Điều hướng Cineva">
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-schedule"><span class="ico">📅</span><span>Lịch</span></a>
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-products"><span class="ico">🎬</span><span>Sản phẩm</span></a>
+    <a class="tab-item active" href="#top"><span class="ico">⚡</span><span>Đang xem</span></a>
+  </nav>
   <script>
     const POST_TEXT = "Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng trải qua cảnh này điểm danh!\n\n#bossmeo #meoxam #meovuinhon #xuhuong #cineva";
     const VIDEO_URL = "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4";
+    const SAME_ORIGIN_URL = "./boss-meo-xam-hot-news_viral_final.mp4";
     const FILENAME = "boss-meo-xam-hot-news_viral_final.mp4";
+    const TAG_COUNT = 5;
+    const READY_LABEL = "⚡ 1-CLICK: Copy Caption + Lưu vào Ảnh";
+    let cachedFile = null;
+
+    const heroBtn = document.getElementById("oneClickBtn");
 
     function copySync(text) {
       const ta = document.createElement("textarea");
@@ -205,7 +261,7 @@
 
     function triggerDownload() {
       const a = document.createElement("a");
-      a.href = VIDEO_URL;
+      a.href = SAME_ORIGIN_URL || VIDEO_URL;
       a.download = FILENAME;
       a.rel = "noopener";
       document.body.appendChild(a);
@@ -213,16 +269,68 @@
       document.body.removeChild(a);
     }
 
-    document.getElementById("oneClickBtn").addEventListener("click", function() {
+    async function preloadVideoForPhotosSave() {
+      if (!SAME_ORIGIN_URL) {
+        return;
+      }
+      heroBtn.classList.add("loading");
+      try {
+        const res = await fetch(SAME_ORIGIN_URL, { cache: "force-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = parseInt(res.headers.get("content-length") || "0", 10);
+        let blob;
+        if (res.body && res.body.getReader && total > 0) {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const step = await reader.read();
+            if (step.done) break;
+            chunks.push(step.value);
+            received += step.value.length;
+            const pct = Math.min(99, Math.round((received / total) * 100));
+            heroBtn.textContent = "⏳ Đang chuẩn bị video lưu vào Ảnh... " + pct + "%";
+          }
+          blob = new Blob(chunks, { type: "video/mp4" });
+        } else {
+          blob = await res.blob();
+        }
+        cachedFile = new File([blob], FILENAME, { type: "video/mp4" });
+        heroBtn.textContent = READY_LABEL;
+      } catch (_err) {
+        heroBtn.textContent = "⚡ 1-CLICK: Copy Caption + Tải Video";
+      } finally {
+        heroBtn.classList.remove("loading");
+      }
+    }
+
+    preloadVideoForPhotosSave();
+
+    heroBtn.addEventListener("click", function() {
       copySync(POST_TEXT);
-      triggerDownload();
-      showToast("✅ Đã copy Caption + 5 Hashtag & đang tải MP4!");
-      document.getElementById("openStudioBtn").classList.add("pulse");
+      if (cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] })) {
+        navigator.share({ files: [cachedFile] }).then(function() {
+          showToast("✅ Đã lưu vào Ảnh & copy sẵn Caption + " + TAG_COUNT + " Hashtag!");
+          document.getElementById("openStudioBtn").classList.add("pulse");
+        }).catch(function(err) {
+          if (err && err.name === "AbortError") {
+            showToast("📋 Đã copy Caption + " + TAG_COUNT + " Hashtag — bấm lại nếu cần lưu video.");
+          } else {
+            triggerDownload();
+            showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+            document.getElementById("openStudioBtn").classList.add("pulse");
+          }
+        });
+      } else {
+        triggerDownload();
+        showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+        document.getElementById("openStudioBtn").classList.add("pulse");
+      }
     });
 
     document.getElementById("copyOnlyBtn").addEventListener("click", function() {
       copySync(POST_TEXT);
-      showToast("✅ Đã copy Caption + 5 Hashtag!");
+      showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag!");
     });
 
     document.getElementById("openStudioBtn").addEventListener("click", function() {
