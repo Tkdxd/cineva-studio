@@ -37,5 +37,18 @@
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4",
     "schedule_date_vn": "2026-12-27",
     "published_at": "2026-12-27T04:40:18+00:00"
+  },
+  {
+    "product_id": "EXPA02",
+    "product_name": "Thang Máy Tầng B2 Lúc 2 Giờ Sáng",
+    "slug": "thang-may-tang-b2-2h-sang",
+    "slot_vn": "21:00",
+    "pillar": "pillar_a_horror_story_twist",
+    "jev_score": 0.8381,
+    "size_mb": 37.69,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/thang-may-tang-b2-2h-sang_viral_final.mp4",
+    "schedule_date_vn": "2026-12-28",
+    "published_at": "2026-12-27T18:33:10+00:00"
   }
 ]
