@@ -22,5 +22,17 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4",
     "published_at": "2026-12-27T04:11:02+00:00"
+  },
+  {
+    "product_id": "EXPC01V5",
+    "product_name": "Matcha Uji Bọt Mịn Chuẩn Quán",
+    "slug": "matcha-uji-zen-clean",
+    "slot_vn": "19:45",
+    "pillar": "pillar_c_commercial_3d_vfx",
+    "jev_score": 0.8316,
+    "size_mb": 6.39,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4",
+    "published_at": "2026-12-27T04:40:18+00:00"
   }
 ]
