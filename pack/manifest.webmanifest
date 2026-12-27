@@ -6,8 +6,8 @@
   "scope": "/cineva-studio/pack/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
   "icons": [
     {
       "src": "./icon-192.png",

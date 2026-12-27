@@ -4,150 +4,209 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0B0B0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>NEWS01V2 · Hẹn 12:00 VN · Cineva 1-Click</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <title>NEWS01V2 · 12:00 · Cineva</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.12);
-      --text: #f5f7fb;
-      --muted: #a6b0c3;
-      --accent: #fe2c55;
-      --teal: #25f4ee;
-      --ok: #22c55e;
-      --gold: #f5c542;
+      --bg: #0B0B0C;
+      --surface: #131315;
+      --surface-2: #1A1A1D;
+      --border: #232327;
+      --border-strong: #323238;
+      --ink: #F5F5F2;
+      --ink-2: #A0A0A8;
+      --ink-3: #6C6C73;
+      --accent: #E5484D;
+      --ok: #30A46C;
+      --warn: #D49B35;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--bg); color: var(--ink); }
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(254,44,85,0.20), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(37,244,238,0.14), transparent 38%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px);
+      font-family: var(--font-sans);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 480px; margin: 0 auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
-    .hub-link { color: var(--teal); text-decoration: none; font-size: 13px; font-weight: 600; }
-    .brand { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .badge {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
     }
-    .badge-slot { color: #091016; background: var(--teal); border-color: transparent; }
-    .badge-jev { color: #191202; background: var(--gold); border-color: transparent; }
-    h1 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; }
-    .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; word-break: break-word; }
+    .hub-link:active { color: var(--ink); }
+    .hub-link.muted { color: var(--ink-3); }
+    .slate-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+    .spec-dot { color: var(--ink-3); }
+    .rec-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .monitor-frame {
+      background: #060607;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 14px;
+    }
     .vid-preview {
       width: 100%;
-      max-height: 260px;
-      border-radius: 14px;
-      background: #050608;
+      max-height: 300px;
+      border-radius: 10px;
+      background: #050506;
       object-fit: contain;
       display: block;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .caption-plate {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+    .plate-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 8px;
     }
     .preview {
-      background: rgba(0,0,0,0.34);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
       white-space: pre-wrap;
-      margin-bottom: 16px;
+      margin: 0;
     }
     .btn {
       width: 100%;
-      border: 0;
-      border-radius: 16px;
-      padding: 15px 16px;
-      font-size: 15.5px;
-      font-weight: 800;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       text-decoration: none;
-      transition: transform .12s ease, opacity .12s ease, box-shadow .2s ease;
+      transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.15s ease;
     }
-    .btn:active { transform: scale(0.985); opacity: 0.92; }
+    .btn:active { transform: scale(0.985); opacity: 0.9; }
     .btn-hero {
-      background: linear-gradient(135deg, #fe2c55, #ff5d38);
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(254,44,85,0.38);
+      background: var(--ink);
+      color: var(--bg);
       margin-bottom: 10px;
     }
-    .btn-hero.loading {
-      opacity: 0.88;
-    }
+    .btn-hero.loading { opacity: 0.72; }
     .btn-studio {
-      background: #ffffff;
-      color: #0b0d12;
-      margin-bottom: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      margin-bottom: 10px;
     }
     .btn-studio.pulse {
-      box-shadow: 0 0 0 3px rgba(37,244,238,0.65), 0 10px 26px rgba(37,244,238,0.28);
-      animation: pulseGlow 1.3s ease-in-out infinite;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
     }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(37,244,238,0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(37,244,238,0.25); }
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .btn-sec {
-      background: rgba(255,255,255,0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 12px 10px;
-      border-radius: 14px;
+      background: transparent;
+      color: var(--ink-2);
+      border-color: var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 10px;
     }
+    .btn-sec:active { color: var(--ink); border-color: var(--border-strong); }
     .toast {
       display: none;
       margin-bottom: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(34,197,94,0.16);
-      border: 1px solid rgba(34,197,94,0.45);
-      color: #b7f7cd;
-      font-size: 13.5px;
-      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(48, 164, 108, 0.10);
+      border: 1px solid rgba(48, 164, 108, 0.35);
+      color: #A7F3C9;
+      font-size: 12.5px;
+      font-weight: 500;
       text-align: center;
     }
     .toast.show { display: block; }
     .tip {
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.5;
-      margin: 4px 0 0;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--ink-3);
+      font-size: 12px;
+      line-height: 1.55;
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
-    .tip strong { color: #e2e8f0; }
-    body { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+    .tip strong { color: var(--ink-2); font-weight: 600; }
     .tab-bar {
       position: fixed;
       left: 0;
@@ -155,80 +214,118 @@
       bottom: 0;
       z-index: 50;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
-      background: rgba(11,13,18,0.88);
-      border-top: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(11, 11, 12, 0.88);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
     .tab-item {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
       text-decoration: none;
-      color: #9aa5b8;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 12px;
+      color: var(--ink-3);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 6px 2px;
+      letter-spacing: -0.005em;
     }
-    .tab-item span.ico { font-size: 17px; line-height: 1; }
-    .tab-item.active { color: #25f4ee; background: rgba(37,244,238,0.10); }
+    .tab-item.active { color: var(--ink); }
+    .tab-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="hub-link" href="https://tkdxd.github.io/cineva-studio/pack/">← Tất cả gói hôm nay</a>
-      <span class="brand">CINEVA 1-CLICK</span>
+    <header class="topbar">
+      <a class="hub-link" href="https://tkdxd.github.io/cineva-studio/pack/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Cineva Desk</span></a>
+      <span class="slate-tag"><span class="rec-dot"></span>PACK · 9:16</span>
+    </header>
+
+    <div class="spec-strip">
+      <span>Hẹn 12:00 VN</span>
+      <span class="spec-dot">/</span>
+      <span>JEV 0.8336</span>
+      <span class="spec-dot">/</span>
+      <span>28.6 MB</span>
+      <span class="spec-dot">/</span>
+      <span>5 tags</span>
     </div>
-    <div class="card">
-      <div class="badges">
-        <span class="badge badge-slot">⏰ Hẹn 12:00 VN</span>
-        <span class="badge badge-jev">JEV 0.8336</span>
-        <span class="badge">28.6 MB · 9:16</span>
-        <span class="badge">5 Hashtag</span>
-      </div>
-      <h1>Boss Mèo Xám Ánh Mắt Phán Xét</h1>
-      <div class="meta">NEWS01V2 · boss-meo-xam-hot-news · pillar_b_pet_cat_boss_fast_cut</div>
 
-      <video id="vidPreview" class="vid-preview" playsinline muted controls preload="metadata" src="./boss-meo-xam-hot-news_viral_final.mp4"></video>
+    <h1>Boss Mèo Xám Ánh Mắt Phán Xét</h1>
+    <div class="meta">NEWS01V2 · boss-meo-xam-hot-news · pillar_b_pet_cat_boss_fast_cut</div>
 
+    <div class="monitor-frame"><video id="vidPreview" class="vid-preview" playsinline muted controls preload="metadata" src="./boss-meo-xam-hot-news_viral_final.mp4"></video></div>
+
+    <div class="caption-plate">
+      <div class="plate-label">Caption &amp; Hashtags</div>
       <div class="preview" id="captionPreview">Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng trải qua cảnh này điểm danh!
 
 #bossmeo #meoxam #meovuinhon #xuhuong #cineva</div>
-
-      <div class="toast" id="toast">✅ Đã lưu vào Ảnh &amp; copy sẵn Caption + 5 Hashtag!</div>
-
-      <button class="btn btn-hero" type="button" id="oneClickBtn">⏳ Đang chuẩn bị video lưu vào Ảnh...</button>
-      <button class="btn btn-studio" type="button" id="openStudioBtn">🎬 Mở TikTok Studio (Hẹn 12:00)</button>
-
-      <div class="row">
-        <button class="btn btn-sec" type="button" id="copyOnlyBtn">📋 Chỉ Copy Caption</button>
-        <a class="btn btn-sec" href="./boss-meo-xam-hot-news_viral_final.mp4" download="boss-meo-xam-hot-news_viral_final.mp4" id="dlOnlyLink">⬇️ Tải file MP4</a>
-      </div>
-
-      <p class="tip">
-        Bấm nút đỏ → chọn <strong>Lưu video</strong> (vào thẳng mục <strong>Ảnh</strong>) → bấm <strong>Mở TikTok Studio</strong> → chọn video → <strong>Dán</strong> → <strong>Lên lịch 12:00</strong>.
-      </p>
     </div>
+
+    <div class="toast" id="toast">Đã lưu vào Ảnh và copy sẵn Caption.</div>
+
+    <button class="btn btn-hero" type="button" id="oneClickBtn">Đang chuẩn bị video lưu vào Ảnh...</button>
+    <button class="btn btn-studio" type="button" id="openStudioBtn">
+      <span>Mở TikTok Studio · 12:00</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+    </button>
+
+    <div class="row">
+      <button class="btn btn-sec" type="button" id="copyOnlyBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy Caption</span>
+      </button>
+      <a class="btn btn-sec" href="./boss-meo-xam-hot-news_viral_final.mp4" download="boss-meo-xam-hot-news_viral_final.mp4" id="dlOnlyLink">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Tải MP4</span>
+      </a>
+    </div>
+
+    <p class="tip">
+      Bấm nút trắng để lưu video vào <strong>Ảnh</strong> và copy caption. Sau đó mở <strong>TikTok Studio</strong>, dán nội dung và đặt giờ <strong>12:00</strong>.
+    </p>
   </div>
+
   <nav class="tab-bar" aria-label="Điều hướng Cineva">
-    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-schedule"><span class="ico">📅</span><span>Lịch</span></a>
-    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-products"><span class="ico">🎬</span><span>Sản phẩm</span></a>
-    <a class="tab-item active" href="#top"><span class="ico">⚡</span><span>Đang xem</span></a>
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-schedule">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Lịch</span>
+    </a>
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-products">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      <span>Sản phẩm</span>
+    </a>
+    <a class="tab-item" href="https://tkdxd.github.io/cineva-studio/pack/#tab-metrics">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Số liệu</span>
+    </a>
+    <a class="tab-item active" href="#top">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>Đang xem</span>
+    </a>
   </nav>
+
   <script>
     const POST_TEXT = "Đi làm về trễ và bị Boss Mèo Xám duyệt đơn bằng ánh mắt quạu này 😼 Nhân viên nào từng trải qua cảnh này điểm danh!\n\n#bossmeo #meoxam #meovuinhon #xuhuong #cineva";
     const VIDEO_URL = "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4";
     const SAME_ORIGIN_URL = "./boss-meo-xam-hot-news_viral_final.mp4";
     const FILENAME = "boss-meo-xam-hot-news_viral_final.mp4";
     const TAG_COUNT = 5;
-    const READY_LABEL = "⚡ 1-CLICK: Copy Caption + Lưu vào Ảnh";
+    const READY_LABEL = "Lưu vào Ảnh & Copy Caption";
     let cachedFile = null;
 
     const heroBtn = document.getElementById("oneClickBtn");
@@ -270,9 +367,7 @@
     }
 
     async function preloadVideoForPhotosSave() {
-      if (!SAME_ORIGIN_URL) {
-        return;
-      }
+      if (!SAME_ORIGIN_URL) return;
       heroBtn.classList.add("loading");
       try {
         const res = await fetch(SAME_ORIGIN_URL, { cache: "force-cache" });
@@ -289,7 +384,7 @@
             chunks.push(step.value);
             received += step.value.length;
             const pct = Math.min(99, Math.round((received / total) * 100));
-            heroBtn.textContent = "⏳ Đang chuẩn bị video lưu vào Ảnh... " + pct + "%";
+            heroBtn.textContent = "Đang tải video (" + pct + "%)...";
           }
           blob = new Blob(chunks, { type: "video/mp4" });
         } else {
@@ -298,7 +393,7 @@
         cachedFile = new File([blob], FILENAME, { type: "video/mp4" });
         heroBtn.textContent = READY_LABEL;
       } catch (_err) {
-        heroBtn.textContent = "⚡ 1-CLICK: Copy Caption + Tải Video";
+        heroBtn.textContent = "Tải Video & Copy Caption";
       } finally {
         heroBtn.classList.remove("loading");
       }
@@ -310,35 +405,33 @@
       copySync(POST_TEXT);
       if (cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] })) {
         navigator.share({ files: [cachedFile] }).then(function() {
-          showToast("✅ Đã lưu vào Ảnh & copy sẵn Caption + " + TAG_COUNT + " Hashtag!");
+          showToast("Đã lưu vào Ảnh và copy sẵn Caption + " + TAG_COUNT + " tag.");
           document.getElementById("openStudioBtn").classList.add("pulse");
         }).catch(function(err) {
           if (err && err.name === "AbortError") {
-            showToast("📋 Đã copy Caption + " + TAG_COUNT + " Hashtag — bấm lại nếu cần lưu video.");
+            showToast("Đã copy Caption + " + TAG_COUNT + " tag. Bấm lại nếu cần lưu video.");
           } else {
             triggerDownload();
-            showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+            showToast("Đã copy Caption và đang tải file MP4.");
             document.getElementById("openStudioBtn").classList.add("pulse");
           }
         });
       } else {
         triggerDownload();
-        showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag & đang tải MP4!");
+        showToast("Đã copy Caption và đang tải file MP4.");
         document.getElementById("openStudioBtn").classList.add("pulse");
       }
     });
 
     document.getElementById("copyOnlyBtn").addEventListener("click", function() {
       copySync(POST_TEXT);
-      showToast("✅ Đã copy Caption + " + TAG_COUNT + " Hashtag!");
+      showToast("Đã copy Caption + " + TAG_COUNT + " tag.");
     });
 
     document.getElementById("openStudioBtn").addEventListener("click", function() {
       const start = Date.now();
       let leftPage = false;
-      const onVis = function() {
-        if (document.hidden) { leftPage = true; }
-      };
+      const onVis = function() { if (document.hidden) leftPage = true; };
       document.addEventListener("visibilitychange", onVis, { once: true });
       window.location.href = "tiktokstudio://";
       setTimeout(function() {

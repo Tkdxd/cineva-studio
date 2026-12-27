@@ -4,76 +4,486 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#0B0B0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cineva Packs" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Cineva · Quản Lý Lịch &amp; Gói Đăng TikTok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <title>Cineva Desk · Quản Lý Lịch &amp; Số Liệu</title>
   <style>
+    :root {
+      --bg: #0B0B0C;
+      --surface: #131315;
+      --surface-2: #1A1A1D;
+      --border: #232327;
+      --border-strong: #323238;
+      --ink: #F5F5F2;
+      --ink-2: #A0A0A8;
+      --ink-3: #6C6C73;
+      --accent: #E5484D;
+      --ok: #30A46C;
+      --warn: #D49B35;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--bg); color: var(--ink); }
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 92px);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(254,44,85,0.18), transparent 40%),
-        radial-gradient(circle at 85% 6%, rgba(37,244,238,0.12), transparent 38%),
-        #0b0d12;
-      color: #f5f7fb;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 92px);
+      font-family: var(--font-sans);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 520px; margin: 0 auto; }
-    .hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
-    h1 { font-size: 22px; margin: 0 0 4px; }
-    p.lead { margin: 0; color: #a6b0c3; font-size: 13px; line-height: 1.45; }
-    .counter { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); color: #86efac; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+    }
+    .rec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+    h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .filters { display: flex; gap: 8px; margin-bottom: 12px; }
-    .filter-pill { border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #cbd5e1; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .filter-pill.active { background: #25f4ee; color: #091016; border-color: transparent; }
-    .slot-card, .prod-card, .info-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
+
+    /* Studio Slate Timecode Rail */
+    .rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .slot-card.pending { opacity: 0.78; border-style: dashed; }
-    .slot-card.is-posted, .prod-card.is-posted { border-color: rgba(34,197,94,0.48); background: rgba(34,197,94,0.08); }
-    .item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-    .slot { background: #25f4ee; color: #091016; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .slot.dim { background: rgba(255,255,255,0.14); color: #e2e8f0; }
-    .slot.sync-badge { background: rgba(168,85,247,0.28); color: #e9d5ff; }
-    .jev { background: #f5c542; color: #191202; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .status-pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-    .status-pill.ok { background: rgba(34,197,94,0.18); color: #86efac; }
-    .status-pill.wait { background: rgba(245,197,66,0.16); color: #fde68a; }
-    .status-pill.warn { background: rgba(254,44,85,0.18); color: #fda4af; }
-    .status-pill.auto { background: rgba(168,85,247,0.20); color: #d8b4fe; }
-    .name { font-size: 15.5px; font-weight: 750; margin-bottom: 4px; }
-    .sub { font-size: 12.5px; color: #a6b0c3; line-height: 1.4; }
-    .card-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; margin-top: 12px; }
-    .act-primary { display: flex; align-items: center; justify-content: center; text-decoration: none; background: linear-gradient(135deg, #fe2c55, #ff5d38); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 8px; border-radius: 12px; border: 0; cursor: pointer; width: 100%; }
-    .act-secondary { display: flex; align-items: center; justify-content: center; background: rgba(37,244,238,0.14); color: #67e8f9; border: 1px solid rgba(37,244,238,0.38); font-weight: 800; font-size: 13px; padding: 10px 8px; border-radius: 12px; cursor: pointer; width: 100%; margin-top: 8px; }
-    .act-toggle { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #f1f5f9; font-weight: 700; font-size: 12.5px; padding: 10px 8px; border-radius: 12px; cursor: pointer; }
-    .act-toggle.done { background: rgba(34,197,94,0.22); border-color: rgba(34,197,94,0.55); color: #86efac; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; }
-    .kpi-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; }
-    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; color: #f8fafc; }
-    .kpi-delta { font-size: 11.5px; color: #86efac; font-weight: 700; margin-top: 2px; }
-    .metric-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; }
-    .token-box { width: 100%; min-height: 76px; background: rgba(0,0,0,0.45); color: #67e8f9; border: 1px solid rgba(37,244,238,0.35); border-radius: 10px; padding: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; margin-top: 10px; word-break: break-all; }
-    .push-msg { font-size: 12.5px; color: #fde68a; margin-top: 8px; line-height: 1.45; }
-    .push-msg.ok { color: #86efac; }
-    .empty { color: #a6b0c3; text-align: center; padding: 26px 12px; }
-    .info-card h2 { font-size: 16px; margin: 0 0 8px; }
-    .info-card ol { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.6; }
-    .info-card p { margin: 8px 0 0; color: #94a3b8; font-size: 12.5px; line-height: 1.5; }
-    details summary { cursor: pointer; color: #94a3b8; font-size: 12.5px; font-weight: 700; }
+    .rail::before {
+      content: "";
+      position: absolute;
+      left: 50px;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: var(--border);
+    }
+    .tc-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .tc-col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 15px;
+      position: relative;
+    }
+    .tc-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .tc-time.dim { color: var(--ink-3); font-weight: 500; }
+    .tc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-3);
+      position: relative;
+      z-index: 1;
+      margin-right: 4px;
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+    .tc-dot.ok { background: var(--ok); }
+    .tc-dot.warn { background: var(--warn); }
+    .tc-dot.auto { background: var(--ink-2); }
+
+    .slate-card, .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      transition: border-color 0.15s ease;
+    }
+    .slate-card.pending {
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+    .slate-card.sync { background: #101012; }
+    .tc-row.is-posted .slate-card,
+    .prod-card.is-posted {
+      border-color: rgba(48, 164, 108, 0.45);
+    }
+    .prod-card { margin-bottom: 10px; }
+    .info-card { margin-bottom: 12px; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mono-id {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-tag.ok { color: #86E2B2; border-color: rgba(48, 164, 108, 0.42); }
+    .status-tag.warn { color: #E8C478; border-color: rgba(212, 155, 53, 0.42); }
+    .name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .act-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .act-primary:active { transform: scale(0.985); opacity: 0.9; }
+    .act-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .act-toggle {
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 12.5px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .act-toggle.done {
+      border-color: rgba(48, 164, 108, 0.55);
+      background: rgba(48, 164, 108, 0.10);
+      color: #86E2B2;
+    }
+
+    /* iOS Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+    .filter-pill {
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Broadcast Telemetry Sheet */
+    .hero-kpi {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .hero-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+    .hero-kpi-num {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .hero-kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #86E2B2;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .kpi-cell {
+      padding: 12px 10px;
+      border-right: 1px solid var(--border);
+    }
+    .kpi-cell:last-child { border-right: 0; }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .bar-track {
+      height: 3px;
+      width: 100%;
+      background: var(--surface-2);
+      border-radius: 99px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 99px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .metric-row strong {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-cap {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      margin: 16px 2px 8px;
+    }
+
+    /* Settings / Notify Group */
+    .info-card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .info-card ol {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink-2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .info-card p {
+      margin: 6px 0 0;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .diag-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .diag-dot {
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      margin-top: 5px;
+    }
+    .diag-dot.ok { background: var(--ok); }
+    .token-box {
+      width: 100%;
+      min-height: 78px;
+      background: #0D0D0F;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+    .push-msg {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .push-msg.ok { color: #86E2B2; }
+    .push-msg.warn { color: #E8C478; }
+    details summary {
+      cursor: pointer;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 500;
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .empty {
+      color: var(--ink-3);
+      text-align: center;
+      padding: 32px 12px;
+      font-size: 13px;
+    }
+
+    /* Frosted Obsidian Bottom Tab Bar */
     .tab-bar {
       position: fixed;
       left: 0;
@@ -82,130 +492,153 @@
       z-index: 50;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
-      background: rgba(11,13,18,0.92);
-      border-top: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      padding: 8px 6px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(11, 11, 12, 0.88);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
     .tab-btn {
+      position: relative;
       border: 0;
       background: transparent;
-      color: #9aa5b8;
+      color: var(--ink-3);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
+      font-family: var(--font-sans);
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 500;
       padding: 6px 2px;
-      border-radius: 12px;
       cursor: pointer;
+      letter-spacing: -0.005em;
     }
-    .tab-btn span.ico { font-size: 17px; line-height: 1; }
-    .tab-btn.active { color: #25f4ee; background: rgba(37,244,238,0.11); }
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hdr">
+    <header class="hdr">
       <div>
-        <h1>⚡ Cineva Studio Hub</h1>
-        <p class="lead">Tải mọi nơi (4G/5G/tắt Mac). Ghim thành app trên iPhone để nhận <strong>thông báo trực tiếp</strong>!</p>
+        <div class="wordmark"><span class="rec-dot"></span><span>CINEVA STUDIO</span></div>
+        <h1>Production <em>Desk</em></h1>
       </div>
       <div class="counter" id="readyCount">3/3 sẵn sàng</div>
-    </div>
+    </header>
 
     <section class="tab-panel active" id="tab-schedule">
-      <div class="slot-card ready" data-pid="NEWS01V2">
-  <div class="item-top">
-    <span class="slot">⏰ 12:00 VN</span>
-    <span class="status-pill ok">✅ Sẵn sàng đăng</span>
-  </div>
-  <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
-  <div class="sub">Pillar B · Boss Mèo Xám · playful_pizzicato · JEV 0.8336</div>
-  <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">⚡ Mở 1-Click &amp; Lưu Ảnh</a>
-    <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">☑️ Đã hẹn lịch</button>
-  </div>
-</div>
-<div class="slot-card ready" data-pid="EXPC01V5">
-  <div class="item-top">
-    <span class="slot">⏰ 19:45 VN</span>
-    <span class="status-pill ok">✅ Sẵn sàng đăng</span>
-  </div>
-  <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
-  <div class="sub">Pillar C · Commercial Matcha VFX · zen_koto_asmr · JEV 0.8316</div>
-  <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">⚡ Mở 1-Click &amp; Lưu Ảnh</a>
-    <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">☑️ Đã hẹn lịch</button>
+      <div class="rail">
+        <div class="tc-row" data-pid="NEWS01V2">
+  <div class="tc-col"><span class="tc-time">12:00</span><span class="tc-dot ok"></span></div>
+  <div class="slate-card">
+    <div class="card-head">
+      <span class="mono-id">NEWS01V2</span>
+      <span class="status-tag ok">Sẵn sàng</span>
+    </div>
+    <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
+    <div class="sub">Pillar B · Boss Mèo Xám · playful_pizzicato · JEV 0.8336</div>
+    <div class="card-actions">
+      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">Mở gói đăng</a>
+      <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">Đã hẹn lịch</button>
+    </div>
   </div>
 </div>
-<div class="slot-card ready" data-pid="EXPA01V3">
-  <div class="item-top">
-    <span class="slot">⏰ 21:00 VN</span>
-    <span class="status-pill ok">✅ Sẵn sàng đăng</span>
-  </div>
-  <div class="name">Đơn Hàng 3 Giờ Sáng</div>
-  <div class="sub">Pillar A · Horror Twist 3h Sáng · suspense_pulse · JEV 0.8293</div>
-  <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">⚡ Mở 1-Click &amp; Lưu Ảnh</a>
-    <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">☑️ Đã hẹn lịch</button>
+<div class="tc-row" data-pid="EXPC01V5">
+  <div class="tc-col"><span class="tc-time">19:45</span><span class="tc-dot ok"></span></div>
+  <div class="slate-card">
+    <div class="card-head">
+      <span class="mono-id">EXPC01V5</span>
+      <span class="status-tag ok">Sẵn sàng</span>
+    </div>
+    <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
+    <div class="sub">Pillar C · Commercial Matcha VFX · zen_koto_asmr · JEV 0.8316</div>
+    <div class="card-actions">
+      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">Mở gói đăng</a>
+      <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">Đã hẹn lịch</button>
+    </div>
   </div>
 </div>
-<div class="slot-card sync">
-  <div class="item-top">
-    <span class="slot sync-badge">🔄 22:30 VN</span>
-    <span class="status-pill auto">Tự động chạy</span>
+<div class="tc-row" data-pid="EXPA01V3">
+  <div class="tc-col"><span class="tc-time">21:00</span><span class="tc-dot ok"></span></div>
+  <div class="slate-card">
+    <div class="card-head">
+      <span class="mono-id">EXPA01V3</span>
+      <span class="status-tag ok">Sẵn sàng</span>
+    </div>
+    <div class="name">Đơn Hàng 3 Giờ Sáng</div>
+    <div class="sub">Pillar A · Horror Twist 3h Sáng · suspense_pulse · JEV 0.8293</div>
+    <div class="card-actions">
+      <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">Mở gói đăng</a>
+      <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">Đã hẹn lịch</button>
+    </div>
   </div>
-  <div class="name">Quét số liệu TikTok Display API v2</div>
-  <div class="sub">Tự động cập nhật tăng trưởng 24h &amp; tối ưu kịch bản ngày mai</div>
 </div>
+<div class="tc-row">
+  <div class="tc-col"><span class="tc-time dim">22:30</span><span class="tc-dot auto"></span></div>
+  <div class="slate-card sync">
+    <div class="card-head">
+      <span class="mono-id">AUTO SYNC</span>
+      <span class="status-tag">Hằng ngày</span>
+    </div>
+    <div class="name">Đồng bộ số liệu TikTok</div>
+    <div class="sub">Cập nhật tăng trưởng 24h và sinh toa thuốc sáng hôm sau.</div>
+  </div>
+</div>
+      </div>
     </section>
 
     <section class="tab-panel" id="tab-products">
-      <div class="filters">
+      <div class="segmented" role="tablist">
         <button class="filter-pill active" type="button" data-filter="all">Tất cả</button>
         <button class="filter-pill" type="button" data-filter="pending">Chờ đăng</button>
         <button class="filter-pill" type="button" data-filter="posted">Đã hẹn</button>
       </div>
       <div id="productsList">
-        <div class="prod-card" data-pid="EXPC01V5">
-  <div class="item-top">
-    <span class="slot">⏰ 19:45 VN</span>
-    <span class="jev">JEV 0.8316</span>
+        <div class="prod-card slate-card" data-pid="EXPC01V5">
+  <div class="card-head">
+    <span class="mono-id">19:45 VN · EXPC01V5</span>
+    <span class="status-tag">JEV 0.8316</span>
   </div>
   <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
-  <div class="sub">EXPC01V5 · pillar_c_commercial_3d_vfx · 6.4 MB</div>
+  <div class="sub">pillar_c_commercial_3d_vfx · 6.4 MB</div>
   <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">⚡ Lưu Ảnh &amp; Copy</a>
-    <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">☑️ Đã hẹn lịch</button>
+    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">Lưu Ảnh &amp; Copy</a>
+    <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">Đã hẹn lịch</button>
   </div>
 </div>
-<div class="prod-card" data-pid="EXPA01V3">
-  <div class="item-top">
-    <span class="slot">⏰ 21:00 VN</span>
-    <span class="jev">JEV 0.8293</span>
+<div class="prod-card slate-card" data-pid="EXPA01V3">
+  <div class="card-head">
+    <span class="mono-id">21:00 VN · EXPA01V3</span>
+    <span class="status-tag">JEV 0.8293</span>
   </div>
   <div class="name">Đơn Hàng 3 Giờ Sáng</div>
-  <div class="sub">EXPA01V3 · pillar_a_horror_story_twist · 22.4 MB</div>
+  <div class="sub">pillar_a_horror_story_twist · 22.4 MB</div>
   <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">⚡ Lưu Ảnh &amp; Copy</a>
-    <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">☑️ Đã hẹn lịch</button>
+    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">Lưu Ảnh &amp; Copy</a>
+    <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">Đã hẹn lịch</button>
   </div>
 </div>
-<div class="prod-card" data-pid="NEWS01V2">
-  <div class="item-top">
-    <span class="slot">⏰ 12:00 VN</span>
-    <span class="jev">JEV 0.8336</span>
+<div class="prod-card slate-card" data-pid="NEWS01V2">
+  <div class="card-head">
+    <span class="mono-id">12:00 VN · NEWS01V2</span>
+    <span class="status-tag">JEV 0.8336</span>
   </div>
   <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
-  <div class="sub">NEWS01V2 · pillar_b_pet_cat_boss_fast_cut · 28.6 MB</div>
+  <div class="sub">pillar_b_pet_cat_boss_fast_cut · 28.6 MB</div>
   <div class="card-actions">
-    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">⚡ Lưu Ảnh &amp; Copy</a>
-    <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">☑️ Đã hẹn lịch</button>
+    <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">Lưu Ảnh &amp; Copy</a>
+    <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">Đã hẹn lịch</button>
   </div>
 </div>
       </div>
@@ -213,46 +646,61 @@
 
     <section class="tab-panel" id="tab-metrics">
       <div id="metricsRoot">
-        <div class="info-card"><p>Đang tải số liệu TikTok mới nhất…</p></div>
+        <div class="info-card"><p>Đang tải số liệu TikTok…</p></div>
       </div>
     </section>
 
     <section class="tab-panel" id="tab-notify">
       <div class="info-card">
-        <h2>🔔 Thông báo trực tiếp trên iPhone (Không cần ntfy)</h2>
-        <p>Chạm vào thông báo là <strong>mở thẳng bên trong icon Cineva Packs</strong> (không bật Safari).</p>
-        <p id="pwaModeText" class="push-msg"></p>
-        <button id="enablePushBtn" class="act-primary" type="button" style="margin-top:12px;">🔔 Bật thông báo trực tiếp trên iPhone</button>
+        <h2>Thông báo trực tiếp trên iPhone</h2>
+        <p>Thông báo đẩy thẳng từ icon <strong>Cineva Packs</strong>. Chạm vào là mở ngay trong app ghim.</p>
+        <div class="diag-row">
+          <span class="diag-dot" id="pwaModeDot"></span>
+          <span id="pwaModeText">Đang kiểm tra trạng thái ứng dụng…</span>
+        </div>
+        <button id="enablePushBtn" class="act-primary" type="button" style="margin-top:12px;">Bật thông báo trực tiếp</button>
         <div id="pushTokenWrap" style="display:none;">
           <textarea id="pushTokenBox" class="token-box" readonly></textarea>
-          <button id="copyPushBtn" class="act-secondary" type="button">📋 Copy mã kích hoạt gửi cho Cineva</button>
+          <button id="copyPushBtn" class="act-secondary" type="button">Sao chép mã kích hoạt</button>
         </div>
         <p id="pushStatus" class="push-msg"></p>
       </div>
 
       <div class="info-card">
-        <h2>📌 Hướng dẫn ghim app (iOS 16.4+)</h2>
+        <h2>Ghim ứng dụng (iOS 16.4+)</h2>
         <ol>
-          <li>Nếu trước đó đã ghim icon cũ, hãy <strong>xóa icon cũ</strong> trên Màn hình chính.</li>
-          <li>Mở trang này bằng <strong>Safari</strong> → bấm <strong>Chia sẻ</strong> → <strong>Thêm vào MH chính</strong>.</li>
-          <li>Mở lại icon <strong>Cineva Packs</strong> vừa ghim → vào tab <strong>Thông báo</strong> → bấm <strong>Bật thông báo trực tiếp</strong>.</li>
+          <li>Xóa icon cũ trên Màn hình chính nếu bạn đã ghim từ bản trước.</li>
+          <li>Mở trang này bằng <strong>Safari</strong>, chọn <strong>Chia sẻ</strong> rồi <strong>Thêm vào MH chính</strong>.</li>
+          <li>Mở icon <strong>Cineva Packs</strong> vừa ghim, vào mục <strong>Thông báo</strong> để kích hoạt.</li>
         </ol>
       </div>
 
       <div class="info-card">
         <details>
-          <summary>Kênh dự phòng (ntfy — không bắt buộc)</summary>
-          <p>Nếu chưa bật Web Push trực tiếp, bạn vẫn có thể tạm dùng app <strong>ntfy</strong> làm kênh dự phòng.</p>
+          <summary>Kênh dự phòng (tùy chọn)</summary>
+          <p>Nếu chưa dùng Web Push trực tiếp, hệ thống vẫn hỗ trợ kênh dự phòng qua ứng dụng ngoài.</p>
         </details>
       </div>
     </section>
   </div>
 
   <nav class="tab-bar" aria-label="Pinned Tabs">
-    <button class="tab-btn active" type="button" data-tab="tab-schedule"><span class="ico">📅</span><span>Lịch hôm nay</span></button>
-    <button class="tab-btn" type="button" data-tab="tab-products"><span class="ico">🎬</span><span>Sản phẩm</span></button>
-    <button class="tab-btn" type="button" data-tab="tab-metrics"><span class="ico">📊</span><span>Số liệu</span></button>
-    <button class="tab-btn" type="button" data-tab="tab-notify"><span class="ico">🔔</span><span>Thông báo</span></button>
+    <button class="tab-btn active" type="button" data-tab="tab-schedule">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Lịch hôm nay</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="tab-products">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      <span>Sản phẩm</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="tab-metrics">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Số liệu</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="tab-notify">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Thông báo</span>
+    </button>
   </nav>
 
   <script>
@@ -286,7 +734,7 @@
         const btn = card.querySelector("[data-toggle-pid]");
         if (btn) {
           btn.classList.toggle("done", done);
-          btn.textContent = done ? "✅ Đã hẹn rồi" : "☑️ Đã hẹn lịch";
+          btn.textContent = done ? "Đã lên lịch" : "Đã hẹn lịch";
         }
       });
       applyFilter();
@@ -317,47 +765,60 @@
         const data = await resp.json();
         metricsLoaded = true;
         const tot = data.totals || {};
-        const top = data.top_video || null;
+        const videos = data.videos || [];
+        const maxViews = Math.max(1, ...videos.map(function(v) { return Number(v.views || 0); }));
         const nvp = data.next_video_prescription || {};
         const diags = (data.diagnoses || []).join(", ") || "ổn định";
         const updated = data.updated_at ? new Date(data.updated_at).toLocaleString("vi-VN") : "—";
+
         let htmlOut =
-          '<div class="kpi-grid">' +
-            '<div class="kpi-box"><div class="kpi-label">Tổng Views</div><div class="kpi-val">' + esc(tot.views || 0) + '</div><div class="kpi-delta">+' + esc(tot.views_delta_24h || 0) + ' / 24h</div></div>' +
-            '<div class="kpi-box"><div class="kpi-label">Tổng Tim</div><div class="kpi-val">' + esc(tot.likes || 0) + '</div><div class="kpi-delta">+' + esc(tot.likes_delta_24h || 0) + ' / 24h</div></div>' +
-            '<div class="kpi-box"><div class="kpi-label">Bình luận</div><div class="kpi-val">' + esc(tot.comments || 0) + '</div><div class="kpi-delta">Share: ' + esc(tot.shares || 0) + '</div></div>' +
-            '<div class="kpi-box"><div class="kpi-label">Video theo dõi</div><div class="kpi-val">' + esc(tot.unique_videos || 0) + '</div><div class="kpi-delta">Cập nhật tự động</div></div>' +
+          '<div class="hero-kpi">' +
+            '<div>' +
+              '<div class="hero-kpi-label">Tổng lượt xem</div>' +
+              '<div class="hero-kpi-num">' + esc(tot.views || 0) + '</div>' +
+              '<div class="hero-kpi-delta">+' + esc(tot.views_delta_24h || 0) + ' trong 24h</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              '<div class="hero-kpi-label">Cập nhật</div>' +
+              '<div class="mono-id">' + esc(updated) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="kpi-strip">' +
+            '<div class="kpi-cell"><div class="kpi-label">Tim</div><div class="kpi-val">' + esc(tot.likes || 0) + '</div></div>' +
+            '<div class="kpi-cell"><div class="kpi-label">Bình luận</div><div class="kpi-val">' + esc(tot.comments || 0) + '</div></div>' +
+            '<div class="kpi-cell"><div class="kpi-label">Video</div><div class="kpi-val">' + esc(tot.unique_videos || 0) + '</div></div>' +
           '</div>';
-        if (top) {
-          htmlOut +=
-            '<div class="info-card">' +
-              '<div class="item-top"><span class="slot">🏆 Top Video</span><span class="status-pill ok">' + esc(top.like_rate_pct) + '% tim</span></div>' +
-              '<div class="name">' + esc(top.title) + '</div>' +
-              '<div class="sub">' + esc(top.views) + ' views · ' + esc(top.likes) + ' likes · ' + esc(top.duration_sec) + 's</div>' +
-            '</div>';
-        }
-        htmlOut +=
+
+        htmlOut += '<div class="section-cap">Chỉ đạo ngày mai · 07:30</div>' +
           '<div class="info-card">' +
-            '<h2>💊 Toa thuốc ngày mai (07:30)</h2>' +
-            '<div class="sub">Chẩn đoán: <strong>' + esc(diags) + '</strong></div>' +
-            '<div class="metric-row"><span>Hook đầu video</span><strong>' + esc(nvp.opening_shot_scale || "extreme_closeup_action") + ' ≤ ' + esc(nvp.max_opening_shot_sec || 1.2) + 's</strong></div>' +
-            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>20–28s (sàn ≥ 18s)</strong></div>' +
+            '<div class="metric-row" style="border-top:0;padding-top:0;"><span>Chẩn đoán</span><strong>' + esc(diags) + '</strong></div>' +
+            '<div class="metric-row"><span>Hook mở đầu</span><strong>≤ ' + esc(nvp.max_opening_shot_sec || 1.2) + 's</strong></div>' +
+            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>20–28s</strong></div>' +
             '<div class="metric-row"><span>CTA tranh luận cuối clip</span><strong>' + (nvp.debate_question_loop_cta ? "BẬT" : "TẮT") + '</strong></div>' +
-            '<p>Đồng bộ lần cuối: ' + esc(updated) + '</p>' +
           '</div>';
-        (data.videos || []).forEach(function(v) {
-          const pillCls = v.benchmark_status === "tier2_breakout" ? "ok" : (v.benchmark_status === "tier1_passed" ? "ok" : "warn");
-          const pillTxt = v.benchmark_status === "tier2_breakout" ? "Tier-2" : (v.benchmark_status === "tier1_passed" ? "Tier-1" : "<100 views");
+
+        htmlOut += '<div class="section-cap">Hiệu suất từng video</div>';
+        videos.forEach(function(v) {
+          const pct = Math.max(2, Math.round((Number(v.views || 0) / maxViews) * 100));
+          const isTierPass = v.benchmark_status === "tier2_breakout" || v.benchmark_status === "tier1_passed";
+          const tagCls = isTierPass ? "ok" : "warn";
+          const tagTxt = v.benchmark_status === "tier2_breakout" ? "Tier-2" : (v.benchmark_status === "tier1_passed" ? "Tier-1" : "Dưới 100");
           htmlOut +=
-            '<div class="prod-card">' +
-              '<div class="item-top"><span class="slot dim">' + esc(v.duration_sec) + 's</span><span class="status-pill ' + pillCls + '">' + pillTxt + '</span></div>' +
+            '<div class="slate-card" style="margin-bottom:10px;">' +
+              '<div class="card-head">' +
+                '<span class="mono-id">' + esc(v.duration_sec) + 's · +' + esc(v.views_delta_24h) + 'v</span>' +
+                '<span class="status-tag ' + tagCls + '">' + tagTxt + '</span>' +
+              '</div>' +
               '<div class="name">' + esc(v.title) + '</div>' +
-              '<div class="sub">' + esc(v.views) + ' views (+' + esc(v.views_delta_24h) + ') · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt · ' + esc(v.shares) + ' share</div>' +
+              '<div class="sub" style="font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums;">' +
+                esc(v.views) + ' views · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt' +
+              '</div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
             '</div>';
         });
         root.innerHTML = htmlOut;
       } catch (_err) {
-        root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay. Thử mở lại sau ít phút.</p></div>';
+        root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay.</p></div>';
       }
     }
 
@@ -380,17 +841,18 @@
 
     function updatePushDiagnostics() {
       const modeEl = document.getElementById("pwaModeText");
+      const dotEl = document.getElementById("pwaModeDot");
       const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       const hasPush = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
       if (isStandalone && hasPush) {
-        modeEl.className = "push-msg ok";
-        modeEl.textContent = "✅ Đang mở trong app ghim Cineva Packs — sẵn sàng bật thông báo trực tiếp!";
+        dotEl.className = "diag-dot ok";
+        modeEl.textContent = "Đang chạy trong ứng dụng ghim Cineva Packs — sẵn sàng nhận thông báo.";
       } else if (!isStandalone) {
-        modeEl.className = "push-msg";
-        modeEl.textContent = "⚠️ Bạn đang mở trong Safari. Hãy bấm Chia sẻ → Thêm vào MH chính, rồi mở từ icon Cineva Packs để bật thông báo trực tiếp!";
+        dotEl.className = "diag-dot";
+        modeEl.textContent = "Đang mở bằng Safari. Hãy thêm vào Màn hình chính rồi mở từ icon Cineva Packs.";
       } else {
-        modeEl.className = "push-msg";
-        modeEl.textContent = "⚠️ Thiết bị/phiên bản iOS chưa hỗ trợ Web Push (cần iOS 16.4+).";
+        dotEl.className = "diag-dot";
+        modeEl.textContent = "Thiết bị chưa hỗ trợ Web Push (cần iOS 16.4 trở lên).";
       }
     }
 
@@ -409,18 +871,21 @@
       const tokenBox = document.getElementById("pushTokenBox");
       statusEl.className = "push-msg";
       if (!VAPID_PUBLIC_KEY) {
+        statusEl.className = "push-msg warn";
         statusEl.textContent = "Chưa cấu hình VAPID public key.";
         return;
       }
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-        statusEl.textContent = "Hãy mở icon Cineva Packs đã ghim trên Màn hình chính (iOS 16.4+) rồi bấm lại.";
+        statusEl.className = "push-msg warn";
+        statusEl.textContent = "Hãy mở icon Cineva Packs từ Màn hình chính (iOS 16.4+) rồi thử lại.";
         return;
       }
       try {
         statusEl.textContent = "Đang xin quyền thông báo…";
         const perm = await Notification.requestPermission();
         if (perm !== "granted") {
-          statusEl.textContent = "Bạn chưa cấp quyền thông báo. Vào Cài đặt → Cineva Packs → Thông báo để bật lại.";
+          statusEl.className = "push-msg warn";
+          statusEl.textContent = "Chưa được cấp quyền. Mở Cài đặt → Cineva Packs → Thông báo để bật lại.";
           return;
         }
         const reg = (await initServiceWorker()) || (await navigator.serviceWorker.ready);
@@ -436,8 +901,9 @@
         tokenBox.value = token;
         tokenWrap.style.display = "block";
         statusEl.className = "push-msg ok";
-        statusEl.textContent = "✅ Đã tạo mã kích hoạt! Bấm nút Copy bên trên rồi dán gửi vào chat cho Cineva để hoàn tất.";
+        statusEl.textContent = "Đã tạo mã kích hoạt. Sao chép và gửi vào chat cho Cineva.";
       } catch (err) {
+        statusEl.className = "push-msg warn";
         statusEl.textContent = "Không kích hoạt được: " + (err && err.message ? err.message : String(err));
       }
     });
@@ -447,12 +913,12 @@
       const btn = document.getElementById("copyPushBtn");
       try {
         await navigator.clipboard.writeText(box.value);
-        btn.textContent = "✅ Đã copy! Dán vào chat cho Cineva nhé";
+        btn.textContent = "Đã sao chép mã kích hoạt";
       } catch (_e) {
         box.focus();
         box.select();
         document.execCommand("copy");
-        btn.textContent = "✅ Đã chọn & copy mã!";
+        btn.textContent = "Đã chọn và sao chép";
       }
     });
 
