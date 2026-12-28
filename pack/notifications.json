@@ -1,5 +1,14 @@
 [
   {
+    "id": "pack_EXPB02_2026-12-28",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · EXPB02 (12:00)",
+    "message": "Họp Online Quên Tắt Cam · JEV 0.8777 · khung 12:00 ngày 28/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/EXPB02/",
+    "date_vn": "2026-12-28",
+    "created_at": "2026-12-28T02:02:10+00:00"
+  },
+  {
     "id": "pack_EXPA02_2026-12-28",
     "kind": "video_ready",
     "title": "Video sẵn sàng · EXPA02 (21:00)",
