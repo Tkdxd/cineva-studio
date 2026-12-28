@@ -1,5 +1,14 @@
 [
   {
+    "id": "metrics_2026-12-28",
+    "kind": "metrics_sync",
+    "title": "Đồng bộ số liệu 22:30 (+260 views, +0 tim)",
+    "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
+    "date_vn": "2026-12-28",
+    "created_at": "2026-12-28T15:31:02+00:00"
+  },
+  {
     "id": "pack_EXPC02_2026-12-28",
     "kind": "video_ready",
     "title": "Video sẵn sàng · EXPC02 (19:45)",
