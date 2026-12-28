@@ -69,5 +69,21 @@
     "format_template": "editorial",
     "schedule_date_vn": "2026-12-28",
     "published_at": "2026-12-28T02:02:10+00:00"
+  },
+  {
+    "product_id": "EXPC02",
+    "product_name": "Serum Dưỡng Sáng Trà Xanh Rau Má",
+    "slug": "serum-tra-xanh-rau-ma-vfx",
+    "slot_vn": "19:45",
+    "pillar": "pillar_c_commercial_3d_vfx",
+    "jev_score": 0.8127,
+    "size_mb": 13.26,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC02/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/serum-tra-xanh-rau-ma-vfx_viral_final.mp4",
+    "caption_vi": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn không nhờn rít. Bạn thích tối giản hay cầu kỳ? Bình luận 1 hoặc 2 👇",
+    "audio_mood": "cinematic_warm",
+    "format_template": "editorial",
+    "schedule_date_vn": "2026-12-28",
+    "published_at": "2026-12-28T05:46:31+00:00"
   }
 ]
