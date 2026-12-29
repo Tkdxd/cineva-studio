@@ -101,5 +101,21 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-29",
     "published_at": "2026-12-29T02:12:19+00:00"
+  },
+  {
+    "product_id": "EXPT03",
+    "product_name": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast",
+    "slug": "notebooklm-tom-tat-tai-lieu-mien-phi",
+    "slot_vn": "19:45",
+    "pillar": "pillar_b_tech_tutorial_beginner",
+    "jev_score": 0.8719,
+    "size_mb": 18.36,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/notebooklm-tom-tat-tai-lieu-mien-phi_viral_final.mp4",
+    "caption_vi": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, thả file PDF hoặc link YouTube bài giảng vào là nghe gọn kiểu trò chuyện, vẽ sơ đồ tư duy và làm thẻ ôn tập có dẫn chứng trang gốc 📚 Nói thật giới hạn miễn phí: 100 sổ tay, 50 tài liệu/sổ, không cần thẻ ngân hàng! Bạn định đọc PDF hay ôn thi trước? Bình luận nhé!",
+    "audio_mood": "",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-29",
+    "published_at": "2026-12-29T05:15:16+00:00"
   }
 ]

@@ -1,5 +1,14 @@
 [
   {
+    "id": "pack_EXPT03_2026-12-29",
+    "kind": "video_ready",
+    "title": "Video sẵn sàng · EXPT03 (19:45)",
+    "message": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast · JEV 0.8719 · khung 19:45 ngày 29/12/2026.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/",
+    "date_vn": "2026-12-29",
+    "created_at": "2026-12-29T05:15:16+00:00"
+  },
+  {
     "id": "metrics_2026-12-29",
     "kind": "metrics_sync",
     "title": "Đồng bộ số liệu 22:30 (+260 views, +0 tim)",
