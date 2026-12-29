@@ -10,7 +10,11 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4",
     "schedule_date_vn": "2026-12-27",
-    "published_at": "2026-12-27T04:06:22+00:00"
+    "published_at": "2026-12-27T04:06:22+00:00",
+    "genre_profile": "pet_comedy",
+    "genre_label_vi": "Thú cưng hài",
+    "duration_sec": 15.0,
+    "audio_mood": "playful_pizzicato"
   },
   {
     "product_id": "EXPA01V3",
@@ -23,7 +27,11 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4",
     "schedule_date_vn": "2026-12-27",
-    "published_at": "2026-12-27T04:11:02+00:00"
+    "published_at": "2026-12-27T04:11:02+00:00",
+    "genre_profile": "horror_story",
+    "genre_label_vi": "Truyện bí ẩn / Kinh dị",
+    "duration_sec": 13.0,
+    "audio_mood": "suspense_pulse"
   },
   {
     "product_id": "EXPC01V5",
@@ -36,7 +44,11 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4",
     "schedule_date_vn": "2026-12-27",
-    "published_at": "2026-12-27T04:40:18+00:00"
+    "published_at": "2026-12-27T04:40:18+00:00",
+    "genre_profile": "commercial_product",
+    "genre_label_vi": "Quảng cáo 3D VFX",
+    "duration_sec": 8.0,
+    "audio_mood": "zen_koto_asmr"
   },
   {
     "product_id": "EXPA02",
@@ -52,7 +64,10 @@
     "audio_mood": "suspense_pulse",
     "format_template": "editorial",
     "schedule_date_vn": "2026-12-28",
-    "published_at": "2026-12-27T19:09:27+00:00"
+    "published_at": "2026-12-27T19:09:27+00:00",
+    "genre_profile": "horror_story",
+    "genre_label_vi": "Truyện bí ẩn / Kinh dị",
+    "duration_sec": 28.01
   },
   {
     "product_id": "EXPB02",
@@ -68,7 +83,10 @@
     "audio_mood": "playful_pizzicato",
     "format_template": "editorial",
     "schedule_date_vn": "2026-12-28",
-    "published_at": "2026-12-28T02:02:10+00:00"
+    "published_at": "2026-12-28T02:02:10+00:00",
+    "genre_profile": "real_life_vlog",
+    "genre_label_vi": "Vlog đời thực",
+    "duration_sec": 24.0
   },
   {
     "product_id": "EXPC02",
@@ -84,7 +102,10 @@
     "audio_mood": "cinematic_warm",
     "format_template": "editorial",
     "schedule_date_vn": "2026-12-28",
-    "published_at": "2026-12-28T05:46:31+00:00"
+    "published_at": "2026-12-28T05:46:31+00:00",
+    "genre_profile": "commercial_product",
+    "genre_label_vi": "Quảng cáo 3D VFX",
+    "duration_sec": 18.5
   },
   {
     "product_id": "EXPB03",
@@ -100,7 +121,10 @@
     "audio_mood": "playful_pizzicato",
     "format_template": "",
     "schedule_date_vn": "2026-12-29",
-    "published_at": "2026-12-29T02:12:19+00:00"
+    "published_at": "2026-12-29T02:12:19+00:00",
+    "genre_profile": "comedy_funny",
+    "genre_label_vi": "Hài công sở / Đời sống",
+    "duration_sec": 19.0
   },
   {
     "product_id": "EXPT03",
@@ -113,9 +137,12 @@
     "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/",
     "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/notebooklm-tom-tat-tai-lieu-mien-phi_viral_final.mp4",
     "caption_vi": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, thả file PDF hoặc link YouTube bài giảng vào là nghe gọn kiểu trò chuyện, vẽ sơ đồ tư duy và làm thẻ ôn tập có dẫn chứng trang gốc 📚 Nói thật giới hạn miễn phí: 100 sổ tay, 50 tài liệu/sổ, không cần thẻ ngân hàng! Bạn định đọc PDF hay ôn thi trước? Bình luận nhé!",
-    "audio_mood": "",
+    "audio_mood": "upbeat_editorial",
     "format_template": "",
     "schedule_date_vn": "2026-12-29",
-    "published_at": "2026-12-29T05:15:16+00:00"
+    "published_at": "2026-12-29T05:15:16+00:00",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 38.66
   }
 ]

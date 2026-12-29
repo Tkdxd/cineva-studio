@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0B0B0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -35,12 +37,62 @@
     html, body { background: var(--bg); color: var(--ink); }
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 92px);
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 124px);
       font-family: var(--font-sans);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 520px; margin: 0 auto; }
+    .ptr-indicator {
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      transition: height 0.22s ease, opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .ptr-indicator.dragging { transition: none; }
+    .ptr-indicator.ready { color: var(--ink); }
+    .ptr-indicator.refreshing { color: var(--ink); }
+    .ptr-indicator.done { color: #86E2B2; }
+    .ptr-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      transition: transform 0.18s ease;
+    }
+    .ptr-indicator.ready .ptr-icon { transform: rotate(180deg); }
+    .ptr-indicator.refreshing .ptr-icon { animation: ptrSpin 0.8s linear infinite; }
+    @keyframes ptrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .reload-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .reload-btn:active { color: var(--ink); border-color: var(--ink); }
+    .reload-btn.spinning svg { animation: ptrSpin 0.75s linear infinite; }
     .hdr {
       display: flex;
       justify-content: space-between;
@@ -648,13 +700,22 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="ptr-indicator" id="ptrIndicator" aria-live="polite">
+      <span class="ptr-icon" id="ptrIcon">↓</span>
+      <span id="ptrText">Kéo xuống để làm mới</span>
+    </div>
     <header class="hdr">
       <div>
         <div class="wordmark"><span class="rec-dot"></span><span>CINEVA STUDIO</span></div>
         <h1>Production <em>Desk</em></h1>
         <div class="hdr-date" id="hdrDate">Hôm nay · Thứ 3, 29/12/2026</div>
       </div>
-      <div class="counter" id="readyCount">2/3 sẵn sàng</div>
+      <div class="hdr-right">
+        <button class="reload-btn" id="reloadTabBtn" type="button" aria-label="Làm mới tab hiện tại" title="Làm mới">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <div class="counter" id="readyCount">2/3 sẵn sàng</div>
+      </div>
     </header>
 
     <section class="tab-panel active" id="tab-schedule">
@@ -673,7 +734,7 @@
       <span class="status-tag ok">Sẵn sàng</span>
     </div>
     <div class="name">Ly Trà Sữa Cuối Cùng Ở Văn Phòng</div>
-    <div class="sub">pillar_b_office_comedy_twist · playful_pizzicato · JEV 0.8985</div>
+    <div class="sub">Hài công sở / Đời sống · Nhạc vui nhộn · 19.0s · JEV 0.8985</div>
     <div class="card-actions">
       <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPB03/">Mở gói đăng</a>
       <button class="act-toggle" type="button" data-toggle-pid="EXPB03">Đã hẹn lịch</button>
@@ -688,7 +749,7 @@
       <span class="status-tag ok">Sẵn sàng</span>
     </div>
     <div class="name">NotebookLM Miễn Phí — Tóm Tắt PDF &amp; YouTube Thành Podcast</div>
-    <div class="sub">pillar_b_tech_tutorial_beginner · JEV 0.8719</div>
+    <div class="sub">Công nghệ · Hướng dẫn · Nhịp biên tập · 38.7s · JEV 0.8719</div>
     <div class="card-actions">
       <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPT03/">Mở gói đăng</a>
       <button class="act-toggle" type="button" data-toggle-pid="EXPT03">Đã hẹn lịch</button>
@@ -735,7 +796,7 @@
     <span class="status-tag">JEV 0.8719</span>
   </div>
   <div class="name">NotebookLM Miễn Phí — Tóm Tắt PDF &amp; YouTube Thành Podcast</div>
-  <div class="sub">pillar_b_tech_tutorial_beginner · 18.4 MB</div>
+  <div class="sub">Công nghệ · Hướng dẫn · 38.7s · 18.4 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPT03/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPT03">Đã hẹn lịch</button>
@@ -746,7 +807,7 @@
     <span class="status-tag">JEV 0.8985</span>
   </div>
   <div class="name">Ly Trà Sữa Cuối Cùng Ở Văn Phòng</div>
-  <div class="sub">pillar_b_office_comedy_twist · 20.0 MB</div>
+  <div class="sub">Hài công sở / Đời sống · 19.0s · 20.0 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPB03/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPB03">Đã hẹn lịch</button>
@@ -761,7 +822,7 @@
     <span class="status-tag">JEV 0.8127</span>
   </div>
   <div class="name">Serum Dưỡng Sáng Trà Xanh Rau Má</div>
-  <div class="sub">pillar_c_commercial_3d_vfx · 13.3 MB</div>
+  <div class="sub">Quảng cáo 3D VFX · 18.5s · 13.3 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC02/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPC02">Đã hẹn lịch</button>
@@ -772,7 +833,7 @@
     <span class="status-tag">JEV 0.8777</span>
   </div>
   <div class="name">Họp Online Quên Tắt Cam</div>
-  <div class="sub">office_pov_twist · 15.3 MB</div>
+  <div class="sub">Vlog đời thực · 24.0s · 15.3 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPB02/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPB02">Đã hẹn lịch</button>
@@ -783,7 +844,7 @@
     <span class="status-tag">JEV 0.8355</span>
   </div>
   <div class="name">Thang Máy Tầng B2 Lúc 2H Sáng</div>
-  <div class="sub">pillar_a_horror_story_twist · 36.3 MB</div>
+  <div class="sub">Truyện bí ẩn / Kinh dị · 28.0s · 36.3 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA02/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPA02">Đã hẹn lịch</button>
@@ -798,7 +859,7 @@
     <span class="status-tag">JEV 0.8316</span>
   </div>
   <div class="name">Matcha Uji Bọt Mịn Chuẩn Quán</div>
-  <div class="sub">pillar_c_commercial_3d_vfx · 6.4 MB</div>
+  <div class="sub">Quảng cáo 3D VFX · 8.0s · 6.4 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPC01V5">Đã hẹn lịch</button>
@@ -809,7 +870,7 @@
     <span class="status-tag">JEV 0.8293</span>
   </div>
   <div class="name">Đơn Hàng 3 Giờ Sáng</div>
-  <div class="sub">pillar_a_horror_story_twist · 22.4 MB</div>
+  <div class="sub">Truyện bí ẩn / Kinh dị · 13.0s · 22.4 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="EXPA01V3">Đã hẹn lịch</button>
@@ -820,7 +881,7 @@
     <span class="status-tag">JEV 0.8336</span>
   </div>
   <div class="name">Boss Mèo Xám Ánh Mắt Phán Xét</div>
-  <div class="sub">pillar_b_pet_cat_boss_fast_cut · 28.6 MB</div>
+  <div class="sub">Thú cưng hài · 15.0s · 28.6 MB</div>
   <div class="card-actions">
     <a class="act-primary" href="https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/">Lưu Ảnh &amp; Copy</a>
     <button class="act-toggle" type="button" data-toggle-pid="NEWS01V2">Đã hẹn lịch</button>
@@ -855,7 +916,7 @@
     <span class="mono-id">29/12/2026</span>
     <span class="status-tag ">Số liệu</span>
   </div>
-  <div class="name">Đồng bộ số liệu 22:30 (+260 views, +0 tim)</div>
+  <div class="name">Đồng bộ số liệu 09:54 (+283 views, +0 tim)</div>
   <div class="sub">Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger, mid_video_monotony.</div>
 </a>
 <a class="slate-card notif-card" href="https://tkdxd.github.io/cineva-studio/pack/EXPB03/" data-notif-id="pack_EXPB03_2026-12-29" data-notif-url="https://tkdxd.github.io/cineva-studio/pack/EXPB03/">
@@ -987,14 +1048,50 @@
     const KEY_PREFIX = "cineva_posted_";
     const NOTIF_READ_KEY = "cineva_notif_read_v1";
     const VAPID_PUBLIC_KEY = "BPOsphh_lttM3hxVtpMbl4fw20uJsN8iFJ98R8vyLZhyvbT9RQw78JDEPWgmGojpO6e43VCRuHWsUMneZeI6NRM";
-    const INITIAL_PACKS = [{"product_id": "EXPT03", "product_name": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast", "slug": "notebooklm-tom-tat-tai-lieu-mien-phi", "slot_vn": "19:45", "pillar": "pillar_b_tech_tutorial_beginner", "jev_score": 0.8719, "size_mb": 18.36, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/notebooklm-tom-tat-tai-lieu-mien-phi_viral_final.mp4", "caption_vi": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, thả file PDF hoặc link YouTube bài giảng vào là nghe gọn kiểu trò chuyện, vẽ sơ đồ tư duy và làm thẻ ôn tập có dẫn chứng trang gốc 📚 Nói thật giới hạn miễn phí: 100 sổ tay, 50 tài liệu/sổ, không cần thẻ ngân hàng! Bạn định đọc PDF hay ôn thi trước? Bình luận nhé!", "audio_mood": "", "format_template": "", "schedule_date_vn": "2026-12-29", "published_at": "2026-12-29T05:15:16+00:00", "schedule_date_dmy": "29/12/2026"}, {"product_id": "EXPB03", "product_name": "Ly Trà Sữa Cuối Cùng Ở Văn Phòng", "slug": "ly-tra-sua-cuoi-cung-van-phong", "slot_vn": "12:00", "pillar": "pillar_b_office_comedy_twist", "jev_score": 0.8985, "size_mb": 20.03, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPB03/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/ly-tra-sua-cuoi-cung-van-phong_viral_final.mp4", "caption_vi": "Trưa nóng mở tủ lạnh công ty thấy đúng ly trà sữa cuối cùng dán giấy cấm đụng của anh Tú... Lén nhấp một ngụm xong lật mặt sau ra thì đứng hình luôn! Gặp bẫy này bạn trả ly hay gánh luôn? Bình luận 1 hoặc 2!", "audio_mood": "playful_pizzicato", "format_template": "", "schedule_date_vn": "2026-12-29", "published_at": "2026-12-29T02:12:19+00:00", "schedule_date_dmy": "29/12/2026"}, {"product_id": "EXPC02", "product_name": "Serum Dưỡng Sáng Trà Xanh Rau Má", "slug": "serum-tra-xanh-rau-ma-vfx", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8127, "size_mb": 13.26, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/serum-tra-xanh-rau-ma-vfx_viral_final.mp4", "caption_vi": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn không nhờn rít. Bạn thích tối giản hay cầu kỳ? Bình luận 1 hoặc 2 👇", "audio_mood": "cinematic_warm", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-28T05:46:31+00:00", "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPB02", "product_name": "Họp Online Quên Tắt Cam", "slug": "hop-online-quen-tat-cam-twist", "slot_vn": "12:00", "pillar": "office_pov_twist", "jev_score": 0.8777, "size_mb": 15.35, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPB02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/hop-online-quen-tat-cam-twist_viral_final.mp4", "caption_vi": "8h sáng họp gấp, áo vest phẳng phiu cực uy tín... bỗng chuông cửa réo lên và cả phòng thấy nguyên chiếc quần đùi dứa vàng! Là bạn cười cho qua hay xin nghỉ luôn?", "audio_mood": "playful_pizzicato", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-28T02:02:10+00:00", "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPA02", "product_name": "Thang Máy Tầng B2 Lúc 2H Sáng", "slug": "thang-may-tang-b2-2h-sang", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8355, "size_mb": 36.29, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/thang-may-tang-b2-2h-sang_viral_final.mp4", "caption_vi": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lên... Là bạn, chạy ra tầng hầm hay ở lại?", "audio_mood": "suspense_pulse", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-27T19:09:27+00:00", "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPC01V5", "product_name": "Matcha Uji Bọt Mịn Chuẩn Quán", "slug": "matcha-uji-zen-clean", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8316, "size_mb": 6.39, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:40:18+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "EXPA01V3", "product_name": "Đơn Hàng 3 Giờ Sáng", "slug": "don-hang-3h-sang-v3", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8293, "size_mb": 22.41, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:11:02+00:00", "schedule_date_dmy": "27/12/2026"}, {"product_id": "NEWS01V2", "product_name": "Boss Mèo Xám Ánh Mắt Phán Xét", "slug": "boss-meo-xam-hot-news", "slot_vn": "12:00", "pillar": "pillar_b_pet_cat_boss_fast_cut", "jev_score": 0.8336, "size_mb": 28.59, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:06:22+00:00", "schedule_date_dmy": "27/12/2026"}];
-    const INITIAL_NOTIFICATIONS = [{"id": "pack_EXPT03_2026-12-29", "kind": "video_ready", "title": "Video sẵn sàng · EXPT03 (19:45)", "message": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast · JEV 0.8719 · khung 19:45 ngày 29/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/", "date_vn": "2026-12-29", "created_at": "2026-12-29T05:15:16+00:00"}, {"id": "metrics_2026-12-29", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+260 views, +0 tim)", "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger, mid_video_monotony.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-29", "created_at": "2026-12-29T02:54:07+00:00"}, {"id": "pack_EXPB03_2026-12-29", "kind": "video_ready", "title": "Video sẵn sàng · EXPB03 (12:00)", "message": "Ly Trà Sữa Cuối Cùng Ở Văn Phòng · JEV 0.8985 · khung 12:00 ngày 29/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPB03/", "date_vn": "2026-12-29", "created_at": "2026-12-29T02:12:19+00:00"}, {"id": "metrics_2026-12-28", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+260 views, +0 tim)", "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-28", "created_at": "2026-12-28T15:31:02+00:00"}, {"id": "pack_EXPC02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPC02 (19:45)", "message": "Serum Dưỡng Sáng Trà Xanh Rau Má · JEV 0.8127 · khung 19:45 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC02/", "date_vn": "2026-12-28", "created_at": "2026-12-28T05:46:31+00:00"}, {"id": "pack_EXPB02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPB02 (12:00)", "message": "Họp Online Quên Tắt Cam · JEV 0.8777 · khung 12:00 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPB02/", "date_vn": "2026-12-28", "created_at": "2026-12-28T02:02:10+00:00"}, {"id": "pack_EXPA02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPA02 (21:00)", "message": "Thang Máy Tầng B2 Lúc 2H Sáng · JEV 0.8355 · khung 21:00 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "date_vn": "2026-12-28", "created_at": "2026-12-27T19:09:27+00:00"}, {"id": "metrics_2026-12-27", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+121 views, +8 tim)", "message": "Top: Đi làm về trễ và bị Boss Mèo Xám duyệt đơn (69 views, 8 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-27", "created_at": "2026-12-27T15:30:32+00:00"}, {"id": "pack_EXPC01V5_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPC01V5 (19:45)", "message": "Matcha Uji Bọt Mịn Chuẩn Quán · JEV 0.8316 · khung 19:45 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:40:18+00:00"}, {"id": "pack_EXPA01V3_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPA01V3 (21:00)", "message": "Đơn Hàng 3 Giờ Sáng · JEV 0.8293 · khung 21:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:11:02+00:00"}, {"id": "pack_NEWS01V2_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · NEWS01V2 (12:00)", "message": "Boss Mèo Xám Ánh Mắt Phán Xét · JEV 0.8336 · khung 12:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:06:22+00:00"}];
+    const INITIAL_PACKS = [{"product_id": "EXPT03", "product_name": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast", "slug": "notebooklm-tom-tat-tai-lieu-mien-phi", "slot_vn": "19:45", "pillar": "pillar_b_tech_tutorial_beginner", "jev_score": 0.8719, "size_mb": 18.36, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/notebooklm-tom-tat-tai-lieu-mien-phi_viral_final.mp4", "caption_vi": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, thả file PDF hoặc link YouTube bài giảng vào là nghe gọn kiểu trò chuyện, vẽ sơ đồ tư duy và làm thẻ ôn tập có dẫn chứng trang gốc 📚 Nói thật giới hạn miễn phí: 100 sổ tay, 50 tài liệu/sổ, không cần thẻ ngân hàng! Bạn định đọc PDF hay ôn thi trước? Bình luận nhé!", "audio_mood": "upbeat_editorial", "format_template": "", "schedule_date_vn": "2026-12-29", "published_at": "2026-12-29T05:15:16+00:00", "genre_profile": "tech_review_data", "genre_label_vi": "Công nghệ · Hướng dẫn", "duration_sec": 38.66, "schedule_date_dmy": "29/12/2026"}, {"product_id": "EXPB03", "product_name": "Ly Trà Sữa Cuối Cùng Ở Văn Phòng", "slug": "ly-tra-sua-cuoi-cung-van-phong", "slot_vn": "12:00", "pillar": "pillar_b_office_comedy_twist", "jev_score": 0.8985, "size_mb": 20.03, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPB03/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/ly-tra-sua-cuoi-cung-van-phong_viral_final.mp4", "caption_vi": "Trưa nóng mở tủ lạnh công ty thấy đúng ly trà sữa cuối cùng dán giấy cấm đụng của anh Tú... Lén nhấp một ngụm xong lật mặt sau ra thì đứng hình luôn! Gặp bẫy này bạn trả ly hay gánh luôn? Bình luận 1 hoặc 2!", "audio_mood": "playful_pizzicato", "format_template": "", "schedule_date_vn": "2026-12-29", "published_at": "2026-12-29T02:12:19+00:00", "genre_profile": "comedy_funny", "genre_label_vi": "Hài công sở / Đời sống", "duration_sec": 19.0, "schedule_date_dmy": "29/12/2026"}, {"product_id": "EXPC02", "product_name": "Serum Dưỡng Sáng Trà Xanh Rau Má", "slug": "serum-tra-xanh-rau-ma-vfx", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8127, "size_mb": 13.26, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/serum-tra-xanh-rau-ma-vfx_viral_final.mp4", "caption_vi": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn không nhờn rít. Bạn thích tối giản hay cầu kỳ? Bình luận 1 hoặc 2 👇", "audio_mood": "cinematic_warm", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-28T05:46:31+00:00", "genre_profile": "commercial_product", "genre_label_vi": "Quảng cáo 3D VFX", "duration_sec": 18.5, "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPB02", "product_name": "Họp Online Quên Tắt Cam", "slug": "hop-online-quen-tat-cam-twist", "slot_vn": "12:00", "pillar": "office_pov_twist", "jev_score": 0.8777, "size_mb": 15.35, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPB02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/hop-online-quen-tat-cam-twist_viral_final.mp4", "caption_vi": "8h sáng họp gấp, áo vest phẳng phiu cực uy tín... bỗng chuông cửa réo lên và cả phòng thấy nguyên chiếc quần đùi dứa vàng! Là bạn cười cho qua hay xin nghỉ luôn?", "audio_mood": "playful_pizzicato", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-28T02:02:10+00:00", "genre_profile": "real_life_vlog", "genre_label_vi": "Vlog đời thực", "duration_sec": 24.0, "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPA02", "product_name": "Thang Máy Tầng B2 Lúc 2H Sáng", "slug": "thang-may-tang-b2-2h-sang", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8355, "size_mb": 36.29, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/thang-may-tang-b2-2h-sang_viral_final.mp4", "caption_vi": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lên... Là bạn, chạy ra tầng hầm hay ở lại?", "audio_mood": "suspense_pulse", "format_template": "editorial", "schedule_date_vn": "2026-12-28", "published_at": "2026-12-27T19:09:27+00:00", "genre_profile": "horror_story", "genre_label_vi": "Truyện bí ẩn / Kinh dị", "duration_sec": 28.01, "schedule_date_dmy": "28/12/2026"}, {"product_id": "EXPC01V5", "product_name": "Matcha Uji Bọt Mịn Chuẩn Quán", "slug": "matcha-uji-zen-clean", "slot_vn": "19:45", "pillar": "pillar_c_commercial_3d_vfx", "jev_score": 0.8316, "size_mb": 6.39, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/matcha-uji-zen-clean_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:40:18+00:00", "genre_profile": "commercial_product", "genre_label_vi": "Quảng cáo 3D VFX", "duration_sec": 8.0, "audio_mood": "zen_koto_asmr", "schedule_date_dmy": "27/12/2026"}, {"product_id": "EXPA01V3", "product_name": "Đơn Hàng 3 Giờ Sáng", "slug": "don-hang-3h-sang-v3", "slot_vn": "21:00", "pillar": "pillar_a_horror_story_twist", "jev_score": 0.8293, "size_mb": 22.41, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/don-hang-3h-sang-v3_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:11:02+00:00", "genre_profile": "horror_story", "genre_label_vi": "Truyện bí ẩn / Kinh dị", "duration_sec": 13.0, "audio_mood": "suspense_pulse", "schedule_date_dmy": "27/12/2026"}, {"product_id": "NEWS01V2", "product_name": "Boss Mèo Xám Ánh Mắt Phán Xét", "slug": "boss-meo-xam-hot-news", "slot_vn": "12:00", "pillar": "pillar_b_pet_cat_boss_fast_cut", "jev_score": 0.8336, "size_mb": 28.59, "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/boss-meo-xam-hot-news_viral_final.mp4", "schedule_date_vn": "2026-12-27", "published_at": "2026-12-27T04:06:22+00:00", "genre_profile": "pet_comedy", "genre_label_vi": "Thú cưng hài", "duration_sec": 15.0, "audio_mood": "playful_pizzicato", "schedule_date_dmy": "27/12/2026"}];
+    const INITIAL_NOTIFICATIONS = [{"id": "pack_EXPT03_2026-12-29", "kind": "video_ready", "title": "Video sẵn sàng · EXPT03 (19:45)", "message": "NotebookLM Miễn Phí — Tóm Tắt PDF & YouTube Thành Podcast · JEV 0.8719 · khung 19:45 ngày 29/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/", "date_vn": "2026-12-29", "created_at": "2026-12-29T05:15:16+00:00"}, {"id": "metrics_2026-12-29", "kind": "metrics_sync", "title": "Đồng bộ số liệu 09:54 (+283 views, +0 tim)", "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger, mid_video_monotony.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-29", "created_at": "2026-12-29T02:54:07+00:00"}, {"id": "pack_EXPB03_2026-12-29", "kind": "video_ready", "title": "Video sẵn sàng · EXPB03 (12:00)", "message": "Ly Trà Sữa Cuối Cùng Ở Văn Phòng · JEV 0.8985 · khung 12:00 ngày 29/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPB03/", "date_vn": "2026-12-29", "created_at": "2026-12-29T02:12:19+00:00"}, {"id": "metrics_2026-12-28", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+260 views, +0 tim)", "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-28", "created_at": "2026-12-28T15:31:02+00:00"}, {"id": "pack_EXPC02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPC02 (19:45)", "message": "Serum Dưỡng Sáng Trà Xanh Rau Má · JEV 0.8127 · khung 19:45 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC02/", "date_vn": "2026-12-28", "created_at": "2026-12-28T05:46:31+00:00"}, {"id": "pack_EXPB02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPB02 (12:00)", "message": "Họp Online Quên Tắt Cam · JEV 0.8777 · khung 12:00 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPB02/", "date_vn": "2026-12-28", "created_at": "2026-12-28T02:02:10+00:00"}, {"id": "pack_EXPA02_2026-12-28", "kind": "video_ready", "title": "Video sẵn sàng · EXPA02 (21:00)", "message": "Thang Máy Tầng B2 Lúc 2H Sáng · JEV 0.8355 · khung 21:00 ngày 28/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA02/", "date_vn": "2026-12-28", "created_at": "2026-12-27T19:09:27+00:00"}, {"id": "metrics_2026-12-27", "kind": "metrics_sync", "title": "Đồng bộ số liệu 22:30 (+121 views, +8 tim)", "message": "Top: Đi làm về trễ và bị Boss Mèo Xám duyệt đơn (69 views, 8 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.", "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics", "date_vn": "2026-12-27", "created_at": "2026-12-27T15:30:32+00:00"}, {"id": "pack_EXPC01V5_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPC01V5 (19:45)", "message": "Matcha Uji Bọt Mịn Chuẩn Quán · JEV 0.8316 · khung 19:45 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPC01V5/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:40:18+00:00"}, {"id": "pack_EXPA01V3_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · EXPA01V3 (21:00)", "message": "Đơn Hàng 3 Giờ Sáng · JEV 0.8293 · khung 21:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/EXPA01V3/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:11:02+00:00"}, {"id": "pack_NEWS01V2_2026-12-27", "kind": "video_ready", "title": "Video sẵn sàng · NEWS01V2 (12:00)", "message": "Boss Mèo Xám Ánh Mắt Phán Xét · JEV 0.8336 · khung 12:00 ngày 27/12/2026.", "url": "https://tkdxd.github.io/cineva-studio/pack/NEWS01V2/", "date_vn": "2026-12-27", "created_at": "2026-12-27T04:06:22+00:00"}];
     const BASE_URL = "https://tkdxd.github.io/cineva-studio";
     const DAILY_SLOTS = [{"slot": "12:00", "label": "Pillar B · Giải trí / Hài hước / Đời sống", "mood": "Sáng tạo mới mỗi ngày"}, {"slot": "19:45", "label": "Pillar C · Commercial 3D VFX / Sản phẩm mới", "mood": "Xoay vòng ngành hàng mỗi ngày"}, {"slot": "21:00", "label": "Pillar A · Truyện ngắn / Plot Twist / Kinh dị", "mood": "Kịch bản mới mỗi ngày"}];
     const VN_WEEKDAYS = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    const GENRE_LABELS_VI = {"comedy_funny": "Hài công sở / Đời sống", "tech_review_data": "Công nghệ · Hướng dẫn", "commercial_product": "Quảng cáo 3D VFX", "horror_story": "Truyện bí ẩn / Kinh dị", "pet_comedy": "Thú cưng hài", "real_life_vlog": "Vlog đời thực", "culinary_fnb": "Ẩm thực / Công thức", "animation_cartoon": "Hoạt hình / 2D-3D", "music_mv": "MV Nhạc", "asmr_healing": "ASMR / Chữa lành", "cinematic_storytelling": "Phim ngắn điện ảnh", "news_editorial": "Điểm tin / Biên tập", "default": "Nội dung Cineva"};
+    const MOOD_LABELS_VI = {"playful_pizzicato": "Nhạc vui nhộn", "upbeat_editorial": "Nhịp biên tập", "zen_koto_asmr": "ASMR thư giãn", "suspense_pulse": "Âm thanh hồi hộp", "cinematic_warm": "Điện ảnh ấm áp", "beat_synced_mv": "Bắt nhịp MV", "streetwear_bounce": "Nhịp đường phố"};
     let allNotifications = INITIAL_NOTIFICATIONS.slice();
     let currentFilter = "all";
     let metricsLoaded = false;
+    let activeTabId = "tab-schedule";
+    let lastTodayYmd = "";
+    let lastPacksRefreshAt = 0;
+    let lastNotifsRefreshAt = 0;
+    let lastMetricsRefreshAt = 0;
+    let swRegistration = null;
+    let reloadInFlight = false;
+
+    function humanizePillarVi(pillar, genreProfile) {
+      const gid = String(genreProfile || "").trim();
+      if (gid && GENRE_LABELS_VI[gid] && gid !== "default") return GENRE_LABELS_VI[gid];
+      const raw = String(pillar || "").trim();
+      if (!raw) return GENRE_LABELS_VI.default;
+      const low = raw.toLowerCase();
+      if (low.indexOf("tech_tutorial") !== -1 || low.indexOf("tech_review") !== -1 || low.indexOf("screencast") !== -1 || low.indexOf("tutorial") !== -1) return GENRE_LABELS_VI.tech_review_data;
+      if (low.indexOf("office") !== -1 || low.indexOf("comedy") !== -1) return GENRE_LABELS_VI.comedy_funny;
+      if (low.indexOf("horror") !== -1 || low.indexOf("mystery") !== -1) return GENRE_LABELS_VI.horror_story;
+      if (low.indexOf("pet") !== -1 || low.indexOf("cat") !== -1 || low.indexOf("dog") !== -1) return GENRE_LABELS_VI.pet_comedy;
+      if (low.indexOf("culinary") !== -1 || low.indexOf("recipe") !== -1) return GENRE_LABELS_VI.culinary_fnb;
+      if (low.indexOf("music") !== -1 || low.indexOf("mv") !== -1) return GENRE_LABELS_VI.music_mv;
+      if (low.indexOf("anime") !== -1 || low.indexOf("claymation") !== -1 || low.indexOf("animation") !== -1) return GENRE_LABELS_VI.animation_cartoon;
+      if (low.indexOf("asmr") !== -1 || low.indexOf("healing") !== -1) return GENRE_LABELS_VI.asmr_healing;
+      if (low.indexOf("news") !== -1 || low.indexOf("editorial") !== -1) return GENRE_LABELS_VI.news_editorial;
+      if (low.indexOf("cinematic") !== -1 || low.indexOf("storytelling") !== -1) return GENRE_LABELS_VI.cinematic_storytelling;
+      if (low.indexOf("vlog") !== -1 || low.indexOf("real_life") !== -1) return GENRE_LABELS_VI.real_life_vlog;
+      if (low.indexOf("commercial") !== -1 || low.indexOf("vfx") !== -1) return GENRE_LABELS_VI.commercial_product;
+      return raw.replace(/_/g, " ");
+    }
+
+    function humanizeMoodVi(mood) {
+      const k = String(mood || "").trim().toLowerCase();
+      if (!k) return "";
+      return MOOD_LABELS_VI[k] || k.replace(/_/g, " ");
+    }
 
     function getVnYmd(dateObj) {
       return new Intl.DateTimeFormat("en-CA", {
@@ -1040,6 +1137,7 @@
 
     let allPacks = INITIAL_PACKS.slice();
     let selectedDate = getVnYmd(new Date());
+    lastTodayYmd = selectedDate;
 
     function getDayLabel(ymd, todayYmd, yesterdayYmd, count, includeCount) {
       const dmy = formatDmy(ymd);
@@ -1119,11 +1217,12 @@
           if (m) {
             const pid = String(m.product_id || "");
             const name = String(m.product_name || pid);
-            const mPillar = String(m.pillar || item.label || "");
-            const mMood = String(m.audio_mood || "").trim();
+            const mLabel = humanizePillarVi(m.pillar || item.label || "", m.genre_profile || "");
+            const mMood = humanizeMoodVi(m.audio_mood || "");
             const jevS = (typeof m.jev_score === "number") ? m.jev_score.toFixed(4) : "N/A";
-            const subParts = [mPillar];
+            const subParts = [mLabel];
             if (mMood) subParts.push(mMood);
+            if (typeof m.duration_sec === "number" && m.duration_sec > 0) subParts.push(m.duration_sec.toFixed(1) + "s");
             subParts.push("JEV " + jevS);
             const packUrl = String(m.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
             return (
@@ -1198,8 +1297,11 @@
           const pid = String(p.product_id || "");
           const name = String(p.product_name || pid);
           const slot = String(p.slot_vn || "");
-          const pillar = String(p.pillar || "");
+          const pillarLabel = humanizePillarVi(p.pillar || "", p.genre_profile || "");
           const sizeMb = Number(p.size_mb || 0).toFixed(1);
+          const subParts = [pillarLabel];
+          if (typeof p.duration_sec === "number" && p.duration_sec > 0) subParts.push(p.duration_sec.toFixed(1) + "s");
+          subParts.push(sizeMb + " MB");
           const jevS = (typeof p.jev_score === "number") ? p.jev_score.toFixed(4) : "N/A";
           const packUrl = String(p.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
           return (
@@ -1209,7 +1311,7 @@
                 '<span class="status-tag">JEV ' + esc(jevS) + '</span>' +
               '</div>' +
               '<div class="name">' + esc(name) + '</div>' +
-              '<div class="sub">' + esc(pillar) + ' · ' + esc(sizeMb) + ' MB</div>' +
+              '<div class="sub">' + esc(subParts.join(" · ")) + '</div>' +
               '<div class="card-actions">' +
                 '<a class="act-primary" href="' + esc(packUrl) + '">Lưu Ảnh &amp; Copy</a>' +
                 '<button class="act-toggle" type="button" data-toggle-pid="' + esc(pid) + '">Đã hẹn lịch</button>' +
@@ -1223,17 +1325,21 @@
     }
 
     async function refreshPacksFromServer() {
-      try {
-        const resp = await fetch("./packs.json?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) return;
-        const fresh = await resp.json();
-        if (Array.isArray(fresh)) {
-          allPacks = fresh;
-          renderScheduleForDate(selectedDate);
-          renderProductsGrouped();
-          syncPostedUI();
+      const resp = await fetch("./packs.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("packs HTTP " + resp.status);
+      const fresh = await resp.json();
+      if (Array.isArray(fresh)) {
+        const nowToday = getVnYmd(new Date());
+        if (lastTodayYmd && selectedDate === lastTodayYmd && nowToday !== lastTodayYmd) {
+          selectedDate = nowToday;
         }
-      } catch (_e) {}
+        lastTodayYmd = nowToday;
+        allPacks = fresh;
+        lastPacksRefreshAt = Date.now();
+        renderScheduleForDate(selectedDate);
+        renderProductsGrouped();
+        syncPostedUI();
+      }
     }
 
     function esc(s) {
@@ -1381,15 +1487,14 @@
     }
 
     async function refreshNotificationsFromServer() {
-      try {
-        const resp = await fetch("./notifications.json?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) return;
-        const fresh = await resp.json();
-        if (Array.isArray(fresh)) {
-          allNotifications = fresh;
-          renderNotifications();
-        }
-      } catch (_e) {}
+      const resp = await fetch("./notifications.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("notifications HTTP " + resp.status);
+      const fresh = await resp.json();
+      if (Array.isArray(fresh)) {
+        allNotifications = fresh;
+        lastNotifsRefreshAt = Date.now();
+        renderNotifications();
+      }
     }
 
     function syncPushSetupDisclosure() {
@@ -1402,26 +1507,38 @@
     function switchTab(tabId) {
       const aliases = { "metrics": "tab-metrics", "notify": "tab-notify", "schedule": "tab-schedule", "products": "tab-products" };
       const resolved = aliases[tabId] || tabId;
+      activeTabId = resolved;
       document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.toggle("active", p.id === resolved); });
       document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === resolved); });
       if (history.replaceState) history.replaceState(null, "", "#" + resolved);
-      if (resolved === "tab-metrics" && !metricsLoaded) loadMetrics();
-      if (resolved === "tab-notify") refreshNotificationsFromServer();
+      const nowMs = Date.now();
+      if (resolved === "tab-metrics") {
+        if (!metricsLoaded || (nowMs - lastMetricsRefreshAt) > 30000) loadMetrics(true).catch(function() {});
+      } else if (resolved === "tab-notify") {
+        if ((nowMs - lastNotifsRefreshAt) > 15000) refreshNotificationsFromServer().catch(function() {});
+      } else if (resolved === "tab-schedule" || resolved === "tab-products") {
+        if ((nowMs - lastPacksRefreshAt) > 30000) refreshPacksFromServer().catch(function() {});
+      }
     }
 
-    async function loadMetrics() {
+    async function loadMetrics(forceReload) {
+      if (metricsLoaded && !forceReload) return;
       const root = document.getElementById("metricsRoot");
       try {
         const resp = await fetch("./metrics_latest.json?t=" + Date.now(), { cache: "no-store" });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
         metricsLoaded = true;
+        lastMetricsRefreshAt = Date.now();
         const tot = data.totals || {};
         const videos = data.videos || [];
         const maxViews = Math.max(1, ...videos.map(function(v) { return Number(v.views || 0); }));
         const nvp = data.next_video_prescription || {};
         const diags = (data.diagnoses || []).join(", ") || "ổn định";
         const updated = data.updated_at ? new Date(data.updated_at).toLocaleString("vi-VN") : "—";
+        const bestWtHtml = (typeof tot.best_avg_watch_time_sec === "number" && tot.best_avg_watch_time_sec > 0)
+          ? ('<div class="metric-row"><span>TB xem cao nhất</span><strong>' + esc(tot.best_avg_watch_time_sec.toFixed(1)) + 's</strong></div>')
+          : "";
 
         let htmlOut =
           '<div class="hero-kpi">' +
@@ -1445,7 +1562,8 @@
           '<div class="info-card">' +
             '<div class="metric-row" style="border-top:0;padding-top:0;"><span>Chẩn đoán</span><strong>' + esc(diags) + '</strong></div>' +
             '<div class="metric-row"><span>Hook mở đầu</span><strong>≤ ' + esc(nvp.max_opening_shot_sec || 1.2) + 's</strong></div>' +
-            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>20–28s</strong></div>' +
+            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>18–60s theo thể loại</strong></div>' +
+            bestWtHtml +
             '<div class="metric-row"><span>CTA tranh luận cuối clip</span><strong>' + (nvp.debate_question_loop_cta ? "BẬT" : "TẮT") + '</strong></div>' +
           '</div>';
 
@@ -1455,6 +1573,9 @@
           const isTierPass = v.benchmark_status === "tier2_breakout" || v.benchmark_status === "tier1_passed";
           const tagCls = isTierPass ? "ok" : "warn";
           const tagTxt = v.benchmark_status === "tier2_breakout" ? "Tier-2" : (v.benchmark_status === "tier1_passed" ? "Tier-1" : "Dưới 100");
+          const wtPart = (typeof v.avg_watch_time_sec === "number" && v.avg_watch_time_sec > 0)
+            ? (" · TB xem " + v.avg_watch_time_sec.toFixed(1) + "s")
+            : "";
           htmlOut +=
             '<div class="slate-card" style="margin-bottom:10px;">' +
               '<div class="card-head">' +
@@ -1463,14 +1584,41 @@
               '</div>' +
               '<div class="name">' + esc(v.title) + '</div>' +
               '<div class="sub" style="font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums;">' +
-                esc(v.views) + ' views · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt' +
+                esc(v.views) + ' views · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt' + esc(wtPart) +
               '</div>' +
               '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
             '</div>';
         });
         root.innerHTML = htmlOut;
       } catch (_err) {
-        root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay.</p></div>';
+        if (!metricsLoaded) {
+          root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay.</p></div>';
+        }
+        throw _err;
+      }
+    }
+
+    async function reloadActiveTab(options) {
+      if (reloadInFlight) return { ok: true, skipped: true };
+      reloadInFlight = true;
+      const opts = options || {};
+      const btn = document.getElementById("reloadTabBtn");
+      if (btn) btn.classList.add("spinning");
+      try {
+        if (swRegistration && swRegistration.update) {
+          swRegistration.update().catch(function() {});
+        }
+        const jobs = [refreshPacksFromServer(), refreshNotificationsFromServer()];
+        if (opts.forceAll || activeTabId === "tab-metrics") {
+          jobs.push(loadMetrics(true));
+        }
+        await Promise.all(jobs);
+        return { ok: true };
+      } catch (_err) {
+        return { ok: false };
+      } finally {
+        reloadInFlight = false;
+        if (btn) btn.classList.remove("spinning");
       }
     }
 
@@ -1511,7 +1659,8 @@
     async function initServiceWorker() {
       if (!("serviceWorker" in navigator)) return null;
       try {
-        return await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+        swRegistration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+        return swRegistration;
       } catch (_e) {
         return null;
       }
@@ -1626,6 +1775,151 @@
       syncPostedUI();
     });
 
+    function nowHmVn() {
+      return new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date());
+    }
+
+    function showPtrResultAndCollapse(ok) {
+      const ind = document.getElementById("ptrIndicator");
+      const txt = document.getElementById("ptrText");
+      const ico = document.getElementById("ptrIcon");
+      if (!ind || !txt || !ico) return;
+      ind.classList.remove("dragging", "ready", "refreshing");
+      ind.style.height = "46px";
+      ind.style.opacity = "1";
+      if (ok) {
+        ind.classList.add("done");
+        ico.textContent = "✓";
+        txt.textContent = "Đã cập nhật · " + nowHmVn();
+      } else {
+        ico.textContent = "!";
+        txt.textContent = "Mất kết nối · giữ dữ liệu gần nhất";
+      }
+      setTimeout(function() {
+        ind.classList.remove("done", "ready", "refreshing");
+        ind.style.height = "0px";
+        ind.style.opacity = "0";
+        setTimeout(function() {
+          ico.textContent = "↓";
+          txt.textContent = "Kéo xuống để làm mới";
+        }, 220);
+      }, 850);
+    }
+
+    function triggerPtrReload() {
+      const ind = document.getElementById("ptrIndicator");
+      const txt = document.getElementById("ptrText");
+      const ico = document.getElementById("ptrIcon");
+      if (ind && txt && ico) {
+        ind.classList.remove("dragging", "ready", "done");
+        ind.classList.add("refreshing");
+        ind.style.height = "52px";
+        ind.style.opacity = "1";
+        ico.textContent = "↻";
+        txt.textContent = "Đang tải lại...";
+      }
+      reloadActiveTab({ forceAll: false }).then(function(res) {
+        showPtrResultAndCollapse(Boolean(res && res.ok));
+      });
+    }
+
+    const reloadBtnEl = document.getElementById("reloadTabBtn");
+    if (reloadBtnEl) {
+      reloadBtnEl.addEventListener("click", function() { triggerPtrReload(); });
+    }
+
+    (function bindHubPullToRefresh() {
+      const ind = document.getElementById("ptrIndicator");
+      const txt = document.getElementById("ptrText");
+      const ico = document.getElementById("ptrIcon");
+      if (!ind || !txt || !ico) return;
+      let startY = 0;
+      let startX = 0;
+      let pulling = false;
+      let triggered = false;
+      const THRESHOLD = 58;
+      function atTop() {
+        return (window.scrollY || document.documentElement.scrollTop || 0) <= 0;
+      }
+      function resetPtr() {
+        if (reloadInFlight) return;
+        ind.classList.remove("dragging", "ready", "refreshing", "done");
+        ind.style.height = "0px";
+        ind.style.opacity = "0";
+        txt.textContent = "Kéo xuống để làm mới";
+        ico.textContent = "↓";
+        pulling = false;
+        triggered = false;
+      }
+      document.addEventListener("touchstart", function(ev) {
+        if (reloadInFlight || !atTop() || !ev.touches || ev.touches.length !== 1) return;
+        const tgt = ev.target;
+        if (tgt && tgt.closest && tgt.closest("input, textarea, select, video, .date-strip")) return;
+        startY = ev.touches[0].clientY;
+        startX = ev.touches[0].clientX;
+        pulling = true;
+        triggered = false;
+      }, { passive: true });
+      document.addEventListener("touchmove", function(ev) {
+        if (!pulling || reloadInFlight || !ev.touches || ev.touches.length !== 1) return;
+        const dy = ev.touches[0].clientY - startY;
+        const dx = ev.touches[0].clientX - startX;
+        if (!atTop() || dy <= 0 || Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > Math.abs(dy) || dy <= 0) {
+            pulling = false;
+            resetPtr();
+          }
+          return;
+        }
+        if (dy > 6) ev.preventDefault();
+        const dist = Math.min(82, dy * 0.52);
+        ind.classList.add("dragging");
+        ind.style.height = Math.round(dist) + "px";
+        ind.style.opacity = Math.min(1, dist / 36).toFixed(2);
+        if (dist >= THRESHOLD) {
+          triggered = true;
+          ind.classList.add("ready");
+          txt.textContent = "Thả ra để tải lại";
+        } else {
+          triggered = false;
+          ind.classList.remove("ready");
+          txt.textContent = "Kéo xuống để làm mới";
+        }
+      }, { passive: false });
+      document.addEventListener("touchend", function() {
+        if (!pulling) return;
+        ind.classList.remove("dragging");
+        if (triggered) {
+          triggerPtrReload();
+        } else {
+          resetPtr();
+        }
+        pulling = false;
+      }, { passive: true });
+      document.addEventListener("touchcancel", function() {
+        if (pulling) resetPtr();
+      }, { passive: true });
+    })();
+
+    let lastResumeReloadAt = Date.now();
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible" && (Date.now() - lastResumeReloadAt) >= 15000) {
+        lastResumeReloadAt = Date.now();
+        reloadActiveTab({ forceAll: false });
+      }
+    });
+    window.addEventListener("pageshow", function(ev) {
+      if (ev.persisted && (Date.now() - lastResumeReloadAt) >= 15000) {
+        lastResumeReloadAt = Date.now();
+        reloadActiveTab({ forceAll: false });
+      }
+    });
+
     initServiceWorker();
     updatePushDiagnostics();
     syncPushSetupDisclosure();
@@ -1637,8 +1931,8 @@
       switchTab(initHash);
     }
     syncPostedUI();
-    refreshPacksFromServer();
-    refreshNotificationsFromServer();
+    refreshPacksFromServer().catch(function() {});
+    refreshNotificationsFromServer().catch(function() {});
   </script>
 </body>
 </html>

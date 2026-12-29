@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0B0B0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,12 +34,41 @@
     html, body { background: var(--bg); color: var(--ink); }
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px);
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 124px);
       font-family: var(--font-sans);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 480px; margin: 0 auto; }
+    .ptr-indicator {
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      transition: height 0.22s ease, opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .ptr-indicator.dragging { transition: none; }
+    .ptr-indicator.ready { color: var(--ink); }
+    .ptr-indicator.refreshing { color: var(--ink); }
+    .ptr-indicator.done { color: #86E2B2; }
+    .ptr-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      transition: transform 0.18s ease;
+    }
+    .ptr-indicator.ready .ptr-icon { transform: rotate(180deg); }
+    .ptr-indicator.refreshing .ptr-icon { animation: ptrSpin 0.8s linear infinite; }
+    @keyframes ptrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -249,6 +280,10 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="ptr-indicator" id="ptrIndicator" aria-live="polite">
+      <span class="ptr-icon" id="ptrIcon">↓</span>
+      <span id="ptrText">Kéo xuống để làm mới</span>
+    </div>
     <header class="topbar">
       <a class="hub-link" href="https://tkdxd.github.io/cineva-studio/pack/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Cineva Desk</span></a>
       <span class="slate-tag"><span class="rec-dot"></span>PACK · 9:16</span>
@@ -258,6 +293,7 @@
       <span>Hẹn 12:00 · 29/12/2026</span>
       <span class="spec-dot">/</span>
       <span>JEV 0.8985</span>
+      <span class="spec-dot">/</span><span>19.0s</span>
       <span class="spec-dot">/</span>
       <span>20.0 MB</span>
       <span class="spec-dot">/</span>
@@ -265,7 +301,7 @@
     </div>
 
     <h1>Ly Trà Sữa Cuối Cùng Ở Văn Phòng</h1>
-    <div class="meta">EXPB03 · ly-tra-sua-cuoi-cung-van-phong · pillar_b_office_comedy_twist</div>
+    <div class="meta">EXPB03 · Hài công sở / Đời sống · ly-tra-sua-cuoi-cung-van-phong</div>
 
     <div class="monitor-frame"><video id="vidPreview" class="vid-preview" playsinline muted controls preload="metadata" src="./ly-tra-sua-cuoi-cung-van-phong_viral_final.mp4"></video></div>
 
@@ -441,6 +477,84 @@
         }
       }, 1400);
     });
+
+    (function bindPackPullToRefresh() {
+      const ind = document.getElementById("ptrIndicator");
+      const txt = document.getElementById("ptrText");
+      const ico = document.getElementById("ptrIcon");
+      if (!ind || !txt || !ico) return;
+      let startY = 0;
+      let startX = 0;
+      let pulling = false;
+      let triggered = false;
+      const THRESHOLD = 58;
+      function atTop() {
+        return (window.scrollY || document.documentElement.scrollTop || 0) <= 0;
+      }
+      function resetPtr() {
+        ind.classList.remove("dragging", "ready", "refreshing", "done");
+        ind.style.height = "0px";
+        ind.style.opacity = "0";
+        txt.textContent = "Kéo xuống để làm mới";
+        ico.textContent = "↓";
+        pulling = false;
+        triggered = false;
+      }
+      document.addEventListener("touchstart", function(ev) {
+        if (!atTop() || !ev.touches || ev.touches.length !== 1) return;
+        const tgt = ev.target;
+        if (tgt && tgt.closest && tgt.closest("input, textarea, select, video")) return;
+        startY = ev.touches[0].clientY;
+        startX = ev.touches[0].clientX;
+        pulling = true;
+        triggered = false;
+      }, { passive: true });
+      document.addEventListener("touchmove", function(ev) {
+        if (!pulling || !ev.touches || ev.touches.length !== 1) return;
+        const dy = ev.touches[0].clientY - startY;
+        const dx = ev.touches[0].clientX - startX;
+        if (!atTop() || dy <= 0 || Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > Math.abs(dy) || dy <= 0) {
+            pulling = false;
+            resetPtr();
+          }
+          return;
+        }
+        if (dy > 6) ev.preventDefault();
+        const dist = Math.min(82, dy * 0.52);
+        ind.classList.add("dragging");
+        ind.style.height = Math.round(dist) + "px";
+        ind.style.opacity = Math.min(1, dist / 36).toFixed(2);
+        if (dist >= THRESHOLD) {
+          triggered = true;
+          ind.classList.add("ready");
+          txt.textContent = "Thả ra để tải lại";
+        } else {
+          triggered = false;
+          ind.classList.remove("ready");
+          txt.textContent = "Kéo xuống để làm mới";
+        }
+      }, { passive: false });
+      document.addEventListener("touchend", function() {
+        if (!pulling) return;
+        ind.classList.remove("dragging");
+        if (triggered) {
+          ind.classList.remove("ready");
+          ind.classList.add("refreshing");
+          ind.style.height = "52px";
+          ind.style.opacity = "1";
+          ico.textContent = "↻";
+          txt.textContent = "Đang tải lại...";
+          setTimeout(function() { window.location.reload(); }, 120);
+        } else {
+          resetPtr();
+        }
+        pulling = false;
+      }, { passive: true });
+      document.addEventListener("touchcancel", function() {
+        if (pulling) resetPtr();
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
