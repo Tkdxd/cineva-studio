@@ -85,5 +85,21 @@
     "format_template": "editorial",
     "schedule_date_vn": "2026-12-28",
     "published_at": "2026-12-28T05:46:31+00:00"
+  },
+  {
+    "product_id": "EXPB03",
+    "product_name": "Ly Trà Sữa Cuối Cùng Ở Văn Phòng",
+    "slug": "ly-tra-sua-cuoi-cung-van-phong",
+    "slot_vn": "12:00",
+    "pillar": "pillar_b_office_comedy_twist",
+    "jev_score": 0.8788,
+    "size_mb": 19.46,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPB03/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/ly-tra-sua-cuoi-cung-van-phong_viral_final.mp4",
+    "caption_vi": "Trưa nóng mở tủ lạnh công ty thấy đúng ly trà sữa cuối cùng dán giấy cấm đụng của anh Tú... Lén nhấp một ngụm xong lật mặt sau ra thì đứng hình luôn! Gặp bẫy này bạn trả ly hay gánh luôn? Bình luận 1 hoặc 2!",
+    "audio_mood": "playful_pizzicato",
+    "format_template": "editorial",
+    "schedule_date_vn": "2026-12-29",
+    "published_at": "2026-12-29T01:13:25+00:00"
   }
 ]
