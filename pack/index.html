@@ -1224,7 +1224,7 @@
             if (mMood) subParts.push(mMood);
             if (typeof m.duration_sec === "number" && m.duration_sec > 0) subParts.push(m.duration_sec.toFixed(1) + "s");
             subParts.push("JEV " + jevS);
-            const packUrl = String(m.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
+            const packUrl = safeHref(m.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
             return (
               '<div class="tc-row" data-pid="' + esc(pid) + '">' +
                 '<div class="tc-col"><span class="tc-time">' + esc(item.slot) + '</span><span class="tc-dot ok"></span></div>' +
@@ -1303,7 +1303,7 @@
           if (typeof p.duration_sec === "number" && p.duration_sec > 0) subParts.push(p.duration_sec.toFixed(1) + "s");
           subParts.push(sizeMb + " MB");
           const jevS = (typeof p.jev_score === "number") ? p.jev_score.toFixed(4) : "N/A";
-          const packUrl = String(p.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
+          const packUrl = safeHref(p.public_pack_url || (BASE_URL + "/pack/" + pid + "/"));
           return (
             '<div class="prod-card slate-card" data-pid="' + esc(pid) + '" data-date="' + esc(d) + '">' +
               '<div class="card-head">' +
@@ -1346,6 +1346,14 @@
       return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
         return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch];
       });
+    }
+
+    function safeHref(raw) {
+      try {
+        const u = new URL(String(raw || ""), window.location.href);
+        if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+      } catch (_e) {}
+      return "./";
     }
 
     function isPosted(pid) {
@@ -1469,7 +1477,7 @@
         const kind = String(n.kind || "system");
         const tagLbl = kind === "video_ready" ? "Video mới" : (kind === "metrics_sync" ? "Số liệu" : "Hệ thống");
         const tagCls = kind === "video_ready" ? "ok" : (kind === "metrics_sync" ? "" : "warn");
-        const url = String(n.url || (BASE_URL + "/pack/"));
+        const url = safeHref(n.url || (BASE_URL + "/pack/"));
         const tsLabel = formatVnTimeDate(n.created_at, n.date_vn);
         const cta = kind === "metrics_sync" ? "Xem số liệu →" : "Mở gói đăng →";
         return (
@@ -1926,10 +1934,15 @@
     renderScheduleForDate(selectedDate);
     renderProductsGrouped();
     renderNotifications();
+    const validHashTabs = ["tab-schedule", "tab-products", "tab-metrics", "tab-notify", "schedule", "products", "metrics", "notify"];
     const initHash = (window.location.hash || "").replace("#", "");
-    if (["tab-schedule", "tab-products", "tab-metrics", "tab-notify", "schedule", "products", "metrics", "notify"].includes(initHash)) {
+    if (validHashTabs.includes(initHash)) {
       switchTab(initHash);
     }
+    window.addEventListener("hashchange", function() {
+      const h = (window.location.hash || "").replace("#", "");
+      if (validHashTabs.includes(h)) switchTab(h);
+    });
     syncPostedUI();
     refreshPacksFromServer().catch(function() {});
     refreshNotificationsFromServer().catch(function() {});

@@ -49,9 +49,9 @@ self.addEventListener("notificationclick", (event) => {
   const rawUrl = (event.notification.data && event.notification.data.url) || DEFAULT_HUB_URL;
   let targetUrl;
   try {
-    targetUrl = new URL(rawUrl, self.location.origin).href;
+    targetUrl = new URL(rawUrl, self.registration.scope).href;
   } catch (_e) {
-    targetUrl = new URL(DEFAULT_HUB_URL, self.location.origin).href;
+    targetUrl = new URL(DEFAULT_HUB_URL, self.registration.scope).href;
   }
   const sameScope = targetUrl.startsWith(self.registration.scope);
 
