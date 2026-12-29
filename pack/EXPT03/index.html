@@ -402,43 +402,55 @@
       document.body.removeChild(a);
     }
 
-    async function preloadVideoForPhotosSave() {
-      if (!SAME_ORIGIN_URL) return;
+    let preloadPromise = null;
+
+    function preloadVideoForPhotosSave() {
+      if (!SAME_ORIGIN_URL) return Promise.resolve();
+      if (preloadPromise) return preloadPromise;
       heroBtn.classList.add("loading");
-      try {
-        const res = await fetch(SAME_ORIGIN_URL, { cache: "force-cache" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const total = parseInt(res.headers.get("content-length") || "0", 10);
-        let blob;
-        if (res.body && res.body.getReader && total > 0) {
-          const reader = res.body.getReader();
-          const chunks = [];
-          let received = 0;
-          while (true) {
-            const step = await reader.read();
-            if (step.done) break;
-            chunks.push(step.value);
-            received += step.value.length;
-            const pct = Math.min(99, Math.round((received / total) * 100));
-            heroBtn.textContent = "Đang tải video (" + pct + "%)...";
+      heroBtn.disabled = true;
+      preloadPromise = (async function() {
+        try {
+          const res = await fetch(SAME_ORIGIN_URL, { cache: "force-cache" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const total = parseInt(res.headers.get("content-length") || "0", 10);
+          let blob;
+          if (res.body && res.body.getReader && total > 0) {
+            const reader = res.body.getReader();
+            const chunks = [];
+            let received = 0;
+            while (true) {
+              const step = await reader.read();
+              if (step.done) break;
+              chunks.push(step.value);
+              received += step.value.length;
+              const pct = Math.min(99, Math.round((received / total) * 100));
+              heroBtn.textContent = "Đang tải video (" + pct + "%)...";
+            }
+            blob = new Blob(chunks, { type: "video/mp4" });
+            chunks.length = 0;
+          } else {
+            blob = await res.blob();
           }
-          blob = new Blob(chunks, { type: "video/mp4" });
-        } else {
-          blob = await res.blob();
+          cachedFile = new File([blob], FILENAME, { type: "video/mp4" });
+          heroBtn.textContent = READY_LABEL;
+        } catch (_err) {
+          heroBtn.textContent = "Tải Video & Copy Caption";
+        } finally {
+          heroBtn.disabled = false;
+          heroBtn.classList.remove("loading");
         }
-        cachedFile = new File([blob], FILENAME, { type: "video/mp4" });
-        heroBtn.textContent = READY_LABEL;
-      } catch (_err) {
-        heroBtn.textContent = "Tải Video & Copy Caption";
-      } finally {
-        heroBtn.classList.remove("loading");
-      }
+      })();
+      return preloadPromise;
     }
 
     preloadVideoForPhotosSave();
 
-    heroBtn.addEventListener("click", function() {
+    heroBtn.addEventListener("click", async function() {
       copySync(POST_TEXT);
+      if (!cachedFile && preloadPromise) {
+        await preloadPromise;
+      }
       if (cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] })) {
         navigator.share({ files: [cachedFile] }).then(function() {
           showToast("Đã lưu vào Ảnh và copy sẵn Caption + " + TAG_COUNT + " tag.");

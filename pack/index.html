@@ -1658,12 +1658,27 @@
 
     async function initServiceWorker() {
       if (!("serviceWorker" in navigator)) return null;
-      try {
-        swRegistration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
-        return swRegistration;
-      } catch (_e) {
-        return null;
+      swRegistration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      return swRegistration;
+    }
+
+    function waitForSwReady(timeoutMs) {
+      return Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise(function(_resolve, reject) {
+          setTimeout(function() {
+            reject(new Error("Service Worker chưa sẵn sàng. Hãy tải lại trang và thử lại."));
+          }, timeoutMs || 10000);
+        }),
+      ]);
+    }
+
+    function uint8ArraysEqual(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
       }
+      return true;
     }
 
     document.getElementById("enablePushBtn").addEventListener("click", async function() {
@@ -1689,13 +1704,24 @@
           statusEl.textContent = "Chưa được cấp quyền. Mở Cài đặt → Cineva Packs → Thông báo để bật lại.";
           return;
         }
-        const reg = (await initServiceWorker()) || (await navigator.serviceWorker.ready);
-        await navigator.serviceWorker.ready;
-        let sub = await reg.pushManager.getSubscription();
+        const reg = await initServiceWorker();
+        if (!reg) {
+          throw new Error("Không đăng ký được Service Worker.");
+        }
+        const readyReg = await waitForSwReady(10000);
+        const expectedKey = urlB64ToUint8Array(VAPID_PUBLIC_KEY);
+        let sub = await readyReg.pushManager.getSubscription();
+        if (sub && sub.options && sub.options.applicationServerKey) {
+          const curKey = new Uint8Array(sub.options.applicationServerKey);
+          if (!uint8ArraysEqual(curKey, expectedKey)) {
+            await sub.unsubscribe();
+            sub = null;
+          }
+        }
         if (!sub) {
-          sub = await reg.pushManager.subscribe({
+          sub = await readyReg.pushManager.subscribe({
             userVisibleOnly: true,
-            applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY),
+            applicationServerKey: expectedKey,
           });
         }
         const token = encodeTokenB64Url(sub.toJSON());
@@ -1750,10 +1776,21 @@
         const nid = notifCard.getAttribute("data-notif-id");
         const nurl = notifCard.getAttribute("data-notif-url") || "";
         const readSet = getReadNotifSet();
-        if (nid) {
+        if (nid && !readSet.has(nid)) {
           readSet.add(nid);
           saveReadNotifSet(readSet);
-          renderNotifications();
+          // Update read styling in-place so the clicked <a> stays connected for iOS Safari navigation.
+          notifCard.classList.remove("unread");
+          const dot = notifCard.querySelector(".notif-dot");
+          if (dot) dot.remove();
+          const unreadCount = mergePackFallbacksIntoNotifications(allNotifications).filter(function(n) {
+            return n.id && !readSet.has(String(n.id));
+          }).length;
+          const badge = document.getElementById("notifBadge");
+          if (badge) {
+            badge.textContent = unreadCount > 0 ? String(unreadCount) : "";
+            badge.style.display = unreadCount > 0 ? "" : "none";
+          }
         }
         if (nurl.indexOf("#tab-metrics") !== -1) {
           ev.preventDefault();
@@ -1920,7 +1957,7 @@
       }
     });
 
-    initServiceWorker();
+    initServiceWorker().catch(function() {});
     updatePushDiagnostics();
     syncPushSetupDisclosure();
     renderScheduleForDate(selectedDate);
