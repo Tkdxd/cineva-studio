@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-28T15:31:02+00:00",
+  "updated_at": "2026-12-29T02:54:07+00:00",
   "totals": {
     "unique_videos": 7,
-    "views": 381,
+    "views": 427,
     "views_delta_24h": 260,
     "likes": 8,
     "likes_delta_24h": 0,
@@ -28,7 +28,8 @@
   },
   "diagnoses": [
     "weak_opening_hook",
-    "low_social_trigger"
+    "low_social_trigger",
+    "mid_video_monotony"
   ],
   "next_video_prescription": {
     "min_jev_aesthetic_score": 0.8,
@@ -111,6 +112,23 @@
       "captured_at": "2026-12-28T15:31:01+00:00"
     },
     {
+      "video_id": "7724184179629493510",
+      "title": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lê",
+      "duration_sec": 28.01,
+      "views": 69,
+      "views_delta_24h": 23,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-28T14:00:00+00:00",
+      "captured_at": "2026-12-29T02:45:00+00:00"
+    },
+    {
       "video_id": "7724240144982723861",
       "title": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn kh",
       "duration_sec": 18.0,
@@ -125,23 +143,6 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T12:45:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
-    },
-    {
-      "video_id": "7724184179629493510",
-      "title": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lê",
-      "duration_sec": 28.0,
-      "views": 23,
-      "views_delta_24h": 23,
-      "likes": 0,
-      "likes_delta_24h": 0,
-      "comments": 0,
-      "shares": 0,
-      "saves": 0,
-      "like_rate_pct": 0.0,
-      "comment_share_rate_pct": 0.0,
-      "benchmark_status": "trust_hook_warning",
-      "published_at": "2026-12-28T14:00:00+00:00",
       "captured_at": "2026-12-28T15:31:01+00:00"
     },
     {
