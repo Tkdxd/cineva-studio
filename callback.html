@@ -77,12 +77,26 @@
         titleEl.textContent = "Authorization Cancelled or Denied";
         titleEl.className = "err";
         msgEl.textContent = (errorDesc || error || "TikTok returned an authorization error.");
+        btnEl.href = "https://app.cineva.studio/login?error=oauth";
+        btnEl.textContent = "Back to Cineva Studio";
+        btnEl.style.display = "inline-block";
         return;
       }
 
-      var qs = window.location.search || "";
-      var localUrl = "http://localhost:8000/api/auth/oauth/tiktok/callback" + qs;
+      var ALLOWED_API_BASES = {
+        "http://localhost:8000": true,
+        "http://127.0.0.1:8000": true,
+        "https://app.cineva.studio": true,
+        "https://cineva.studio": true
+      };
+      var rawBase = (params.get("api_base") || "").replace(/\/+$/, "");
+      var apiBase = ALLOWED_API_BASES[rawBase] ? rawBase : "http://localhost:8000";
+
+      params.delete("api_base");
+      var cleanQs = params.toString();
+      var localUrl = apiBase + "/api/auth/oauth/tiktok/callback" + (cleanQs ? "?" + cleanQs : "");
       btnEl.href = localUrl;
+      btnEl.textContent = "Continue to " + apiBase.replace(/^https?:\/\//, "");
       btnEl.style.display = "inline-block";
 
       if (params.get("code") && params.get("state")) {
