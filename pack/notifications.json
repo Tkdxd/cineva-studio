@@ -1,5 +1,14 @@
 [
   {
+    "id": "metrics_2026-12-29",
+    "kind": "metrics_sync",
+    "title": "Đồng bộ số liệu 22:30 (+313 views, +7 tim)",
+    "message": "Top: Người mới không biết công nghệ vẫn dùng ng (179 views, 7 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
+    "date_vn": "2026-12-29",
+    "created_at": "2026-12-29T15:30:20+00:00"
+  },
+  {
     "id": "pack_EXPT03_2026-12-29",
     "kind": "video_ready",
     "title": "Video sẵn sàng · EXPT03 (19:45)",
@@ -7,15 +16,6 @@
     "url": "https://tkdxd.github.io/cineva-studio/pack/EXPT03/",
     "date_vn": "2026-12-29",
     "created_at": "2026-12-29T05:15:16+00:00"
-  },
-  {
-    "id": "metrics_2026-12-29",
-    "kind": "metrics_sync",
-    "title": "Đồng bộ số liệu 09:54 (+283 views, +0 tim)",
-    "message": "Top: Rót một dòng matcha ngọc bích, bọt mịn chu (82 views, 0 tim). Chẩn đoán: weak_opening_hook, low_social_trigger, mid_video_monotony.",
-    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
-    "date_vn": "2026-12-29",
-    "created_at": "2026-12-29T02:54:07+00:00"
   },
   {
     "id": "pack_EXPB03_2026-12-29",

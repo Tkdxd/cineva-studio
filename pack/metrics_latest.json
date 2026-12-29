@@ -1,39 +1,38 @@
 {
-  "updated_at": "2026-12-29T02:54:07+00:00",
+  "updated_at": "2026-12-29T15:30:20+00:00",
   "totals": {
-    "unique_videos": 7,
-    "views": 427,
-    "views_delta_24h": 283,
-    "likes": 8,
-    "likes_delta_24h": 0,
+    "unique_videos": 9,
+    "views": 694,
+    "views_delta_24h": 313,
+    "likes": 15,
+    "likes_delta_24h": 7,
     "comments": 0,
     "shares": 0,
-    "best_avg_watch_time_sec": 4.0
+    "best_avg_watch_time_sec": null
   },
   "top_video": {
-    "video_id": "7723872209055272212",
-    "title": "Rót một dòng matcha ngọc bích, bọt mịn chuẩn quán tại nhà 🍵💚 Bạn thích uống đá lạnh hay ",
-    "duration_sec": 8.0,
-    "views": 82,
-    "views_delta_24h": 50,
-    "likes": 0,
-    "likes_delta_24h": 0,
+    "video_id": "7724614000561966342",
+    "title": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, th",
+    "duration_sec": 38.0,
+    "views": 179,
+    "views_delta_24h": 179,
+    "likes": 7,
+    "likes_delta_24h": 7,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "avg_watch_time_sec": null,
     "full_watch_rate": null,
     "hook_2s_retention_rate": null,
-    "like_rate_pct": 0.0,
+    "like_rate_pct": 3.91,
     "comment_share_rate_pct": 0.0,
     "benchmark_status": "trust_hook_warning",
-    "published_at": "2026-12-27T12:45:00+00:00",
-    "captured_at": "2026-12-28T15:31:01+00:00"
+    "published_at": "2026-12-29T12:45:00+00:00",
+    "captured_at": "2026-12-29T15:30:19+00:00"
   },
   "diagnoses": [
     "weak_opening_hook",
-    "low_social_trigger",
-    "mid_video_monotony"
+    "low_social_trigger"
   ],
   "next_video_prescription": {
     "min_jev_aesthetic_score": 0.8,
@@ -42,17 +41,38 @@
     "stop_stack_sfx_boost": true,
     "debate_question_loop_cta": true,
     "video_type_mix_delta": {
+      "tech_tutorial": 25.0,
       "entertainment": 18.0,
       "storytelling": 10.0
     }
   },
   "videos": [
     {
+      "video_id": "7724614000561966342",
+      "title": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, th",
+      "duration_sec": 38.0,
+      "views": 179,
+      "views_delta_24h": 179,
+      "likes": 7,
+      "likes_delta_24h": 7,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 3.91,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-29T12:45:00+00:00",
+      "captured_at": "2026-12-29T15:30:19+00:00"
+    },
+    {
       "video_id": "7723872209055272212",
       "title": "Rót một dòng matcha ngọc bích, bọt mịn chuẩn quán tại nhà 🍵💚 Bạn thích uống đá lạnh hay ",
       "duration_sec": 8.0,
       "views": 82,
-      "views_delta_24h": 50,
+      "views_delta_24h": 0,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -65,14 +85,34 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T12:45:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
+    },
+    {
+      "video_id": "7724537612899274004",
+      "title": "Trưa nóng mở tủ lạnh công ty thấy đúng ly trà sữa cuối cùng dán giấy cấm đụng của anh Tú",
+      "duration_sec": 19.0,
+      "views": 77,
+      "views_delta_24h": 77,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-29T05:00:00+00:00",
+      "captured_at": "2026-12-29T15:30:19+00:00"
     },
     {
       "video_id": "7724183846522244358",
       "title": "8h sáng họp gấp, áo vest phẳng phiu cực uy tín... bỗng chuông cửa réo lên và cả phòng th",
       "duration_sec": 24.0,
       "views": 76,
-      "views_delta_24h": 76,
+      "views_delta_24h": 0,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -85,14 +125,14 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T05:00:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
     },
     {
       "video_id": "7723833020049968405",
       "title": "Đơn hàng lạ lúc 3 giờ sáng, mở hộp ra là chiếc đồng hồ đã mất năm xưa... Còn bạn có dám ",
       "duration_sec": 13.0,
       "views": 75,
-      "views_delta_24h": 55,
+      "views_delta_24h": 0,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -105,7 +145,27 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T14:00:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
+    },
+    {
+      "video_id": "7724184179629493510",
+      "title": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lê",
+      "duration_sec": 28.0,
+      "views": 70,
+      "views_delta_24h": 47,
+      "likes": 0,
+      "likes_delta_24h": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 0.0,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-28T14:00:00+00:00",
+      "captured_at": "2026-12-29T15:30:19+00:00"
     },
     {
       "video_id": "7723828051963907349",
@@ -125,34 +185,14 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T05:00:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
-    },
-    {
-      "video_id": "7724184179629493510",
-      "title": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lê",
-      "duration_sec": 28.01,
-      "views": 69,
-      "views_delta_24h": 46,
-      "likes": 0,
-      "likes_delta_24h": 0,
-      "comments": 0,
-      "shares": 0,
-      "saves": 0,
-      "avg_watch_time_sec": 4.0,
-      "full_watch_rate": 0.0116,
-      "hook_2s_retention_rate": null,
-      "like_rate_pct": 0.0,
-      "comment_share_rate_pct": 0.0,
-      "benchmark_status": "trust_hook_warning",
-      "published_at": "2026-12-28T14:00:00+00:00",
-      "captured_at": "2026-12-29T02:45:00+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
     },
     {
       "video_id": "7724240144982723861",
       "title": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn kh",
       "duration_sec": 18.0,
-      "views": 56,
-      "views_delta_24h": 56,
+      "views": 66,
+      "views_delta_24h": 10,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -165,7 +205,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T12:45:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
     },
     {
       "video_id": "7634937448396508436",
@@ -185,7 +225,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-05-02T13:00:00+00:00",
-      "captured_at": "2026-12-28T15:31:01+00:00"
+      "captured_at": "2026-12-29T15:30:19+00:00"
     }
   ]
 }
