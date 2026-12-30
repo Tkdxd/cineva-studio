@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-29T15:30:20+00:00",
+  "updated_at": "2026-12-30T15:30:22+00:00",
   "totals": {
-    "unique_videos": 9,
-    "views": 694,
-    "views_delta_24h": 313,
-    "likes": 15,
-    "likes_delta_24h": 7,
+    "unique_videos": 12,
+    "views": 992,
+    "views_delta_24h": 298,
+    "likes": 20,
+    "likes_delta_24h": 5,
     "comments": 0,
     "shares": 0,
     "best_avg_watch_time_sec": null
   },
   "top_video": {
-    "video_id": "7724614000561966342",
-    "title": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, th",
-    "duration_sec": 38.0,
-    "views": 179,
-    "views_delta_24h": 179,
-    "likes": 7,
-    "likes_delta_24h": 7,
+    "video_id": "7724911165872131349",
+    "title": "Không rành thiết kế vẫn làm sơ đồ đẹp gọn trong 10 giây! Mở napkin.ai bằng Gmail thường,",
+    "duration_sec": 35.0,
+    "views": 193,
+    "views_delta_24h": 193,
+    "likes": 1,
+    "likes_delta_24h": 1,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "avg_watch_time_sec": null,
     "full_watch_rate": null,
     "hook_2s_retention_rate": null,
-    "like_rate_pct": 3.91,
+    "like_rate_pct": 0.52,
     "comment_share_rate_pct": 0.0,
     "benchmark_status": "trust_hook_warning",
-    "published_at": "2026-12-29T12:45:00+00:00",
-    "captured_at": "2026-12-29T15:30:19+00:00"
+    "published_at": "2026-12-30T05:00:00+00:00",
+    "captured_at": "2026-12-30T15:30:20+00:00"
   },
   "diagnoses": [
     "weak_opening_hook",
@@ -41,31 +41,51 @@
     "stop_stack_sfx_boost": true,
     "debate_question_loop_cta": true,
     "video_type_mix_delta": {
-      "tech_tutorial": 25.0,
+      "tech_tutorial": 30.0,
       "entertainment": 18.0,
       "storytelling": 10.0
     }
   },
   "videos": [
     {
-      "video_id": "7724614000561966342",
-      "title": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, th",
-      "duration_sec": 38.0,
-      "views": 179,
-      "views_delta_24h": 179,
-      "likes": 7,
-      "likes_delta_24h": 7,
+      "video_id": "7724911165872131349",
+      "title": "Không rành thiết kế vẫn làm sơ đồ đẹp gọn trong 10 giây! Mở napkin.ai bằng Gmail thường,",
+      "duration_sec": 35.0,
+      "views": 193,
+      "views_delta_24h": 193,
+      "likes": 1,
+      "likes_delta_24h": 1,
       "comments": 0,
       "shares": 0,
       "saves": 0,
       "avg_watch_time_sec": null,
       "full_watch_rate": null,
       "hook_2s_retention_rate": null,
-      "like_rate_pct": 3.91,
+      "like_rate_pct": 0.52,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "captured_at": "2026-12-30T15:30:20+00:00"
+    },
+    {
+      "video_id": "7724614000561966342",
+      "title": "Người mới không biết công nghệ vẫn dùng ngon: mở notebooklm.google bằng Gmail thường, th",
+      "duration_sec": 38.0,
+      "views": 185,
+      "views_delta_24h": 6,
+      "likes": 8,
+      "likes_delta_24h": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 4.32,
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-29T12:45:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7723872209055272212",
@@ -85,14 +105,14 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T12:45:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7724537612899274004",
       "title": "Trưa nóng mở tủ lạnh công ty thấy đúng ly trà sữa cuối cùng dán giấy cấm đụng của anh Tú",
       "duration_sec": 19.0,
       "views": 77,
-      "views_delta_24h": 77,
+      "views_delta_24h": 0,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -105,7 +125,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-29T05:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7724183846522244358",
@@ -125,7 +145,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T05:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7723833020049968405",
@@ -145,14 +165,14 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T14:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7724184179629493510",
       "title": "2 giờ sáng đứng một mình trong thang máy, nút B2 tự bật đỏ và bảng quá tải bất ngờ rú lê",
       "duration_sec": 28.0,
-      "views": 70,
-      "views_delta_24h": 47,
+      "views": 71,
+      "views_delta_24h": 1,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -165,7 +185,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T14:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7723828051963907349",
@@ -185,14 +205,34 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-27T05:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
+    },
+    {
+      "video_id": "7724911480860167445",
+      "title": "Cuối tháng không nhớ tiền đi đâu? Mở Google Trang tính bằng Gmail thường → bấm Thư viện ",
+      "duration_sec": 38.0,
+      "views": 68,
+      "views_delta_24h": 68,
+      "likes": 2,
+      "likes_delta_24h": 2,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 2.94,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-30T12:45:00+00:00",
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7724240144982723861",
       "title": "Da xỉn màu? Thử 1 giọt serum trà xanh rau má mỗi tối 🌿 Chất trong thấm nhanh, mát mịn kh",
       "duration_sec": 18.0,
       "views": 66,
-      "views_delta_24h": 10,
+      "views_delta_24h": 0,
       "likes": 0,
       "likes_delta_24h": 0,
       "comments": 0,
@@ -205,7 +245,27 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-12-28T12:45:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
+    },
+    {
+      "video_id": "7724911545716608277",
+      "title": "Đồn tạo slide 10 trang miễn phí vô hạn bằng gamma.app — THẬT hay XẠO? Thật: mở bằng Gmai",
+      "duration_sec": 35.0,
+      "views": 30,
+      "views_delta_24h": 30,
+      "likes": 1,
+      "likes_delta_24h": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_time_sec": null,
+      "full_watch_rate": null,
+      "hook_2s_retention_rate": null,
+      "like_rate_pct": 3.33,
+      "comment_share_rate_pct": 0.0,
+      "benchmark_status": "trust_hook_warning",
+      "published_at": "2026-12-30T14:00:00+00:00",
+      "captured_at": "2026-12-30T15:30:20+00:00"
     },
     {
       "video_id": "7634937448396508436",
@@ -225,7 +285,7 @@
       "comment_share_rate_pct": 0.0,
       "benchmark_status": "trust_hook_warning",
       "published_at": "2026-05-02T13:00:00+00:00",
-      "captured_at": "2026-12-29T15:30:19+00:00"
+      "captured_at": "2026-12-30T15:30:20+00:00"
     }
   ]
 }
