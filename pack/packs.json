@@ -220,5 +220,24 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-31",
     "published_at": "2026-12-30T23:46:58+00:00"
+  },
+  {
+    "product_id": "EXPT05B",
+    "product_name": "Photopea Miễn Phí — Tách Nền Ảnh Bán Hàng Không Logo 0đ",
+    "slug": "photopea-tach-nen-anh-ban-hang-0d",
+    "slot_vn": "19:45",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 47.32,
+    "jev_score": 0.8493,
+    "size_mb": 22.32,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT05B/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/photopea-tach-nen-anh-ban-hang-0d_viral_final.mp4",
+    "caption_vi": "Chụp ảnh sản phẩm ở nhà nền lộn xộn mà sợ tải về dính chữ logo che góc? Mở photopea.com ngay trên trình duyệt — không cần cài phần mềm, không cần đăng ký! Vào File → Open mở ảnh → Select → Remove BG (hoặc Magic Cut tô xanh phần giữ, đỏ phần bỏ) → Export As PNG giữ nền trong suốt. Nói thật: bản miễn phí có quảng cáo bên phải và đừng lưu nhầm JPG bị nền trắng! Bạn chọn tự làm 0đ (1) hay thuê thợ (2)?",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-31",
+    "published_at": "2026-12-30T23:53:07+00:00"
   }
 ]
