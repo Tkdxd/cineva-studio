@@ -144,5 +144,24 @@
     "genre_profile": "tech_review_data",
     "genre_label_vi": "Công nghệ · Hướng dẫn",
     "duration_sec": 38.66
+  },
+  {
+    "product_id": "EXPT04D",
+    "product_name": "Thật Hay Xạo: Làm Slide 10 Trang Bằng Gamma Miễn Phí 0đ",
+    "slug": "gamma-app-that-hay-xao-slide-0d",
+    "slot_vn": "21:00",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 35.88,
+    "jev_score": 0.8528,
+    "size_mb": 28.66,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT04D/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/gamma-app-that-hay-xao-slide-0d_viral_final.mp4",
+    "caption_vi": "Đồn tạo slide 10 trang miễn phí vô hạn bằng gamma.app — THẬT hay XẠO? Thật: mở bằng Gmail thường, dán ý chính tiếng Việt rồi bấm Generate là xong 10 trang xuất PDF/PowerPoint! Xạo: bản miễn phí chỉ cho 400 lượt khởi đầu 1 lần duy nhất (KHÔNG nạp lại mỗi tháng) và dính chữ nhỏ Made with Gamma. Bạn chọn Gamma (1) hay Canva (2)?",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-30",
+    "published_at": "2026-12-30T00:05:04+00:00"
   }
 ]
