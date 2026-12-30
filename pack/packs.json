@@ -182,5 +182,24 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-30",
     "published_at": "2026-12-30T00:08:08+00:00"
+  },
+  {
+    "product_id": "EXPT04A",
+    "product_name": "Napkin AI Miễn Phí — Biến Chữ Thành Sơ Đồ 1 Bấm",
+    "slug": "napkin-ai-bien-chu-thanh-so-do",
+    "slot_vn": "12:00",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 35.51,
+    "jev_score": 0.8407,
+    "size_mb": 29.1,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT04A/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/napkin-ai-bien-chu-thanh-so-do_viral_final.mp4",
+    "caption_vi": "Không rành thiết kế vẫn làm sơ đồ đẹp gọn trong 10 giây! Mở napkin.ai bằng Gmail thường, dán ghi chú tiếng Việt rồi bấm nút tia sét Generate Visual là có hình minh họa xuất PNG/PDF 📚 Nói thật gói miễn phí: 500 lượt tạo/tuần (tự nạp lại), ảnh xuất có logo nhỏ ở góc. Bạn dùng để học số 1 hay đi làm số 2? Bình luận nhé!",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-30",
+    "published_at": "2026-12-30T00:10:57+00:00"
   }
 ]
