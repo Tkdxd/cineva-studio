@@ -163,5 +163,24 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-30",
     "published_at": "2026-12-30T00:05:04+00:00"
+  },
+  {
+    "product_id": "EXPT04B",
+    "product_name": "Google Trang Tính Miễn Phí — Sổ Thu Chi Tự Cộng Tiền",
+    "slug": "google-sheets-so-thu-chi-tu-dong",
+    "slot_vn": "19:45",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 38.02,
+    "jev_score": 0.8614,
+    "size_mb": 32.7,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT04B/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/google-sheets-so-thu-chi-tu-dong_viral_final.mp4",
+    "caption_vi": "Cuối tháng không nhớ tiền đi đâu? Mở Google Trang tính bằng Gmail thường → bấm Thư viện mẫu → chọn Ngân sách tháng. Nhập khoản thu chi thật vào là bảng tự cộng số dư và vẽ biểu đồ ngay! Nói thật: bản miễn phí chưa có ô trợ lý AI gắn sẵn bên phải, muốn thêm hàm lãi lỗ thì hỏi Gemini web rồi dán qua là xong 0đ. Bạn ghi sổ giấy (1) hay bảng tính (2)?",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-30",
+    "published_at": "2026-12-30T00:08:08+00:00"
   }
 ]
