@@ -201,5 +201,24 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-30",
     "published_at": "2026-12-30T00:10:57+00:00"
+  },
+  {
+    "product_id": "EXPT05A",
+    "product_name": "iLovePDF Miễn Phí — Nối Nén PDF & Chuyển Word 0đ",
+    "slug": "ilovepdf-noi-nen-chuyen-word-0d",
+    "slot_vn": "12:00",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 44.91,
+    "jev_score": 0.8443,
+    "size_mb": 25.59,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT05A/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/ilovepdf-noi-nen-chuyen-word-0d_viral_final.mp4",
+    "caption_vi": "Nộp hồ sơ bị báo file PDF quá nặng hay cần sửa chữ gấp? Mở ilovepdf.com/vi ngay trên trình duyệt, bấm Nối PDF, Nén PDF hoặc PDF sang Word — không cần cài ứng dụng! Nói thật giới hạn bản miễn phí: Nối tối đa 25 file, Nén 2 file (200MB), chuyển Word 1 file tối đa 15MB (ảnh mờ cần bản trả phí). File tự xóa sau 2 giờ nhưng đừng tải CCCD lên mạng! Bạn chọn giữ PDF (1) hay chuyển Word (2)?",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-31",
+    "published_at": "2026-12-30T23:46:58+00:00"
   }
 ]
