@@ -1,5 +1,14 @@
 [
   {
+    "id": "metrics_2026-12-31",
+    "kind": "metrics_sync",
+    "title": "Đồng bộ số liệu 09:29 (+543 views, +11 tim)",
+    "message": "Top: Không rành thiết kế vẫn làm sơ đồ đẹp gọn  (193 views, 1 tim). Chẩn đoán: Mở đầu 2s chưa đủ giữ chân, Chưa kích hoạt bình luận / lưu.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
+    "date_vn": "2026-12-31",
+    "created_at": "2026-12-31T02:29:12+00:00"
+  },
+  {
     "id": "pack_EXPT05D_2026-12-31",
     "kind": "video_ready",
     "title": "Video sẵn sàng · EXPT05D (21:00)",
