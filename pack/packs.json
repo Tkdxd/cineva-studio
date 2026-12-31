@@ -239,5 +239,24 @@
     "format_template": "",
     "schedule_date_vn": "2026-12-31",
     "published_at": "2026-12-30T23:53:07+00:00"
+  },
+  {
+    "product_id": "EXPT05D",
+    "product_name": "Thật Hay Xạo: Google Dịch vs DeepL Miễn Phí 0đ",
+    "slug": "google-dich-vs-deepl-that-hay-xao-0d",
+    "slot_vn": "21:00",
+    "pillar": "tech_review_data",
+    "genre_profile": "tech_review_data",
+    "genre_label_vi": "Công nghệ · Hướng dẫn",
+    "duration_sec": 44.28,
+    "jev_score": 0.841,
+    "size_mb": 19.89,
+    "public_pack_url": "https://tkdxd.github.io/cineva-studio/pack/EXPT05D/",
+    "public_video_url": "https://github.com/Tkdxd/cineva-studio/releases/download/media-packs/google-dich-vs-deepl-that-hay-xao-0d_viral_final.mp4",
+    "caption_vi": "Đồn DeepL dịch tự nhiên hơn Google Dịch nhưng bản miễn phí giới hạn chặt — THẬT hay XẠO? Kiểm chứng chính thức: Google Dịch (translate.google.com) dịch 5.000 ký tự/lần và cả file 10MB (300 trang). DeepL (deepl.com/translator) hỗ trợ tiếng Việt mượt nhưng bản 0đ giới hạn 50.000 ký tự và chỉ 1 file/tháng (5MB)! Lưu ý: PDF chụp từ ảnh scan Google Dịch chưa đọc được chữ. Bạn chọn Google Dịch (1) hay DeepL (2)?",
+    "audio_mood": "upbeat_editorial",
+    "format_template": "",
+    "schedule_date_vn": "2026-12-31",
+    "published_at": "2026-12-31T00:23:46+00:00"
   }
 ]
