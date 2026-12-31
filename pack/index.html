@@ -29,6 +29,7 @@
       --accent: #E5484D;
       --ok: #30A46C;
       --warn: #D49B35;
+      --info: #5FA8FF;
       --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: "Playfair Display", Georgia, serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -298,6 +299,8 @@
     }
     .status-tag.ok { color: #86E2B2; border-color: rgba(48, 164, 108, 0.42); }
     .status-tag.warn { color: #E8C478; border-color: rgba(212, 155, 53, 0.42); }
+    .status-tag.info { color: #8CC4FF; border-color: rgba(95, 168, 255, 0.42); }
+    .status-tag.muted { color: var(--ink-3); border-color: var(--border-strong); }
     .name {
       font-size: 15px;
       font-weight: 600;
@@ -401,22 +404,76 @@
     }
 
     /* Broadcast Telemetry Sheet */
-    .hero-kpi {
+    .live-strip {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      padding: 16px;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .live-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .live-dot {
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .live-copy {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-copy strong { color: var(--ink); font-weight: 600; }
+    .live-refresh-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .live-refresh-btn:active { opacity: 0.75; }
+    .overview-sheet {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+      padding: 15px;
       margin-bottom: 10px;
-      gap: 12px;
+    }
+    .overview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
     .hero-kpi-label {
       font-family: var(--font-mono);
       font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--ink-3);
       margin-bottom: 4px;
     }
@@ -431,14 +488,21 @@
     }
     .hero-kpi-delta {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: #86E2B2;
       margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
-    .kpi-strip {
+    .hero-kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-strip-4 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -446,31 +510,273 @@
       overflow: hidden;
     }
     .kpi-cell {
-      padding: 12px 10px;
+      padding: 11px 8px;
       border-right: 1px solid var(--border);
+      min-width: 0;
     }
     .kpi-cell:last-child { border-right: 0; }
     .kpi-label {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--ink-3);
+      white-space: nowrap;
     }
     .kpi-val {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 3px;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
+    .kpi-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-2);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trend-grid {
+      display: grid;
+      gap: 6px;
+      align-items: end;
+      padding-top: 6px;
+    }
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+    .trend-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .trend-delta {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #86E2B2;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+    .trend-bar-wrap {
+      width: 100%;
+      max-width: 44px;
+      height: 68px;
+      display: flex;
+      align-items: flex-end;
+      background: var(--surface-2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .trend-bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--ink);
+      transition: height 0.25s ease;
+    }
+    .trend-bar.latest { background: var(--ok); }
+    .trend-date {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .segmented-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      padding: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .bk-row {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .bk-row:first-child { border-top: 0; padding-top: 2px; }
+    .bk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .bk-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bk-stat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bk-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .insight-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .insight-list li { margin-bottom: 6px; }
+    .insight-list li:last-child { margin-bottom: 0; }
+    .pill-scroller {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+      padding-bottom: 1px;
+    }
+    .pill-scroller::-webkit-scrollbar { display: none; }
+    .m-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .m-sort-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+    }
+    .m-sort-row::-webkit-scrollbar { display: none; }
+    .m-sort-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .m-sort {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-3);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m-sort.active {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .v-title-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .v-meta-line {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .v-stat-cell { min-width: 0; }
+    .v-stat-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+    }
+    .v-stat-v {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .v-stat-d {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #86E2B2;
+      font-variant-numeric: tabular-nums;
+    }
+    .v-stat-d.muted { color: var(--ink-3); }
     .bar-track {
-      height: 3px;
+      height: 4px;
       width: 100%;
       background: var(--surface-2);
       border-radius: 99px;
-      margin-top: 10px;
+      margin-top: 9px;
       overflow: hidden;
     }
     .bar-fill {
@@ -478,13 +784,38 @@
       background: var(--ink);
       border-radius: 99px;
     }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.info { background: var(--info); }
+    .bar-fill.warn { background: var(--warn); }
+    .ms-caption {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .v-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .v-link:active { color: var(--ink); }
     .metric-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       font-size: 12.5px;
-      padding: 9px 0;
+      padding: 8px 0;
       border-top: 1px solid var(--border);
       color: var(--ink-2);
     }
@@ -1657,6 +1988,297 @@
       }
     }
 
+    let metricsDataCache = null;
+    let metricsBreakdownMode = "pillar";
+    let metricsFilter = "all";
+    let metricsSort = "views";
+
+    function formatRelativeAgeVi(isoStr) {
+      if (!isoStr) return "chưa rõ";
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return "chưa rõ";
+      const diffSec = Math.max(0, Math.round((Date.now() - dt.getTime()) / 1000));
+      if (diffSec < 60) return "vừa cập nhật";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return diffMin + " phút trước";
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return diffHr + " giờ trước";
+      return Math.floor(diffHr / 24) + " ngày trước";
+    }
+
+    function formatUpdatedShortVn(isoStr) {
+      if (!isoStr) return "—";
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return "—";
+      const hm = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(dt);
+      const dm = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        day: "2-digit",
+        month: "2-digit",
+      }).format(dt);
+      return hm + " · " + dm;
+    }
+
+    function tierBadgeInfo(v) {
+      if (v.is_baseline) return { cls: "muted", txt: "Baseline" };
+      if (v.benchmark_status === "tier2_breakout") return { cls: "ok", txt: "Tier-2 1K+" };
+      if (v.benchmark_status === "tier1_passed") return { cls: "ok", txt: "Tier-1 200+" };
+      if (v.benchmark_status === "breaking_100") return { cls: "info", txt: "Phá trần 100+" };
+      return { cls: "warn", txt: "Dưới 100" };
+    }
+
+    function renderMetricsDashboard(data) {
+      const root = document.getElementById("metricsRoot");
+      if (!root || !data) return;
+      const tot = data.totals || {};
+      const camp = data.campaign || {};
+      const videos = Array.isArray(data.videos) ? data.videos.slice() : [];
+      const daily = Array.isArray(data.daily_trend) ? data.daily_trend : [];
+      const pillars = Array.isArray(data.pillar_breakdown) ? data.pillar_breakdown : [];
+      const slots = Array.isArray(data.slot_breakdown) ? data.slot_breakdown : [];
+      const insights = Array.isArray(data.insights_vi) ? data.insights_vi : [];
+      const actionPlan = Array.isArray(data.action_plan_vi) ? data.action_plan_vi : [];
+      const diagsVi = Array.isArray(data.diagnoses_vi) ? data.diagnoses_vi : (data.diagnoses || []);
+      const diagsLabel = diagsVi.length ? diagsVi.join(" · ") : "Ổn định";
+
+      const likeRate = Number(tot.like_rate_pct || 0);
+      const saveRate = Number(tot.save_rate_pct || 0);
+      const cmtShareRate = Number(tot.comment_share_rate_pct || 0);
+      const bestNonBase = videos.filter(function(v) { return !v.is_baseline; }).reduce(function(m, v) { return Math.max(m, Number(v.views || 0)); }, 0);
+      const latestViewsDelta = Number(tot.views_delta_latest || 0);
+      const latestLikesDelta = Number(tot.likes_delta_latest || 0);
+      const latestDeltaLine = latestViewsDelta > 0
+        ? ('<div class="hero-kpi-sub">Lần sync vừa rồi: +' + esc(latestViewsDelta) + ' views' + (latestLikesDelta > 0 ? (' · +' + esc(latestLikesDelta) + ' tim') : '') + '</div>')
+        : '';
+
+      // 1. Live telemetry status strip
+      let htmlOut =
+        '<div class="live-strip">' +
+          '<div class="live-left">' +
+            '<span class="live-dot"></span>' +
+            '<span class="live-copy">Cập nhật <strong>' + esc(formatUpdatedShortVn(data.updated_at)) + '</strong> · <span id="metricsAgeLabel">' + esc(formatRelativeAgeVi(data.updated_at)) + '</span></span>' +
+          '</div>' +
+          '<button class="live-refresh-btn" type="button" id="metricsQuickRefresh">Làm mới</button>' +
+        '</div>';
+
+      // 2. Channel Overview sheet + 4-cell KPI strip + Cold-Start checklist
+      const dayLabel = "Day " + esc(camp.day_index || 1) + "/" + esc(camp.total_days || 7);
+      const packsLabel = (typeof camp.today_packs_ready === "number") ? (" · " + esc(camp.today_packs_ready) + "/3 gói") : "";
+      const t1Ok = bestNonBase >= 200;
+      const t1Near = bestNonBase >= 150 && bestNonBase < 200;
+      const t1TagCls = t1Ok ? "ok" : (t1Near ? "info" : "warn");
+      const t1TagTxt = t1Ok ? ("Đạt (" + (tot.videos_tier1 || 0) + " bài)") : (bestNonBase + "/200 · thiếu " + (200 - bestNonBase));
+      const lrTagCls = likeRate >= 5 ? "ok" : (likeRate >= 2.5 ? "info" : "warn");
+      const srTagCls = saveRate >= 1 ? "ok" : "warn";
+      const csTagCls = cmtShareRate >= 1 ? "ok" : "warn";
+
+      htmlOut +=
+        '<div class="overview-sheet">' +
+          '<div class="overview-top">' +
+            '<div>' +
+              '<div class="hero-kpi-label">Tổng lượt xem</div>' +
+              '<div class="hero-kpi-num">' + esc(Number(tot.views || 0).toLocaleString("vi-VN")) + '</div>' +
+              '<div class="hero-kpi-delta">+' + esc(Number(tot.views_delta_24h || 0).toLocaleString("vi-VN")) + ' trong 24h</div>' +
+              latestDeltaLine +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              '<span class="status-tag">' + dayLabel + packsLabel + '</span>' +
+              '<div class="hero-kpi-sub" style="margin-top:8px;">TB ' + esc(tot.avg_views_per_video || 0) + ' v/video</div>' +
+              '<div class="hero-kpi-sub">' + esc(tot.active_campaign_videos || tot.unique_videos || 0) + ' bài chiến dịch</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:10px;color:var(--ink-3);">' +
+            esc(camp.sync_cadence_label || "Tự động mỗi 30 phút · 08:00–23:30 VN") +
+          '</div>' +
+        '</div>' +
+        '<div class="kpi-strip-4">' +
+          '<div class="kpi-cell"><div class="kpi-label">Tim</div><div class="kpi-val">' + esc(tot.likes || 0) + '</div><div class="kpi-meta">+' + esc(tot.likes_delta_24h || 0) + ' · ' + esc(likeRate.toFixed(1)) + '%</div></div>' +
+          '<div class="kpi-cell"><div class="kpi-label">Lưu</div><div class="kpi-val">' + esc(tot.saves || 0) + '</div><div class="kpi-meta">' + esc(saveRate.toFixed(1)) + '%</div></div>' +
+          '<div class="kpi-cell"><div class="kpi-label">Bình luận</div><div class="kpi-val">' + esc(tot.comments || 0) + '</div><div class="kpi-meta">+' + esc(tot.comments_delta_24h || 0) + '</div></div>' +
+          '<div class="kpi-cell"><div class="kpi-label">Chia sẻ</div><div class="kpi-val">' + esc(tot.shares || 0) + '</div><div class="kpi-meta">+' + esc(tot.shares_delta_24h || 0) + '</div></div>' +
+        '</div>';
+
+      htmlOut +=
+        '<div class="section-cap">Chuẩn Cold-Start 0-Ads</div>' +
+        '<div class="info-card">' +
+          '<div class="metric-row" style="border-top:0;padding-top:0;"><span>Vòng thử Tier-1 (≥ 200 views)</span><span class="status-tag ' + t1TagCls + '">' + esc(t1TagTxt) + '</span></div>' +
+          '<div class="metric-row"><span>Tỷ lệ tim (≥ 5%)</span><span class="status-tag ' + lrTagCls + '">' + esc(likeRate.toFixed(2)) + '%</span></div>' +
+          '<div class="metric-row"><span>Tỷ lệ lưu (≥ 1%)</span><span class="status-tag ' + srTagCls + '">' + esc(saveRate.toFixed(2)) + '%</span></div>' +
+          '<div class="metric-row"><span>Cmt + Chia sẻ (≥ 1%)</span><span class="status-tag ' + csTagCls + '">' + esc(cmtShareRate.toFixed(2)) + '%</span></div>' +
+        '</div>';
+
+      // 3. Daily Growth Column Chart
+      if (daily.length > 0) {
+        const maxDayV = Math.max(1, ...daily.map(function(d) { return Number(d.total_views || 0); }));
+        const colsHtml = daily.map(function(d, idx) {
+          const pct = Math.max(8, Math.round((Number(d.total_views || 0) / maxDayV) * 100));
+          const isLast = idx === daily.length - 1;
+          return (
+            '<div class="trend-col">' +
+              '<div class="trend-val">' + esc(d.total_views || 0) + '</div>' +
+              '<div class="trend-delta">+' + esc(d.delta_views || 0) + '</div>' +
+              '<div class="trend-bar-wrap"><div class="trend-bar' + (isLast ? ' latest' : '') + '" style="height:' + pct + '%;"></div></div>' +
+              '<div class="trend-date">' + esc(d.label || "") + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        htmlOut +=
+          '<div class="section-cap">Tăng trưởng theo ngày (Views tích lũy)</div>' +
+          '<div class="info-card">' +
+            '<div class="trend-grid" style="grid-template-columns:repeat(' + daily.length + ', 1fr);">' + colsHtml + '</div>' +
+          '</div>';
+      }
+
+      // 4. Pillar / Slot Breakdown toggle
+      if (pillars.length > 0 || slots.length > 0) {
+        const isSlot = metricsBreakdownMode === "slot";
+        const rows = isSlot ? slots : pillars;
+        const maxAvg = Math.max(1, ...rows.map(function(r) { return Number(r.avg_views || 0); }));
+        const rowsHtml = rows.map(function(r, idx) {
+          const pct = Math.max(6, Math.round((Number(r.avg_views || 0) / maxAvg) * 100));
+          const lbl = isSlot ? ("Khung " + r.slot_vn + " VN") : String(r.label || "Khác");
+          const barCls = idx === 0 ? "ok" : "";
+          const subTxt = isSlot
+            ? (r.video_count + " bài · " + r.views + " tổng views · " + r.likes + " tim (" + r.like_rate_pct + "%)")
+            : (r.video_count + " bài · " + r.views_share_pct + "% thị phần · " + r.likes + " tim (" + r.like_rate_pct + "%)");
+          return (
+            '<div class="bk-row">' +
+              '<div class="bk-head">' +
+                '<span class="bk-name">' + esc(lbl) + '</span>' +
+                '<span class="bk-stat">' + esc(r.avg_views) + ' v/bài</span>' +
+              '</div>' +
+              '<div class="bk-sub">' + esc(subTxt) + '</div>' +
+              '<div class="bar-track" style="margin-top:6px;"><div class="bar-fill ' + barCls + '" style="width:' + pct + '%;"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+        htmlOut +=
+          '<div class="section-cap">Phân tích hiệu suất</div>' +
+          '<div class="info-card">' +
+            '<div class="segmented-2">' +
+              '<button class="seg-btn' + (!isSlot ? ' active' : '') + '" type="button" data-bk-mode="pillar">Theo nội dung</button>' +
+              '<button class="seg-btn' + (isSlot ? ' active' : '') + '" type="button" data-bk-mode="slot">Theo khung giờ</button>' +
+            '</div>' +
+            rowsHtml +
+          '</div>';
+      }
+
+      // 5. Insights & Action Plan (06:30 VN)
+      if (insights.length > 0 || actionPlan.length > 0) {
+        const insHtml = insights.length > 0
+          ? ('<ul class="insight-list">' + insights.map(function(s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>')
+          : "";
+        const actHtml = actionPlan.map(function(a) {
+          return '<div class="metric-row"><span>' + esc(a.label) + '</span><strong>' + esc(a.value) + '</strong></div>';
+        }).join("");
+        const genreRangeHtml = '<div class="metric-row"><span>Biên độ toàn kênh</span><strong>18–60s theo thể loại</strong></div>';
+        const bestWtHtml = (typeof tot.best_avg_watch_time_sec === "number" && tot.best_avg_watch_time_sec > 0)
+          ? ('<div class="metric-row"><span>TB xem cao nhất</span><strong>' + esc(tot.best_avg_watch_time_sec.toFixed(1)) + 's</strong></div>')
+          : "";
+        htmlOut +=
+          '<div class="section-cap">Nhận định &amp; Chỉ đạo ca 06:30 VN</div>' +
+          '<div class="info-card">' +
+            (insHtml ? (insHtml + '<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:4px;"></div>') : "") +
+            '<div class="metric-row" style="' + (insHtml ? 'border-top:0;' : 'border-top:0;padding-top:0;') + '"><span>Chẩn đoán chính</span><strong>' + esc(diagsLabel) + '</strong></div>' +
+            actHtml +
+            genreRangeHtml +
+            bestWtHtml +
+          '</div>';
+      }
+
+      // 6. Video Performance List (Filter + Sort)
+      let filtered = videos.filter(function(v) {
+        if (metricsFilter === "tech") return v.pillar_group === "flagship_tech";
+        if (metricsFilter === "legacy") return !v.is_baseline && v.pillar_group !== "flagship_tech";
+        if (metricsFilter === "delta") return Number(v.views_delta_24h || 0) > 0;
+        return true;
+      });
+      filtered.sort(function(a, b) {
+        if (metricsSort === "newest") return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+        if (metricsSort === "like_rate") return (Number(b.like_rate_pct || 0) - Number(a.like_rate_pct || 0)) || (Number(b.views || 0) - Number(a.views || 0));
+        if (metricsSort === "delta") return (Number(b.views_delta_24h || 0) - Number(a.views_delta_24h || 0)) || (Number(b.views || 0) - Number(a.views || 0));
+        return (Number(b.views || 0) - Number(a.views || 0)) || (Number(b.likes || 0) - Number(a.likes || 0));
+      });
+
+      htmlOut +=
+        '<div class="section-cap">Hiệu suất từng video (' + filtered.length + '/' + videos.length + ')</div>' +
+        '<div class="pill-scroller">' +
+          '<button class="m-chip' + (metricsFilter === "all" ? ' active' : '') + '" type="button" data-m-filter="all">Tất cả</button>' +
+          '<button class="m-chip' + (metricsFilter === "tech" ? ' active' : '') + '" type="button" data-m-filter="tech">Flagship Tech</button>' +
+          '<button class="m-chip' + (metricsFilter === "legacy" ? ' active' : '') + '" type="button" data-m-filter="legacy">Legacy</button>' +
+          '<button class="m-chip' + (metricsFilter === "delta" ? ' active' : '') + '" type="button" data-m-filter="delta">Tăng 24h</button>' +
+        '</div>' +
+        '<div class="m-sort-row">' +
+          '<span class="m-sort-lbl">Sắp xếp:</span>' +
+          '<button class="m-sort' + (metricsSort === "views" ? ' active' : '') + '" type="button" data-m-sort="views">Views</button>' +
+          '<button class="m-sort' + (metricsSort === "newest" ? ' active' : '') + '" type="button" data-m-sort="newest">Mới nhất</button>' +
+          '<button class="m-sort' + (metricsSort === "like_rate" ? ' active' : '') + '" type="button" data-m-sort="like_rate">Tỷ lệ tim</button>' +
+          '<button class="m-sort' + (metricsSort === "delta" ? ' active' : '') + '" type="button" data-m-sort="delta">+24h</button>' +
+        '</div>';
+
+      if (filtered.length === 0) {
+        htmlOut += '<div class="empty">Không có video nào khớp bộ lọc hiện tại.</div>';
+      } else {
+        filtered.forEach(function(v) {
+          const badge = tierBadgeInfo(v);
+          const headParts = [v.experiment_id || ("TT-" + String(v.video_id || "").slice(-4))];
+          if (!v.is_baseline && v.day_index) headParts.push("Day " + v.day_index);
+          if (v.slot_vn) headParts.push(v.slot_vn);
+          headParts.push(Math.round(Number(v.duration_sec || 0)) + "s");
+
+          const metaParts = [v.pillar_label || "Khác"];
+          if (typeof v.jev_score === "number") metaParts.push("JEV " + v.jev_score.toFixed(2));
+          if (typeof v.age_hours === "number" && !v.is_baseline) metaParts.push("~" + v.age_hours.toFixed(1) + "h");
+          if (typeof v.avg_watch_time_sec === "number" && v.avg_watch_time_sec > 0) metaParts.push("TB xem " + v.avg_watch_time_sec.toFixed(1) + "s");
+
+          const viewsNum = Number(v.views || 0);
+          const nextMs = Number(v.next_milestone || 100);
+          const msPct = v.is_baseline ? 0 : Math.min(100, Math.max(2, Math.round((viewsNum / Math.max(1, nextMs)) * 100)));
+          const msFillCls = (badge.cls === "ok") ? "ok" : (badge.cls === "info" ? "info" : "warn");
+          const msTxt = v.is_baseline
+            ? "Video trước chiến dịch (không tính TB kênh)"
+            : (viewsNum >= 1000
+                ? "Đã vượt Tier-2 (1.000+ views)"
+                : (viewsNum >= 200
+                    ? ("Đã đạt Tier-1 · thiếu " + (1000 - viewsNum) + " views chạm 1.000")
+                    : (viewsNum >= 100
+                        ? ("Thiếu " + (200 - viewsNum) + " views đạt Tier-1 (200)")
+                        : ("Thiếu " + (100 - viewsNum) + " views phá trần 100"))));
+
+          const links = [];
+          if (v.share_url) links.push('<a class="v-link" href="' + esc(v.share_url) + '" target="_blank" rel="noopener">Mở TikTok ↗</a>');
+          if (v.public_pack_url) links.push('<a class="v-link" href="' + esc(v.public_pack_url) + '">Mở gói đăng →</a>');
+          const linksHtml = links.length ? ('<div class="v-links">' + links.join("") + '</div>') : "";
+
+          htmlOut +=
+            '<div class="slate-card" style="margin-bottom:10px;">' +
+              '<div class="card-head">' +
+                '<span class="mono-id">' + esc(headParts.join(" · ")) + '</span>' +
+                '<span class="status-tag ' + badge.cls + '">' + esc(badge.txt) + '</span>' +
+              '</div>' +
+              '<div class="v-title-clamp">' + esc(v.title) + '</div>' +
+              '<div class="v-meta-line">' + esc(metaParts.join(" · ")) + '</div>' +
+              '<div class="v-stats-grid">' +
+                '<div class="v-stat-cell"><div class="v-stat-k">Views</div><div class="v-stat-v">' + esc(viewsNum) + '</div><div class="v-stat-d' + (Number(v.views_delta_24h || 0) > 0 ? '' : ' muted') + '">+' + esc(v.views_delta_24h || 0) + ' (24h)</div></div>' +
+                '<div class="v-stat-cell"><div class="v-stat-k">Tốc độ</div><div class="v-stat-v">' + esc(v.is_baseline ? "—" : (Number(v.views_per_hour || 0).toFixed(1) + "/h")) + '</div><div class="v-stat-d muted">' + (v.is_baseline ? "cũ" : "trung bình") + '</div></div>' +
+                '<div class="v-stat-cell"><div class="v-stat-k">Tim</div><div class="v-stat-v">' + esc(v.likes || 0) + '</div><div class="v-stat-d' + (Number(v.like_rate_pct || 0) >= 5 ? '' : ' muted') + '">' + esc(Number(v.like_rate_pct || 0).toFixed(1)) + '%</div></div>' +
+                '<div class="v-stat-cell"><div class="v-stat-k">Tương tác</div><div class="v-stat-v">' + esc(v.comments || 0) + '·' + esc(v.shares || 0) + '·' + esc(v.saves || 0) + '</div><div class="v-stat-d muted">cmt·sh·lưu</div></div>' +
+              '</div>' +
+              (v.is_baseline ? '' : ('<div class="bar-track"><div class="bar-fill ' + msFillCls + '" style="width:' + msPct + '%;"></div></div>')) +
+              '<div class="ms-caption">' + esc(msTxt) + '</div>' +
+              linksHtml +
+            '</div>';
+        });
+      }
+
+      root.innerHTML = htmlOut;
+    }
+
     async function loadMetrics(forceReload) {
       if (metricsLoaded && !forceReload) return;
       const root = document.getElementById("metricsRoot");
@@ -1664,70 +2286,12 @@
         const resp = await fetch("./metrics_latest.json?t=" + Date.now(), { cache: "no-store" });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
+        metricsDataCache = data;
         metricsLoaded = true;
         lastMetricsRefreshAt = Date.now();
-        const tot = data.totals || {};
-        const videos = data.videos || [];
-        const maxViews = Math.max(1, ...videos.map(function(v) { return Number(v.views || 0); }));
-        const nvp = data.next_video_prescription || {};
-        const diags = (data.diagnoses || []).join(", ") || "ổn định";
-        const updated = data.updated_at ? new Date(data.updated_at).toLocaleString("vi-VN") : "—";
-        const bestWtHtml = (typeof tot.best_avg_watch_time_sec === "number" && tot.best_avg_watch_time_sec > 0)
-          ? ('<div class="metric-row"><span>TB xem cao nhất</span><strong>' + esc(tot.best_avg_watch_time_sec.toFixed(1)) + 's</strong></div>')
-          : "";
-
-        let htmlOut =
-          '<div class="hero-kpi">' +
-            '<div>' +
-              '<div class="hero-kpi-label">Tổng lượt xem</div>' +
-              '<div class="hero-kpi-num">' + esc(tot.views || 0) + '</div>' +
-              '<div class="hero-kpi-delta">+' + esc(tot.views_delta_24h || 0) + ' trong 24h</div>' +
-            '</div>' +
-            '<div style="text-align:right;">' +
-              '<div class="hero-kpi-label">Cập nhật</div>' +
-              '<div class="mono-id">' + esc(updated) + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="kpi-strip">' +
-            '<div class="kpi-cell"><div class="kpi-label">Tim</div><div class="kpi-val">' + esc(tot.likes || 0) + '</div></div>' +
-            '<div class="kpi-cell"><div class="kpi-label">Bình luận</div><div class="kpi-val">' + esc(tot.comments || 0) + '</div></div>' +
-            '<div class="kpi-cell"><div class="kpi-label">Video</div><div class="kpi-val">' + esc(tot.unique_videos || 0) + '</div></div>' +
-          '</div>';
-
-        htmlOut += '<div class="section-cap">Chỉ đạo ngày mai · 07:30</div>' +
-          '<div class="info-card">' +
-            '<div class="metric-row" style="border-top:0;padding-top:0;"><span>Chẩn đoán</span><strong>' + esc(diags) + '</strong></div>' +
-            '<div class="metric-row"><span>Hook mở đầu</span><strong>≤ ' + esc(nvp.max_opening_shot_sec || 1.2) + 's</strong></div>' +
-            '<div class="metric-row"><span>Thời lượng chuẩn</span><strong>18–60s theo thể loại</strong></div>' +
-            bestWtHtml +
-            '<div class="metric-row"><span>CTA tranh luận cuối clip</span><strong>' + (nvp.debate_question_loop_cta ? "BẬT" : "TẮT") + '</strong></div>' +
-          '</div>';
-
-        htmlOut += '<div class="section-cap">Hiệu suất từng video</div>';
-        videos.forEach(function(v) {
-          const pct = Math.max(2, Math.round((Number(v.views || 0) / maxViews) * 100));
-          const isTierPass = v.benchmark_status === "tier2_breakout" || v.benchmark_status === "tier1_passed";
-          const tagCls = isTierPass ? "ok" : "warn";
-          const tagTxt = v.benchmark_status === "tier2_breakout" ? "Tier-2" : (v.benchmark_status === "tier1_passed" ? "Tier-1" : "Dưới 100");
-          const wtPart = (typeof v.avg_watch_time_sec === "number" && v.avg_watch_time_sec > 0)
-            ? (" · TB xem " + v.avg_watch_time_sec.toFixed(1) + "s")
-            : "";
-          htmlOut +=
-            '<div class="slate-card" style="margin-bottom:10px;">' +
-              '<div class="card-head">' +
-                '<span class="mono-id">' + esc(v.duration_sec) + 's · +' + esc(v.views_delta_24h) + 'v</span>' +
-                '<span class="status-tag ' + tagCls + '">' + tagTxt + '</span>' +
-              '</div>' +
-              '<div class="name">' + esc(v.title) + '</div>' +
-              '<div class="sub" style="font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums;">' +
-                esc(v.views) + ' views · ' + esc(v.likes) + ' tim (' + esc(v.like_rate_pct) + '%) · ' + esc(v.comments) + ' cmt' + esc(wtPart) +
-              '</div>' +
-              '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
-            '</div>';
-        });
-        root.innerHTML = htmlOut;
+        renderMetricsDashboard(data);
       } catch (_err) {
-        if (!metricsLoaded) {
+        if (!metricsLoaded && root) {
           root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu số liệu hôm nay.</p></div>';
         }
         throw _err;
@@ -1897,6 +2461,28 @@
         }
         return;
       }
+      const bkBtn = ev.target.closest("[data-bk-mode]");
+      if (bkBtn) {
+        metricsBreakdownMode = bkBtn.getAttribute("data-bk-mode") || "pillar";
+        if (metricsDataCache) renderMetricsDashboard(metricsDataCache);
+        return;
+      }
+      const mfBtn = ev.target.closest("[data-m-filter]");
+      if (mfBtn) {
+        metricsFilter = mfBtn.getAttribute("data-m-filter") || "all";
+        if (metricsDataCache) renderMetricsDashboard(metricsDataCache);
+        return;
+      }
+      const msBtn = ev.target.closest("[data-m-sort]");
+      if (msBtn) {
+        metricsSort = msBtn.getAttribute("data-m-sort") || "views";
+        if (metricsDataCache) renderMetricsDashboard(metricsDataCache);
+        return;
+      }
+      if (ev.target.closest("#metricsQuickRefresh")) {
+        triggerPtrReload();
+        return;
+      }
       const dateBtn = ev.target.closest(".date-pill[data-date]");
       if (dateBtn) {
         selectedDate = dateBtn.getAttribute("data-date");
@@ -2055,6 +2641,19 @@
         reloadActiveTab({ forceAll: false });
       }
     });
+
+    // Continuous auto-refresh while Metrics tab is open and visible
+    setInterval(function() {
+      if (activeTabId === "tab-metrics" && document.visibilityState === "visible" && !reloadInFlight) {
+        loadMetrics(true).catch(function() {});
+      }
+    }, 60000);
+    setInterval(function() {
+      const ageEl = document.getElementById("metricsAgeLabel");
+      if (ageEl && metricsDataCache && metricsDataCache.updated_at) {
+        ageEl.textContent = formatRelativeAgeVi(metricsDataCache.updated_at);
+      }
+    }, 30000);
 
     initServiceWorker();
     updatePushDiagnostics();
