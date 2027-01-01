@@ -1,5 +1,14 @@
 [
   {
+    "id": "director_1798818331",
+    "kind": "director_update",
+    "title": "Tổng kết tối · 2027-01-01",
+    "message": "Tổng kết tối: 15 video, 1.853 view (+616/24h), 43 like (+17) nhưng **0 comment, 0 lead, 0 đơn, 0 đồng doanh thu** — tức là có chú ý, chưa có chuyển đổi.\n\n**GIỮ:** chủ đề đang kéo view; nhịp đăng đều; hook 3 giây đầu (wat",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-director",
+    "date_vn": "2027-01-01",
+    "created_at": "2027-01-01T15:45:31+00:00"
+  },
+  {
     "id": "metrics_2027-01-01",
     "kind": "metrics_sync",
     "title": "Đồng bộ số liệu 22:30 (+616 views, +17 tim)",

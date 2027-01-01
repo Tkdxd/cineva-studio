@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2027-01-01T12:46:13+00:00",
+  "updated_at": "2027-01-01T15:45:31+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -15,7 +15,7 @@
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.89,
-    "llm_spent_today_usd": 0.03122,
+    "llm_spent_today_usd": 0.0317,
     "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
@@ -173,7 +173,15 @@
       "created_at": "2027-01-01T12:13:23+00:00"
     }
   ],
-  "recent_decisions": [],
+  "recent_decisions": [
+    {
+      "verdict": "PIVOT",
+      "label_vi": "ĐỔI GÓC",
+      "target": "other",
+      "reason_vi": "Đã có 188 lượt xem nhưng 0 bình luận/lưu. Giữ chủ đề, sửa mạnh câu hỏi chốt 1/2.",
+      "ts": "2027-01-01T15:45:27+00:00"
+    }
+  ],
   "monetization": {
     "totals": {
       "revenue_vnd": 0,
@@ -304,7 +312,14 @@
     "crosspost_ready_count": 0,
     "recent_uploads": []
   },
-  "learned_skills": [],
+  "learned_skills": [
+    {
+      "slug": "cineva-win-7723828051963907349",
+      "title": "Mẫu Thắng Cuộc: 7723828051963907349",
+      "reason": "like_rate cao (11.59%)",
+      "date": "2027-01-01"
+    }
+  ],
   "chat_history": [
     {
       "id": "welcome_init",
@@ -370,6 +385,15 @@
       "meta": {
         "kind": "mission_result",
         "mission_id": "MSN_1798807031"
+      }
+    },
+    {
+      "id": "director_20270101154530_8",
+      "role": "director",
+      "text": "Tổng kết tối: 15 video, 1.853 view (+616/24h), 43 like (+17) nhưng **0 comment, 0 lead, 0 đơn, 0 đồng doanh thu** — tức là có chú ý, chưa có chuyển đổi.\n\n**GIỮ:** chủ đề đang kéo view; nhịp đăng đều; hook 3 giây đầu (watch time chưa đo — phải bật đo ngay).\n**ĐỔI/DỪNG:** dừng làm video chỉ để lấy view. Sửa mạnh CTA cuối video thành 1 câu hỏi chốt duy nhất (1/2 lựa chọn) để ép comment; thêm 1 link/lead magnet duy nhất ở bio + caption.\n**Ra tiền nhanh & hợp pháp:** chọn 3 video có view cao nhất, gắn offer rõ ràng (sản phẩm/dịch vụ có thật, công bố giá, không hứa hẹn quá mức), đo click → lead → đơn.\n**Ngân sách mai:** $0 GPU, $0 LLM — chỉ tối ưu CTA và đo lường, không đốt tiền khi chưa có 1 đơn đầu tiên.",
+      "ts": "2027-01-01T15:45:30+00:00",
+      "meta": {
+        "kind": "nightly_review"
       }
     }
   ],
