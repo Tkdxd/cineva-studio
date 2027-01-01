@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:37:09+00:00",
+  "updated_at": "2027-01-01T12:37:20+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -13,7 +13,7 @@
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.9,
-    "llm_spent_today_usd": 0.00345,
+    "llm_spent_today_usd": 0.03065,
     "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
@@ -182,7 +182,110 @@
   },
   "missions": {
     "active": null,
-    "recent": []
+    "recent": [
+      {
+        "id": "MSN_1798807031",
+        "preset_id": "diagnose_and_fix",
+        "title_vi": "Tự chẩn đoán lỗi & tối ưu hệ thống",
+        "goal_vi": "Kiểm tra ngay vì sao hôm nay Cineva đang có 0/3 video hoặc lỗi tồn đọng: dùng inspect_cineva_health, kiểm tra daemon/logs, kiểm tra IDEA_PIPELINE.json và các file quan trọng. Tổng hợp nguyên nhân gốc rõ ràng bằng tiếng Việt dễ hiểu, đề xuất bước khắc phục cụ thể và lưu bài học vào bộ nhớ dài hạn (save_memory).",
+        "status": "completed",
+        "step": 8,
+        "max_steps": 8,
+        "current_action_vi": "Hoàn tất",
+        "steps_log": [
+          {
+            "step": 1,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 60 file trong shortforge"
+          },
+          {
+            "step": 2,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 100 file trong shortforge"
+          },
+          {
+            "step": 2,
+            "tool": "run_safe_command",
+            "ok": true,
+            "summary_vi": "Chạy lệnh git (exit=0)"
+          },
+          {
+            "step": 3,
+            "tool": "run_safe_command",
+            "ok": true,
+            "summary_vi": "Chạy lệnh git (exit=0)"
+          },
+          {
+            "step": 3,
+            "tool": "recall_memory",
+            "ok": true,
+            "summary_vi": "Tra cứu bộ nhớ (3 kết quả)"
+          },
+          {
+            "step": 4,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 11 file trong shortforge"
+          },
+          {
+            "step": 4,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 15 file trong shortforge"
+          },
+          {
+            "step": 5,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/data/director/IDEA_PIPELINE.json"
+          },
+          {
+            "step": 5,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/data/director/daemon.log"
+          },
+          {
+            "step": 6,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/data/director/director_internal_state.json"
+          },
+          {
+            "step": 6,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/data/director/missions_ledger.json"
+          },
+          {
+            "step": 7,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/data/director/launchd_stderr.log"
+          },
+          {
+            "step": 7,
+            "tool": "run_safe_command",
+            "ok": false,
+            "summary_vi": "Chặn lệnh không được phép (python_target_not_allowlisted)"
+          },
+          {
+            "step": 8,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc backend/app/director/daemon.py"
+          }
+        ],
+        "deliverables": [
+          "https://tkdxd.github.io/cineva-studio/go/"
+        ],
+        "summary_vi": "Đã đạt giới hạn bước của nhiệm vụ. Xem nhật ký từng bước và kết quả đã tạo.",
+        "started_at": "2027-01-01T12:37:11+00:00",
+        "finished_at": "2027-01-01T12:37:20+00:00"
+      }
+    ]
   },
   "b2b_orders": {
     "total": 0,
@@ -252,6 +355,16 @@
       "ts": "2027-01-01T12:27:45+00:00",
       "meta": {
         "llm_model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "director_20270101123720_7",
+      "role": "director",
+      "text": "[Tự chẩn đoán lỗi & tối ưu hệ thống · COMPLETED]\nĐã đạt giới hạn bước của nhiệm vụ. Xem nhật ký từng bước và kết quả đã tạo.",
+      "ts": "2027-01-01T12:37:20+00:00",
+      "meta": {
+        "kind": "mission_result",
+        "mission_id": "MSN_1798807031"
       }
     }
   ],

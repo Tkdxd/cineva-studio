@@ -1,5 +1,14 @@
 [
   {
+    "id": "director_1798807040",
+    "kind": "director_update",
+    "title": "Hoàn tất · Tự chẩn đoán lỗi & tối ưu hệ thống",
+    "message": "Đã đạt giới hạn bước của nhiệm vụ. Xem nhật ký từng bước và kết quả đã tạo.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-director",
+    "date_vn": "2027-01-01",
+    "created_at": "2027-01-01T12:37:20+00:00"
+  },
+  {
     "id": "director_1798805603",
     "kind": "director_update",
     "title": "Kế hoạch 3 ý tưởng · 2027-01-01",
