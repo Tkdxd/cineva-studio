@@ -1,0 +1,34 @@
+{
+  "updated_at": "2027-01-01T12:12:39+00:00",
+  "brand": "Cineva Studio",
+  "tagline_vi": "Giải pháp video ngắn thực chiến & công cụ hữu ích miễn phí — minh bạch, hợp pháp.",
+  "offers": [
+    {
+      "id": "b2b_video_service",
+      "funnel": "b2b_service",
+      "badge_vi": "Dịch vụ B2B",
+      "title_vi": "Đặt gói sản xuất video ngắn 9:16 cho cửa hàng",
+      "desc_vi": "Từ ảnh sản phẩm đến video hoàn chỉnh lồng tiếng Việt, tối ưu giữ chân người xem.",
+      "url": "https://tkdxd.github.io/cineva-studio/",
+      "cta_vi": "Xem bảng mẫu Cineva →"
+    },
+    {
+      "id": "digital_starter_pack",
+      "funnel": "digital_template",
+      "badge_vi": "Tài liệu số",
+      "title_vi": "Bộ mẫu kịch bản & bảng quản lý công việc dễ dùng",
+      "desc_vi": "Tải và dùng ngay cho người không rành công nghệ. Minh bạch nội dung & giá trước khi mua.",
+      "url": "https://tkdxd.github.io/cineva-studio/#pricing",
+      "cta_vi": "Khám phá bộ mẫu →"
+    },
+    {
+      "id": "curated_free_tools",
+      "funnel": "affiliate",
+      "badge_vi": "Công cụ gợi ý",
+      "title_vi": "Tổng hợp công cụ miễn phí đã kiểm chứng từ video",
+      "desc_vi": "Chỉ giới thiệu công cụ hợp pháp có bản miễn phí thật, ghi rõ giới hạn từng công cụ.",
+      "url": "https://tkdxd.github.io/cineva-studio/showcase/",
+      "cta_vi": "Xem danh sách video →"
+    }
+  ]
+}
