@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:27:23+00:00",
+  "updated_at": "2027-01-01T12:27:45+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -13,7 +13,7 @@
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.9,
-    "llm_spent_today_usd": 0.00301,
+    "llm_spent_today_usd": 0.00345,
     "llm_cap_daily_usd": 0.08,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
@@ -219,6 +219,21 @@
       "role": "director",
       "text": "Ngân sách đang ở mức tối ưu: GPU $0/ngày, còn $1.9 dự phòng, doanh thu chưa có nên ưu tiên nội dung dẫn tới dịch vụ trả phí. Ba ý tưởng hôm nay đều bám phễu tốt: 12:00 kéo affiliate, 19:45 chào gói video B2B, 21:00 gỡ rào tâm lý để chốt đơn.",
       "ts": "2027-01-01T12:13:52+00:00",
+      "meta": {
+        "llm_model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "user_20270101122744_5",
+      "role": "user",
+      "text": "Kiểm tra nhanh kết nối trực tiếp từ Cineva Packs, trả lời 1 câu ngắn.",
+      "ts": "2027-01-01T12:27:44+00:00"
+    },
+    {
+      "id": "director_20270101122745_6",
+      "role": "director",
+      "text": "Đã kết nối trực tiếp Cineva Packs — tín hiệu ổn, sẵn sàng nhận lệnh từ tab Giám đốc.",
+      "ts": "2027-01-01T12:27:45+00:00",
       "meta": {
         "llm_model": "deepseek-flash"
       }
