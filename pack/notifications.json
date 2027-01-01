@@ -1,5 +1,14 @@
 [
   {
+    "id": "metrics_2027-01-01",
+    "kind": "metrics_sync",
+    "title": "Đồng bộ số liệu 22:30 (+616 views, +17 tim)",
+    "message": "Top: Không rành thiết kế vẫn làm sơ đồ đẹp gọn  (194 views, 1 tim). Chẩn đoán: weak_opening_hook, low_social_trigger.",
+    "url": "https://tkdxd.github.io/cineva-studio/pack/#tab-metrics",
+    "date_vn": "2027-01-01",
+    "created_at": "2027-01-01T15:30:20+00:00"
+  },
+  {
     "id": "director_1798807088",
     "kind": "director_update",
     "title": "Khách mới B2B · Test Trà Mộc (E2E)",
