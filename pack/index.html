@@ -1398,6 +1398,7 @@
     let directorLoaded = false;
     let directorState = null;
     let lastDirectorRefreshAt = 0;
+    let missionPollTimer = null;
     const DIR_PAIR_KEY = "cineva_director_pair_v1";
     const DIR_PREFIX = "CINEVA_DIR:";
     let activeTabId = "tab-schedule";
@@ -2051,14 +2052,30 @@
       return String((fresh && fresh.endpoint_url) || "").trim().replace(/\/+$/, "");
     }
 
-    async function sendDirectorCommand(action, opts, triggerEl) {
+    function syncMissionPoller(d) {
+      const active = d && d.missions && d.missions.active && d.missions.active.status === "running";
+      if (active && !missionPollTimer && getDirectorPair()) {
+        missionPollTimer = setInterval(function() {
+          if (activeTabId !== "tab-director") return;
+          sendDirectorCommand("get_state", {}, null, { silent: true }).catch(function() {});
+        }, 4000);
+      } else if (!active && missionPollTimer) {
+        clearInterval(missionPollTimer);
+        missionPollTimer = null;
+      }
+    }
+
+    async function sendDirectorCommand(action, opts, triggerEl, cfg) {
+      const silent = Boolean(cfg && cfg.silent);
       const pair = getDirectorPair();
       if (!pair) {
-        const det = document.getElementById("dirPairDetails");
-        if (det) det.open = true;
-        const msg = "Chưa ghép nối. Mở mục Kết nối điều khiển 2 chiều để dán mã ghép nối.";
-        setDirStatus(msg, "warn");
-        showDirToast(msg, "warn", 3800);
+        if (!silent) {
+          const det = document.getElementById("dirPairDetails");
+          if (det) det.open = true;
+          const msg = "Chưa ghép nối. Mở mục Kết nối điều khiển 2 chiều để dán mã ghép nối.";
+          setDirStatus(msg, "warn");
+          showDirToast(msg, "warn", 3800);
+        }
         return null;
       }
       const o = opts || {};
@@ -2068,7 +2085,7 @@
       const proposalId = String(o.proposal_id || "");
       const canon = [cmdId, String(ts), action, text, proposalId].join("|");
       const oldLabel = triggerEl ? triggerEl.textContent : "";
-      if (triggerEl) {
+      if (triggerEl && !silent) {
         triggerEl.disabled = true;
         triggerEl.style.opacity = "0.6";
         if (triggerEl.tagName === "BUTTON") triggerEl.textContent = "Đang gửi…";
@@ -2078,18 +2095,22 @@
         const sig = await hmacSha256Hex(pair.k, canon);
         const payload = { id: cmdId, ts: ts, action: action, text: text, proposal_id: proposalId, meta: o.meta || {}, sig: sig };
 
-        setDirStatus("Đang gửi lệnh tới Giám đốc AI…", "");
-        showDirToast("Đang gửi lệnh tới Giám đốc AI…", "", 4000);
-        if (action === "chat" && text) appendLocalChatBubble("user", text);
+        if (!silent) {
+          setDirStatus("Đang gửi lệnh tới Giám đốc AI…", "");
+          showDirToast("Đang gửi lệnh tới Giám đốc AI…", "", 4000);
+          if (action === "chat" && text) appendLocalChatBubble("user", text);
+        }
 
         let endpointUrl = String((directorState && directorState.endpoint_url) || "").trim().replace(/\/+$/, "");
         if (!endpointUrl) {
           endpointUrl = await fetchLatestEndpointUrl();
         }
         if (!endpointUrl) {
-          const noUrlMsg = "Máy Mac chưa bật đường truyền trực tiếp. Vui lòng thử lại sau ít giây.";
-          setDirStatus(noUrlMsg, "warn");
-          showDirToast(noUrlMsg, "warn", 4200);
+          if (!silent) {
+            const noUrlMsg = "Máy Mac chưa bật đường truyền trực tiếp. Vui lòng thử lại sau ít giây.";
+            setDirStatus(noUrlMsg, "warn");
+            showDirToast(noUrlMsg, "warn", 4200);
+          }
           return null;
         }
 
@@ -2116,11 +2137,13 @@
 
         const data = await resp.json().catch(function() { return {}; });
         if (!resp.ok || !data.ok) {
-          const errMsg = resp.status === 401
-            ? "Xác thực không khớp. Kiểm tra lại mã ghép nối."
-            : ("Không xử lý được lệnh (" + resp.status + "). Thử lại sau.");
-          setDirStatus(errMsg, "warn");
-          showDirToast(errMsg, "warn", 4200);
+          if (!silent) {
+            const errMsg = resp.status === 401
+              ? "Xác thực không khớp. Kiểm tra lại mã ghép nối."
+              : (data.reply_vi || ("Không xử lý được lệnh (" + resp.status + "). Thử lại sau."));
+            setDirStatus(errMsg, "warn");
+            showDirToast(errMsg, "warn", 4200);
+          }
           return null;
         }
 
@@ -2129,20 +2152,25 @@
           directorLoaded = true;
           lastDirectorRefreshAt = Date.now();
           renderDirectorState(data.state);
-        } else if (data.reply_vi) {
+          syncMissionPoller(data.state);
+        } else if (data.reply_vi && !silent) {
           appendLocalChatBubble("director", data.reply_vi);
         }
-        const okMsg = "✓ " + String(data.reply_vi || "Đã cập nhật xong!").slice(0, 120);
-        setDirStatus(okMsg + " · " + nowHmVn(), "ok");
-        showDirToast(okMsg, "ok", 3800);
+        if (!silent) {
+          const okMsg = "✓ " + String(data.reply_vi || "Đã cập nhật xong!").slice(0, 120);
+          setDirStatus(okMsg + " · " + nowHmVn(), "ok");
+          showDirToast(okMsg, "ok", 3800);
+        }
         return data;
       } catch (_err) {
-        const failMsg = "Không kết nối được tới máy Mac. Kiểm tra mạng hoặc thử lại sau vài giây.";
-        setDirStatus(failMsg, "warn");
-        showDirToast(failMsg, "warn", 4200);
+        if (!silent) {
+          const failMsg = "Không kết nối được tới máy Mac. Kiểm tra mạng hoặc thử lại sau vài giây.";
+          setDirStatus(failMsg, "warn");
+          showDirToast(failMsg, "warn", 4200);
+        }
         return null;
       } finally {
-        if (triggerEl && document.body.contains(triggerEl)) {
+        if (triggerEl && !silent && document.body.contains(triggerEl)) {
           triggerEl.disabled = false;
           triggerEl.style.opacity = "";
           if (oldLabel && triggerEl.tagName === "BUTTON") triggerEl.textContent = oldLabel;
@@ -2197,6 +2225,97 @@
           '<div class="kpi-cell"><div class="kpi-label">Doanh thu</div><div class="kpi-val" style="font-size:15px;">' + esc(revVnd) + '</div></div>' +
           '<div class="kpi-cell"><div class="kpi-label">Khách hỏi</div><div class="kpi-val">' + esc(mon.leads || 0) + '</div></div>' +
           '<div class="kpi-cell"><div class="kpi-label">Pháp lý</div><div class="kpi-val" style="color:#86E2B2;font-size:14px;">BẬT</div></div>' +
+        '</div>';
+
+      htmlOut += '<div class="section-cap" style="display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Nhiệm vụ Tự trị (AI tự làm A→Z)</span>' +
+        '<button class="btn-link" type="button" data-dir-action="get_state">↻ Đồng bộ</button>' +
+      '</div>';
+
+      const mInfo = d.missions || {};
+      const mActive = mInfo.active && mInfo.active.status === "running" ? mInfo.active : null;
+      if (mActive) {
+        const logHtml = (mActive.steps_log || []).slice(-4).map(function(s) {
+          return '<div class="sub" style="margin-top:4px;">' + (s.ok ? "✓ " : "! ") + esc(s.summary_vi || s.tool) + '</div>';
+        }).join("");
+        htmlOut +=
+          '<div class="slate-card" style="margin-bottom:10px;border-color:rgba(95,168,255,0.45);">' +
+            '<div class="card-head">' +
+              '<span class="mono-id">Bước ' + esc(mActive.step || 0) + '/' + esc(mActive.max_steps || 12) + '</span>' +
+              '<span class="status-tag ok">Đang tự chạy</span>' +
+            '</div>' +
+            '<div class="name">' + esc(mActive.title_vi || "Nhiệm vụ đang chạy") + '</div>' +
+            '<div class="sub" style="color:var(--ink);">' + esc(mActive.current_action_vi || "") + '</div>' +
+            logHtml +
+            '<div class="card-actions">' +
+              '<button class="act-toggle" type="button" data-dir-action="cancel_mission">Dừng nhiệm vụ</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      htmlOut +=
+        '<div class="slate-card" style="margin-bottom:12px;">' +
+          '<div class="dir-chips" style="margin-top:0;">' +
+            '<button class="dir-chip" type="button" data-dir-preset="diagnose_and_fix">Chẩn đoán &amp; sửa lỗi</button>' +
+            '<button class="dir-chip" type="button" data-dir-preset="build_lead_magnet">Tự xây công cụ kéo khách</button>' +
+            '<button class="dir-chip" type="button" data-dir-preset="crosspost_ready_videos">Đóng gói đa kênh</button>' +
+            '<button class="dir-chip" type="button" data-dir-preset="auto_growth_sprint">Chiến dịch tăng trưởng</button>' +
+          '</div>' +
+          '<div class="dir-form">' +
+            '<input class="dir-input" id="dirMissionInput" type="text" placeholder="Giao việc lớn để AI tự làm từ A→Z…" autocomplete="off" />' +
+            '<button class="dir-send" type="button" id="dirMissionBtn">Giao</button>' +
+          '</div>' +
+        '</div>';
+
+      const mRecent = mInfo.recent || [];
+      if (mRecent.length > 0) {
+        mRecent.slice(0, 2).forEach(function(mr) {
+          const stCls = mr.status === "completed" ? "ok" : "warn";
+          const stTxt = mr.status === "completed" ? "Xong" : (mr.status === "cancelled" ? "Đã dừng" : "Lỗi");
+          const delivLinks = (mr.deliverables || []).slice(0, 2).map(function(u) {
+            return '<a class="act-primary" href="' + esc(u) + '" target="_blank" rel="noopener">Mở sản phẩm live →</a>';
+          }).join("");
+          htmlOut +=
+            '<div class="slate-card" style="margin-bottom:10px;">' +
+              '<div class="card-head"><span class="mono-id">' + esc(mr.title_vi || "Nhiệm vụ") + '</span><span class="status-tag ' + stCls + '">' + stTxt + '</span></div>' +
+              '<div class="sub">' + esc(String(mr.summary_vi || "").slice(0, 220)) + '</div>' +
+              (delivLinks ? ('<div class="card-actions">' + delivLinks + '</div>') : '') +
+            '</div>';
+        });
+      }
+
+      const b2b = d.b2b_orders || {};
+      const b2bItems = b2b.items || [];
+      htmlOut += '<div class="section-cap" style="display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Khách đặt dịch vụ B2B (' + esc(b2b.new_count || 0) + ' mới)</span>' +
+        '<a class="btn-link" href="' + esc(BASE_URL + "/order/") + '" target="_blank" rel="noopener" style="text-decoration:none;">Trang đặt đơn ↗</a>' +
+      '</div>';
+      if (b2bItems.length === 0) {
+        htmlOut += '<div class="info-card" style="margin-bottom:12px;"><p>Chưa có đơn mới. Khách vào trang đặt đơn sẽ hiện ở đây kèm kịch bản mẫu &amp; báo giá soạn sẵn.</p></div>';
+      } else {
+        b2bItems.slice(0, 3).forEach(function(ord) {
+          const paid = ord.status === "paid";
+          const quoteHtml = ord.reply_quote_vi ? ('<div class="sub" style="margin-top:6px;color:var(--ink-2);">Gợi ý trả lời: ' + esc(ord.reply_quote_vi) + '</div>') : '';
+          htmlOut +=
+            '<div class="slate-card" style="margin-bottom:10px;">' +
+              '<div class="card-head"><span class="mono-id">' + esc(ord.shop_name) + ' · ' + esc(ord.contact) + '</span><span class="status-tag ' + (paid ? 'ok' : 'warn') + '">' + (paid ? 'Đã thu tiền' : 'Chờ xử lý') + '</span></div>' +
+              '<div class="name">' + esc(ord.package_label_vi) + ' · ' + esc(Number(ord.price_vnd || 0).toLocaleString("vi-VN")) + 'đ</div>' +
+              '<div class="sub">' + esc(ord.product_desc || "") + '</div>' +
+              quoteHtml +
+              '<div class="card-actions">' +
+                (ord.reply_quote_vi ? ('<button class="act-toggle" type="button" data-dir-copy-quote="' + esc(ord.reply_quote_vi) + '">Copy tin báo giá</button>') : '') +
+                (!paid ? ('<button class="act-primary" type="button" data-dir-paid="' + esc(ord.id) + '" data-dir-paid-vnd="' + esc(ord.price_vnd || 0) + '">Đã thu tiền</button>') : '') +
+              '</div>' +
+            '</div>';
+        });
+      }
+
+      const mp = d.multiplatform || {};
+      htmlOut += '<div class="section-cap">Đa kênh tự động (YouTube Shorts &amp; Reels)</div>' +
+        '<div class="info-card" style="margin-bottom:12px;">' +
+          '<div class="metric-row" style="border-top:0;padding-top:0;"><span>YouTube Shorts</span><strong>' + (mp.youtube_connected ? ('Đã nối (' + esc(mp.youtube_uploaded_count || 0) + ' bài)') : 'Chưa gắn ủy quyền') + '</strong></div>' +
+          '<div class="metric-row"><span>Gói đăng đa kênh sẵn sàng</span><strong>' + esc(mp.crosspost_ready_count || 0) + '</strong></div>' +
+          '<div class="card-actions" style="margin-top:10px;"><button class="act-primary" type="button" data-dir-action="distribute_latest">Đóng gói &amp; Đẩy đa kênh</button></div>' +
         '</div>';
 
       htmlOut += '<div class="section-cap" style="display:flex;justify-content:space-between;align-items:center;">' +
@@ -2291,6 +2410,7 @@
         directorLoaded = true;
         lastDirectorRefreshAt = Date.now();
         renderDirectorState(data);
+        syncMissionPoller(data);
       } catch (_err) {
         if (!directorLoaded && root) {
           root.innerHTML = '<div class="info-card"><p>Chưa tải được dữ liệu Giám đốc AI. Thử kéo xuống để làm mới.</p></div>';
@@ -2569,6 +2689,38 @@
       const dirFunnel = ev.target.closest("[data-dir-funnel]");
       if (dirFunnel) {
         sendDirectorCommand("pause_funnel", { meta: { funnel: dirFunnel.getAttribute("data-dir-funnel") || "" } }, dirFunnel);
+        return;
+      }
+      const dirPreset = ev.target.closest("[data-dir-preset]");
+      if (dirPreset) {
+        sendDirectorCommand("launch_mission", { meta: { preset_id: dirPreset.getAttribute("data-dir-preset") || "" } }, dirPreset);
+        return;
+      }
+      const dirMissionBtn = ev.target.closest("#dirMissionBtn");
+      if (dirMissionBtn) {
+        const inp = document.getElementById("dirMissionInput");
+        const goal = inp ? inp.value.trim() : "";
+        if (!goal) {
+          showDirToast("Hãy nhập mục tiêu muốn AI tự làm từ A→Z.", "warn", 2600);
+          return;
+        }
+        if (inp) inp.value = "";
+        sendDirectorCommand("launch_mission", { text: goal }, dirMissionBtn);
+        return;
+      }
+      const dirCopyQ = ev.target.closest("[data-dir-copy-quote]");
+      if (dirCopyQ) {
+        const q = dirCopyQ.getAttribute("data-dir-copy-quote") || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(q).then(function() {
+            showDirToast("Đã sao chép tin nhắn báo giá!", "ok", 2500);
+          }).catch(function() {});
+        }
+        return;
+      }
+      const dirPaid = ev.target.closest("[data-dir-paid]");
+      if (dirPaid) {
+        sendDirectorCommand("mark_order_paid", { meta: { order_id: dirPaid.getAttribute("data-dir-paid") || "", amount_vnd: Number(dirPaid.getAttribute("data-dir-paid-vnd") || 0) } }, dirPaid);
         return;
       }
       const dateBtn = ev.target.closest(".date-pill[data-date]");

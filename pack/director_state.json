@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:27:45+00:00",
+  "updated_at": "2027-01-01T12:37:09+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
-  "endpoint_url": "https://enjoy-show-courage-growing.trycloudflare.com",
+  "endpoint_url": "https://sentences-land-kent-students.trycloudflare.com",
   "budget": {
     "date_utc": "2027-01-01",
     "mode": "lean_zero_gpu",
@@ -14,7 +14,7 @@
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.9,
     "llm_spent_today_usd": 0.00345,
-    "llm_cap_daily_usd": 0.08,
+    "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
     "gpu_hard_cap_daily_usd": 2.0,
@@ -180,6 +180,22 @@
     },
     "recent_entries": []
   },
+  "missions": {
+    "active": null,
+    "recent": []
+  },
+  "b2b_orders": {
+    "total": 0,
+    "new_count": 0,
+    "items": []
+  },
+  "multiplatform": {
+    "youtube_connected": false,
+    "has_client_id": false,
+    "youtube_uploaded_count": 0,
+    "crosspost_ready_count": 0,
+    "recent_uploads": []
+  },
   "learned_skills": [],
   "chat_history": [
     {
@@ -242,6 +258,7 @@
   "schedule_labels_vi": {
     "morning": "05:45 · Lập 3 ý tưởng kiếm tiền",
     "production": "06:30 · Tự dựng & kiểm duyệt QA",
+    "sprint": "14:00 · Chiến dịch tự trị A→Z",
     "nightly": "22:45 · Đánh giá Giữ / Đổi / Dừng",
     "weekly": "Chủ nhật 20:00 · Họp chiến lược tuần"
   }
