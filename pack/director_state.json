@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:37:20+00:00",
+  "updated_at": "2027-01-01T12:38:00+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
-  "endpoint_url": "https://sentences-land-kent-students.trycloudflare.com",
+  "endpoint_url": "https://oecd-log-interesting-provision.trycloudflare.com",
   "budget": {
     "date_utc": "2027-01-01",
     "mode": "lean_zero_gpu",
