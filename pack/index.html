@@ -2008,7 +2008,7 @@
       while ((Date.now() - start) < maxWaitMs) {
         await new Promise(function(r) { setTimeout(r, 1500); });
         try {
-          const resp = await fetch("https://ntfy.sh/" + outboxTopic + "/json?poll=1&since=5m&t=" + Date.now(), { cache: "no-store" });
+          const resp = await fetch("https://ntfy.sh/" + outboxTopic + "/json?poll=1&since=5m", { cache: "no-store" });
           if (!resp.ok) continue;
           const lines = (await resp.text()).split("\n");
           for (let i = lines.length - 1; i >= 0; i--) {
