@@ -753,6 +753,31 @@
     }
     .dir-status-line.ok { color: #86E2B2; }
     .dir-status-line.warn { color: #F0C063; }
+    .dir-toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 99;
+      max-width: calc(100vw - 28px);
+      width: 440px;
+      background: rgba(19, 19, 21, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .dir-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .dir-toast.ok { border-color: rgba(48, 164, 108, 0.55); color: #A6ECC8; }
+    .dir-toast.warn { border-color: rgba(212, 155, 53, 0.6); color: #F6CF7E; }
 
     /* Frosted Obsidian Bottom Tab Bar */
     .tab-bar {
@@ -800,6 +825,7 @@
   </style>
 </head>
 <body>
+  <div class="dir-toast" id="dirToast" role="status" aria-live="polite"></div>
   <div class="wrap">
     <div class="ptr-indicator" id="ptrIndicator" aria-live="polite">
       <span class="ptr-icon" id="ptrIcon">↓</span>
@@ -1853,7 +1879,7 @@
         const raw = window.localStorage.getItem(DIR_PAIR_KEY);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        if (obj && obj.in && obj.out && obj.k) return obj;
+        if (obj && obj.k) return obj;
       } catch (_e) {}
       return null;
     }
@@ -1863,8 +1889,8 @@
       if (s.indexOf("#pair=") !== -1) s = s.split("#pair=")[1].split("&")[0];
       else if (s.indexOf(DIR_PREFIX) === 0) s = s.slice(DIR_PREFIX.length);
       const obj = decodeB64UrlJson(s);
-      if (!obj || !obj.in || !obj.out || !obj.k) throw new Error("Mã ghép nối không hợp lệ.");
-      window.localStorage.setItem(DIR_PAIR_KEY, JSON.stringify({ v: 1, in: String(obj.in), out: String(obj.out), k: String(obj.k) }));
+      if (!obj || !obj.k) throw new Error("Mã ghép nối không hợp lệ.");
+      window.localStorage.setItem(DIR_PAIR_KEY, JSON.stringify({ v: 1, in: String(obj.in || ""), out: String(obj.out || ""), k: String(obj.k) }));
       updateDirectorPairUI();
       return obj;
     }
@@ -1900,6 +1926,18 @@
         setDirStatus("Mã ghép nối trong đường dẫn không hợp lệ.", "warn");
         return false;
       }
+    }
+
+    let dirToastTimer = null;
+    function showDirToast(msg, cls, durationMs) {
+      const el = document.getElementById("dirToast");
+      if (!el) return;
+      el.className = "dir-toast show" + (cls ? (" " + cls) : "");
+      el.textContent = String(msg || "");
+      if (dirToastTimer) clearTimeout(dirToastTimer);
+      dirToastTimer = setTimeout(function() {
+        el.classList.remove("show");
+      }, durationMs || 3200);
     }
 
     function setDirStatus(msg, cls) {
@@ -2003,33 +2041,24 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    async function pollDirectorReply(outboxTopic, expectId, maxWaitMs) {
-      const start = Date.now();
-      while ((Date.now() - start) < maxWaitMs) {
-        await new Promise(function(r) { setTimeout(r, 1500); });
-        try {
-          const resp = await fetch("https://ntfy.sh/" + outboxTopic + "/json?poll=1&since=5m", { cache: "no-store" });
-          if (!resp.ok) continue;
-          const lines = (await resp.text()).split("\n");
-          for (let i = lines.length - 1; i >= 0; i--) {
-            const s = lines[i].trim();
-            if (!s) continue;
-            const evt = JSON.parse(s);
-            if (evt.event !== "message" || !evt.message) continue;
-            const body = JSON.parse(evt.message);
-            if (body && body.id === expectId) return body;
-          }
-        } catch (_e) {}
-      }
-      return null;
+    async function fetchLatestEndpointUrl() {
+      const resp = await fetch("./director_state.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("state HTTP " + resp.status);
+      const fresh = await resp.json();
+      directorState = fresh;
+      directorLoaded = true;
+      lastDirectorRefreshAt = Date.now();
+      return String((fresh && fresh.endpoint_url) || "").trim().replace(/\/+$/, "");
     }
 
-    async function sendDirectorCommand(action, opts) {
+    async function sendDirectorCommand(action, opts, triggerEl) {
       const pair = getDirectorPair();
       if (!pair) {
         const det = document.getElementById("dirPairDetails");
         if (det) det.open = true;
-        setDirStatus("Chưa ghép nối. Mở mục Kết nối điều khiển 2 chiều để quét QR hoặc dán mã.", "warn");
+        const msg = "Chưa ghép nối. Mở mục Kết nối điều khiển 2 chiều để dán mã ghép nối.";
+        setDirStatus(msg, "warn");
+        showDirToast(msg, "warn", 3800);
         return null;
       }
       const o = opts || {};
@@ -2038,31 +2067,87 @@
       const text = String(o.text || "");
       const proposalId = String(o.proposal_id || "");
       const canon = [cmdId, String(ts), action, text, proposalId].join("|");
-      const sig = await hmacSha256Hex(pair.k, canon);
-      const payload = { id: cmdId, ts: ts, action: action, text: text, proposal_id: proposalId, meta: o.meta || {}, sig: sig };
+      const oldLabel = triggerEl ? triggerEl.textContent : "";
+      if (triggerEl) {
+        triggerEl.disabled = true;
+        triggerEl.style.opacity = "0.6";
+        if (triggerEl.tagName === "BUTTON") triggerEl.textContent = "Đang gửi…";
+      }
 
-      setDirStatus("Đang gửi lệnh tới Giám đốc AI…", "");
-      if (action === "chat" && text) appendLocalChatBubble("user", text);
+      try {
+        const sig = await hmacSha256Hex(pair.k, canon);
+        const payload = { id: cmdId, ts: ts, action: action, text: text, proposal_id: proposalId, meta: o.meta || {}, sig: sig };
 
-      const postResp = await fetch("https://ntfy.sh/" + pair.in, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain; charset=utf-8" },
-        body: JSON.stringify(payload),
-      });
-      if (!postResp.ok) {
-        setDirStatus("Không gửi được lệnh (" + postResp.status + "). Thử lại sau.", "warn");
+        setDirStatus("Đang gửi lệnh tới Giám đốc AI…", "");
+        showDirToast("Đang gửi lệnh tới Giám đốc AI…", "", 4000);
+        if (action === "chat" && text) appendLocalChatBubble("user", text);
+
+        let endpointUrl = String((directorState && directorState.endpoint_url) || "").trim().replace(/\/+$/, "");
+        if (!endpointUrl) {
+          endpointUrl = await fetchLatestEndpointUrl();
+        }
+        if (!endpointUrl) {
+          const noUrlMsg = "Máy Mac chưa bật đường truyền trực tiếp. Vui lòng thử lại sau ít giây.";
+          setDirStatus(noUrlMsg, "warn");
+          showDirToast(noUrlMsg, "warn", 4200);
+          return null;
+        }
+
+        let resp;
+        try {
+          resp = await fetch(endpointUrl + "/api/cmd", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+        } catch (_netErr) {
+          const freshUrl = await fetchLatestEndpointUrl();
+          if (freshUrl && freshUrl !== endpointUrl) {
+            endpointUrl = freshUrl;
+            resp = await fetch(endpointUrl + "/api/cmd", {
+              method: "POST",
+              headers: { "Content-Type": "text/plain; charset=utf-8" },
+              body: JSON.stringify(payload),
+            });
+          } else {
+            throw _netErr;
+          }
+        }
+
+        const data = await resp.json().catch(function() { return {}; });
+        if (!resp.ok || !data.ok) {
+          const errMsg = resp.status === 401
+            ? "Xác thực không khớp. Kiểm tra lại mã ghép nối."
+            : ("Không xử lý được lệnh (" + resp.status + "). Thử lại sau.");
+          setDirStatus(errMsg, "warn");
+          showDirToast(errMsg, "warn", 4200);
+          return null;
+        }
+
+        if (data.state) {
+          directorState = data.state;
+          directorLoaded = true;
+          lastDirectorRefreshAt = Date.now();
+          renderDirectorState(data.state);
+        } else if (data.reply_vi) {
+          appendLocalChatBubble("director", data.reply_vi);
+        }
+        const okMsg = "✓ " + String(data.reply_vi || "Đã cập nhật xong!").slice(0, 120);
+        setDirStatus(okMsg + " · " + nowHmVn(), "ok");
+        showDirToast(okMsg, "ok", 3800);
+        return data;
+      } catch (_err) {
+        const failMsg = "Không kết nối được tới máy Mac. Kiểm tra mạng hoặc thử lại sau vài giây.";
+        setDirStatus(failMsg, "warn");
+        showDirToast(failMsg, "warn", 4200);
         return null;
+      } finally {
+        if (triggerEl && document.body.contains(triggerEl)) {
+          triggerEl.disabled = false;
+          triggerEl.style.opacity = "";
+          if (oldLabel && triggerEl.tagName === "BUTTON") triggerEl.textContent = oldLabel;
+        }
       }
-      setDirStatus("Đã nhận lệnh — đang chờ Giám đốc xử lý (khoảng 3–12 giây)…", "");
-      const reply = await pollDirectorReply(pair.out, "reply_" + cmdId, 38000);
-      if (reply && reply.text) {
-        appendLocalChatBubble("director", reply.text);
-        setDirStatus("Đã phản hồi · " + nowHmVn(), "ok");
-        setTimeout(function() { loadDirectorState(true).catch(function() {}); }, 4500);
-        return reply;
-      }
-      setDirStatus("Đã gửi lệnh. Phản hồi sẽ hiện qua thông báo đẩy khi xử lý xong.", "ok");
-      return null;
     }
 
     function renderDirectorChat(history) {
@@ -2463,27 +2548,27 @@
       const dirQuick = ev.target.closest("[data-dir-quick]");
       if (dirQuick) {
         const msg = dirQuick.getAttribute("data-dir-quick") || "";
-        if (msg) sendDirectorCommand("chat", { text: msg });
+        if (msg) sendDirectorCommand("chat", { text: msg }, dirQuick);
         return;
       }
       const dirAction = ev.target.closest("[data-dir-action]");
       if (dirAction) {
-        sendDirectorCommand(dirAction.getAttribute("data-dir-action") || "approve_plan", {});
+        sendDirectorCommand(dirAction.getAttribute("data-dir-action") || "approve_plan", {}, dirAction);
         return;
       }
       const dirRegen = ev.target.closest("[data-dir-regen]");
       if (dirRegen) {
-        sendDirectorCommand("regenerate_slot", { meta: { slot_vn: dirRegen.getAttribute("data-dir-regen") || "12:00" } });
+        sendDirectorCommand("regenerate_slot", { meta: { slot_vn: dirRegen.getAttribute("data-dir-regen") || "12:00" } }, dirRegen);
         return;
       }
       const dirProp = ev.target.closest("[data-dir-prop]");
       if (dirProp) {
-        sendDirectorCommand(dirProp.getAttribute("data-dir-prop-action") || "approve_proposal", { proposal_id: dirProp.getAttribute("data-dir-prop") || "" });
+        sendDirectorCommand(dirProp.getAttribute("data-dir-prop-action") || "approve_proposal", { proposal_id: dirProp.getAttribute("data-dir-prop") || "" }, dirProp);
         return;
       }
       const dirFunnel = ev.target.closest("[data-dir-funnel]");
       if (dirFunnel) {
-        sendDirectorCommand("pause_funnel", { meta: { funnel: dirFunnel.getAttribute("data-dir-funnel") || "" } });
+        sendDirectorCommand("pause_funnel", { meta: { funnel: dirFunnel.getAttribute("data-dir-funnel") || "" } }, dirFunnel);
         return;
       }
       const dateBtn = ev.target.closest(".date-pill[data-date]");
@@ -2654,12 +2739,9 @@
         const text = inp ? inp.value.trim() : "";
         if (!text) return;
         if (inp) inp.value = "";
-        if (btn) btn.disabled = true;
         try {
-          await sendDirectorCommand("chat", { text: text });
-        } finally {
-          if (btn) btn.disabled = false;
-        }
+          await sendDirectorCommand("chat", { text: text }, btn);
+        } catch (_e) {}
       });
     }
     const dirRevBtn = document.getElementById("dirRevSubmit");
@@ -2670,7 +2752,7 @@
         const leads = Number((document.getElementById("dirRevLeads") || {}).value || 0);
         const orders = Number((document.getElementById("dirRevOrders") || {}).value || 0);
         const note = ((document.getElementById("dirRevNote") || {}).value || "").trim();
-        await sendDirectorCommand("log_revenue", { meta: { funnel: funnel, revenue_vnd: vnd, leads: leads, orders: orders, note: note }, text: note });
+        await sendDirectorCommand("log_revenue", { meta: { funnel: funnel, revenue_vnd: vnd, leads: leads, orders: orders, note: note }, text: note }, dirRevBtn);
         if (document.getElementById("dirRevVnd")) document.getElementById("dirRevVnd").value = "";
         if (document.getElementById("dirRevLeads")) document.getElementById("dirRevLeads").value = "";
         if (document.getElementById("dirRevOrders")) document.getElementById("dirRevOrders").value = "";
