@@ -1,10 +1,12 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:38:19+00:00",
+  "schema_version": "1.1",
+  "updated_at": "2027-01-01T12:45:52+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
   "endpoint_url": "https://oecd-log-interesting-provision.trycloudflare.com",
+  "public_base_url": "https://tkdxd.github.io/cineva-studio",
+  "custom_domain": "",
   "budget": {
     "date_utc": "2027-01-01",
     "mode": "lean_zero_gpu",
@@ -12,7 +14,7 @@
     "llm_provider": "deepseek",
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
-    "deepseek_balance_usd": 1.9,
+    "deepseek_balance_usd": 1.89,
     "llm_spent_today_usd": 0.03122,
     "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
@@ -26,11 +28,14 @@
     "estimated_roi_note_vi": "Giai đoạn tạo dòng tiền đầu tiên: ưu tiên 100% dựng 0đ trên máy (HyperFrames) để tối ưu biên lợi nhuận."
   },
   "strategy": {
+    "mode": "test_interaction_only",
+    "accept_orders": false,
+    "pilot_first_gate": true,
     "explore_ratio_pct": 30,
     "exploit_ratio_pct": 70,
     "legal_guard_enabled": true,
     "cta_hub_url": "https://tkdxd.github.io/cineva-studio/go/",
-    "notes_vi": "Ưu tiên hướng dẫn thực dụng dễ làm theo + phễu tiếp thị & dịch vụ B2B để sớm có đồng doanh thu đầu tiên.",
+    "notes_vi": "Giai đoạn thử nghiệm sản phẩm & đo tương tác thật (CHƯA nhận đơn thu tiền). Giữ chuẩn chất lượng cao nhất cho Tháp 100 Tầng (khóa Pilot Tập 1, cấm 2.5D rẻ tiền).",
     "funnels": [
       {
         "id": "affiliate",
@@ -46,8 +51,8 @@
         "id": "b2b_service",
         "label_vi": "Dịch vụ làm video Cineva cho chủ shop",
         "short_vi": "Dịch vụ B2B",
-        "enabled": true,
-        "weight_pct": 30,
+        "enabled": false,
+        "weight_pct": 0,
         "revenue_vnd": 0,
         "leads": 0,
         "orders": 0
@@ -57,7 +62,7 @@
         "label_vi": "Gói mẫu & Tài liệu số (49k–99k)",
         "short_vi": "Tài liệu số",
         "enabled": true,
-        "weight_pct": 20,
+        "weight_pct": 25,
         "revenue_vnd": 0,
         "leads": 0,
         "orders": 0
@@ -67,7 +72,7 @@
         "label_vi": "Series IP dài hạn & Đa nền tảng",
         "short_vi": "Series IP",
         "enabled": true,
-        "weight_pct": 15,
+        "weight_pct": 40,
         "revenue_vnd": 0,
         "leads": 0,
         "orders": 0

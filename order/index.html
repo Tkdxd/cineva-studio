@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Cineva Studio · Đặt Gói Video &amp; Dùng Thử Demo</title>
+  <title>Cineva Studio · Thử Nghiệm Sản Phẩm &amp; Góp Ý</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,17 +13,13 @@
     body { margin:0; padding:26px 16px 52px; background:var(--bg); color:var(--ink); font-family:"Be Vietnam Pro",-apple-system,sans-serif; }
     .wrap { max-width:500px; margin:0 auto; }
     .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); border:1px solid var(--border-gold); border-radius:999px; padding:4px 11px; margin-bottom:12px; }
-    h1 { font-size:25px; line-height:1.22; margin:0 0 8px; letter-spacing:-.02em; }
-    .lead { color:var(--ink-2); font-size:14px; line-height:1.5; margin:0 0 20px; }
+    h1 { font-size:24px; line-height:1.25; margin:0 0 8px; letter-spacing:-.02em; }
+    .lead { color:var(--ink-2); font-size:14px; line-height:1.5; margin:0 0 18px; }
+    .notice { background:rgba(212,161,94,0.10); border:1px solid var(--border-gold); color:#F3D39F; border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.45; margin-bottom:16px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
-    .pkg-grid { display:grid; gap:8px; margin-bottom:14px; }
-    .pkg { display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--border); background:#18181B; border-radius:12px; padding:12px; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; width:100%; }
-    .pkg.active { border-color:var(--gold); background:rgba(212,161,94,0.12); }
-    .pkg-name { font-size:13.5px; font-weight:600; }
-    .pkg-price { font-size:13px; font-weight:700; color:var(--gold); white-space:nowrap; }
     label { display:block; font-size:12px; color:var(--ink-2); margin:10px 0 5px; font-weight:500; }
-    input, textarea { width:100%; background:#0F0F12; border:1px solid var(--border); border-radius:10px; color:var(--ink); padding:11px 12px; font-family:inherit; font-size:14px; }
-    input:focus, textarea:focus { outline:none; border-color:var(--gold); }
+    input, textarea, select { width:100%; background:#0F0F12; border:1px solid var(--border); border-radius:10px; color:var(--ink); padding:11px 12px; font-family:inherit; font-size:14px; }
+    input:focus, textarea:focus, select:focus { outline:none; border-color:var(--gold); }
     .submit-btn { width:100%; margin-top:16px; border:0; border-radius:999px; background:var(--gold); color:#141008; font-family:inherit; font-size:14.5px; font-weight:700; padding:13px 18px; cursor:pointer; }
     .submit-btn:disabled { opacity:0.55; }
     .msg { margin-top:12px; font-size:13px; line-height:1.45; border-radius:10px; padding:10px 12px; display:none; }
@@ -35,82 +31,66 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="tag">CINEVA STUDIO</div>
-    <h1>Đặt video bán hàng 9:16 chuẩn Studio</h1>
-    <p class="lead">Gửi tên shop &amp; mô tả sản phẩm — đội ngũ Cineva nhận yêu cầu ngay, soạn sẵn kịch bản mẫu và gửi báo giá minh bạch qua Zalo.</p>
+    <div class="tag">CINEVA LAB</div>
+    <h1>Góp ý &amp; Đăng ký xem thử sản phẩm</h1>
+    <p class="lead">Chúng tôi đang tập trung nâng chất lượng video và thử nghiệm tương tác thực tế với người xem.</p>
+    <div class="notice"><strong>Lưu ý:</strong> Cineva hiện <strong>chưa mở nhận đơn thương mại</strong>. Bạn có thể gửi góp ý về nội dung, bình chọn chủ đề tập tiếp theo hoặc để lại liên hệ để nhận thông báo sớm.</div>
     <div class="card">
-      <div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;font-weight:600;">1. Chọn gói phù hợp</div>
-      <div class="pkg-grid" id="pkgGrid">
-        <button class="pkg active" type="button" data-pkg="demo_free"><span class="pkg-name">Dùng thử Demo 15s (có dấu Cineva)</span><span class="pkg-price">0đ</span></button>
-        <button class="pkg" type="button" data-pkg="template_49k"><span class="pkg-name">Bộ mẫu tự làm cho chủ shop</span><span class="pkg-price">49.000đ</span></button>
-        <button class="pkg" type="button" data-pkg="single_9x16"><span class="pkg-name">1 Video 9:16 Bán Hàng Chuẩn Studio</span><span class="pkg-price">199.000đ</span></button>
-        <button class="pkg" type="button" data-pkg="weekly_5pack"><span class="pkg-name">Gói 5 Video / Tuần Cho Cửa Hàng</span><span class="pkg-price">790.000đ</span></button>
-      </div>
-      <form id="orderForm">
-        <label for="shopName">Tên cửa hàng / thương hiệu</label>
-        <input id="shopName" type="text" maxlength="80" placeholder="Ví dụ: Tiệm Trà Mộc Sài Gòn" required />
-        <label for="contactInfo">Số Zalo hoặc Facebook liên hệ</label>
-        <input id="contactInfo" type="text" maxlength="80" placeholder="Ví dụ: 09xx xxx xxx" required />
-        <label for="productDesc">Mô tả ngắn sản phẩm bạn muốn làm video</label>
-        <textarea id="productDesc" rows="3" maxlength="500" placeholder="Sản phẩm là gì, giá bao nhiêu, điểm nổi bật nhất..." required></textarea>
-        <button class="submit-btn" id="submitBtn" type="submit">Gửi yêu cầu ngay</button>
+      <form id="feedbackForm">
+        <label for="shopName">Tên của bạn hoặc kênh</label>
+        <input id="shopName" type="text" maxlength="80" placeholder="Ví dụ: Minh Anh" required />
+        <label for="contactInfo">Zalo / Email nhận thông báo (tùy chọn)</label>
+        <input id="contactInfo" type="text" maxlength="80" placeholder="Ví dụ: email hoặc số liên hệ" required />
+        <label for="topicChoice">Bạn muốn Cineva ra thêm nội dung nào?</label>
+        <select id="topicChoice">
+          <option value="ip_series">Hoạt hình trinh thám / Tháp 100 Tầng</option>
+          <option value="tech_tutorial">Hướng dẫn công cụ miễn phí dễ hiểu</option>
+          <option value="cinema_showcase">Video quảng cáo / VFX chất lượng cao</option>
+        </select>
+        <label for="productDesc">Góp ý ngắn của bạn</label>
+        <textarea id="productDesc" rows="3" maxlength="500" placeholder="Điểm bạn thích, chưa thích hoặc ý tưởng bạn muốn xem thử..." required></textarea>
+        <button class="submit-btn" id="submitBtn" type="submit">Gửi góp ý thử nghiệm</button>
       </form>
       <div class="msg" id="resultMsg"></div>
     </div>
-    <p class="foot">Cineva không nhận nội dung vi phạm pháp luật hoặc cam kết thu nhập ảo.<br/><a href="../go/">← Xem tài nguyên &amp; dịch vụ</a> · <a href="../showcase/">Xem video mẫu</a></p>
+    <p class="foot"><a href="../go/">← Xem hub tài nguyên</a> · <a href="../showcase/">Xem video mẫu</a></p>
   </div>
   <script>
-    let selectedPkg = "demo_free";
     const qs = new URLSearchParams(window.location.search);
     const refCode = qs.get("ref") || qs.get("utm_content") || "";
-    const prePkg = qs.get("pkg") || "";
-    if (prePkg) {
-      const btn = document.querySelector('.pkg[data-pkg="' + prePkg + '"]');
-      if (btn) {
-        document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        selectedPkg = prePkg;
-      }
-    }
-    document.querySelectorAll(".pkg").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        selectedPkg = btn.getAttribute("data-pkg") || "demo_free";
-      });
-    });
     function showMsg(text, cls) {
       const el = document.getElementById("resultMsg");
       el.className = "msg " + cls;
       el.textContent = text;
     }
-    document.getElementById("orderForm").addEventListener("submit", async function(ev) {
+    document.getElementById("feedbackForm").addEventListener("submit", async function(ev) {
       ev.preventDefault();
       const btn = document.getElementById("submitBtn");
-      const shop = document.getElementById("shopName").value.trim();
+      const name = document.getElementById("shopName").value.trim();
       const contact = document.getElementById("contactInfo").value.trim();
-      const desc = document.getElementById("productDesc").value.trim();
+      const topic = document.getElementById("topicChoice").value;
+      const desc = "[" + topic + "] " + document.getElementById("productDesc").value.trim();
       btn.disabled = true;
-      btn.textContent = "Đang gửi yêu cầu…";
+      btn.textContent = "Đang gửi góp ý…";
       try {
         const stResp = await fetch("../pack/director_state.json?t=" + Date.now(), { cache: "no-store" });
         const st = await stResp.json();
         const ep = String((st && st.endpoint_url) || "").replace(/\/+$/, "");
-        if (!ep) throw new Error("Hệ thống nhận đơn đang bảo trì ít phút, vui lòng thử lại sau.");
+        if (!ep) throw new Error("Kênh góp ý đang tạm bảo trì, vui lòng thử lại sau.");
         const resp = await fetch(ep + "/api/public/order", {
           method: "POST",
           headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: JSON.stringify({ shop_name: shop, contact: contact, product_desc: desc, package_id: selectedPkg, ref: refCode }),
+          body: JSON.stringify({ shop_name: name, contact: contact, product_desc: desc, package_id: "feedback_waitlist", ref: refCode }),
         });
         const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data.ok) throw new Error(data.message_vi || "Không gửi được yêu cầu, vui lòng thử lại.");
-        showMsg(data.message_vi || "Đã nhận yêu cầu! Cineva sẽ liên hệ sớm nhất.", "ok");
-        document.getElementById("orderForm").reset();
+        if (!resp.ok || !data.ok) throw new Error(data.message_vi || "Không gửi được góp ý, vui lòng thử lại.");
+        showMsg(data.message_vi || "Cảm ơn bạn đã góp ý cho Cineva!", "ok");
+        document.getElementById("feedbackForm").reset();
       } catch (err) {
-        showMsg(err && err.message ? err.message : "Không gửi được yêu cầu.", "warn");
+        showMsg(err && err.message ? err.message : "Không gửi được góp ý.", "warn");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Gửi yêu cầu ngay";
+        btn.textContent = "Gửi góp ý thử nghiệm";
       }
     });
   </script>
