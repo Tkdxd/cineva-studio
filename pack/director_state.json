@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:12:39+00:00",
+  "updated_at": "2027-01-01T12:13:23+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -12,7 +12,7 @@
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.9,
-    "llm_spent_today_usd": 0.0,
+    "llm_spent_today_usd": 0.00246,
     "llm_cap_daily_usd": 0.08,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
@@ -79,54 +79,54 @@
       "date_vn": "2027-01-01",
       "slot_vn": "12:00",
       "strategy_mode": "exploit",
-      "monetization_funnel": "b2b_service",
-      "monetization_label_vi": "Dịch vụ B2B",
-      "pillar": "tech_tool_money_practical",
-      "title": "Tạo Form Nhận Đơn & Góp Ý Khách Hàng 0đ Trong 60 Giây",
-      "tool_or_topic": "Tally.so — Tạo biểu mẫu nhận đơn hàng 0đ",
-      "hook_0_2s": "Mở ngay trang nhận đơn hàng sạch đẹp, không cần thuê lập trình viên!",
+      "monetization_funnel": "affiliate",
+      "monetization_label_vi": "Tiếp thị LK",
+      "pillar": "tech_tool_study_work",
+      "title": "Chụp ảnh sản phẩm bằng điện thoại — nền trắng sạch trong 30 giây, không cần máy ảnh xịn",
+      "tool_or_topic": "Canva miễn phí — xóa nền ảnh sản phẩm bằng điện thoại",
+      "hook_0_2s": "Bán hàng online mà ảnh nền lộn xộn là khách lướt qua ngay. Cách này 30 giây là xong.",
       "body_3_steps": [
-        "Mở tally.so bằng Gmail và tạo biểu mẫu mới",
-        "Gõ tên món, số điện thoại và ghi chú giao hàng",
-        "Bấm Xuất bản và dán link thẳng vào tiểu sử TikTok"
+        "Mở Canva miễn phí trên điện thoại, chọn ảnh chụp sản phẩm của bạn.",
+        "Bấm 'Xóa nền' — Canva tự tách sản phẩm ra khỏi nền rối.",
+        "Chọn nền trắng hoặc nền màu nhẹ, xuất ảnh về máy là dùng đăng bán được luôn."
       ],
-      "offer_cta": "Bạn muốn nhận mẫu form sẵn (1) hay xem cách làm video kéo khách về form (2)?",
-      "cta_url_ref": "https://tkdxd.github.io/cineva-studio/go/?ref=DIR_20270101_1200&funnel=b2b_service",
+      "offer_cta": "Lưu lại để dùng khi đăng sản phẩm mới. Link Canva miễn phí để ở phần giới thiệu.",
+      "cta_url_ref": "https://tkdxd.github.io/cineva-studio/go/?ref=DIR_20270101_1200&funnel=affiliate",
       "production_engine": "hyperframes_0usd",
       "estimated_gpu_usd": 0.0,
-      "hypothesis": "Chủ shop nhỏ cần công cụ nhận đơn gọn sẽ lưu bài và bấm link dịch vụ Cineva.",
-      "expected_kpi": ">= 250 views, >= 5% like hoặc >= 1 click/comment",
-      "rationale_vi": "Phương án dự phòng hợp pháp, đánh thẳng nhu cầu bán hàng thực tế ($0 GPU).",
+      "hypothesis": "Chủ shop nhỏ không rành công nghệ cần ảnh sản phẩm sạch để tăng đơn; hướng dẫn Canva xóa nền bằng điện thoại dễ làm theo, tạo lưu và click link affiliate.",
+      "expected_kpi": "≥250 views, ≥15 lưu, ≥3 click link affiliate",
+      "rationale_vi": "Tận dụng định dạng 'công cụ miễn phí nền sáng' đang thắng (Napkin 193v, NotebookLM 179v), nhưng chuyển sang nhu cầu bán hàng thực tế của chủ shop — dễ kéo affiliate và không trùng chủ đề đã đăng.",
       "status": "auto_approved",
       "legal_verified": true,
-      "created_at": "2027-01-01T12:12:39+00:00"
+      "created_at": "2027-01-01T12:13:23+00:00"
     },
     {
       "brief_id": "DIR_20270101_1945",
       "date_vn": "2027-01-01",
       "slot_vn": "19:45",
       "strategy_mode": "exploit",
-      "monetization_funnel": "affiliate",
-      "monetization_label_vi": "Tiếp thị LK",
-      "pillar": "tech_tool_study_work",
-      "title": "Biến Lịch Điện Thoại Thành Trợ Lý Nhắc Việc & Chốt Đơn 0đ",
-      "tool_or_topic": "Google Calendar + Tasks — Lịch làm việc tự nhắc",
-      "hook_0_2s": "Đừng ghi việc ra giấy rồi quên — xem lịch tự nhắc từng đầu việc gọn nhẹ!",
+      "monetization_funnel": "b2b_service",
+      "monetization_label_vi": "Dịch vụ B2B",
+      "pillar": "tech_tool_money_practical",
+      "title": "Chủ shop ơi, đừng tự quay video nữa — gửi ảnh sản phẩm, nhận video 9:16 trong 24 giờ",
+      "tool_or_topic": "Dịch vụ làm video ngắn Cineva cho chủ shop nhỏ",
+      "hook_0_2s": "Bạn có ảnh sản phẩm nhưng không có video để đăng bán? Đây là cách gọn nhất.",
       "body_3_steps": [
-        "Mở Lịch Google có sẵn trên điện thoại",
-        "Tạo lịch khung giờ lặp lại hàng ngày cho việc quan trọng",
-        "Bật nhắc trước 15 phút để không lỡ khách hay deadline"
+        "Chụp 3–5 ảnh sản phẩm bằng điện thoại, gửi qua tin nhắn cho Cineva.",
+        "Cineva dựng video dọc 9:16 có chữ, nhạc, hiệu ứng — không cần bạn biết dựng phim.",
+        "Nhận video trong 24 giờ, đăng ngay lên TikTok/Reels/Shopee để bán hàng."
       ],
-      "offer_cta": "Bạn hay quên lịch học/làm (1) hay quên lịch chăm khách (2)? Bình luận số nhé!",
-      "cta_url_ref": "https://tkdxd.github.io/cineva-studio/go/?ref=DIR_20270101_1945&funnel=affiliate",
+      "offer_cta": "Nhắn 'VIDEO' để nhận báo giá gói đầu tiên. Số lượng mỗi ngày có hạn.",
+      "cta_url_ref": "https://tkdxd.github.io/cineva-studio/go/?ref=DIR_20270101_1945&funnel=b2b_service",
       "production_engine": "hyperframes_0usd",
       "estimated_gpu_usd": 0.0,
-      "hypothesis": "Mẹo văn phòng gần gũi dễ xem hết 25s và kích thích lưu bài.",
-      "expected_kpi": ">= 250 views, >= 5% like hoặc >= 1 click/comment",
-      "rationale_vi": "Tối ưu chi phí 0đ, phù hợp người hoàn toàn không rành công nghệ.",
+      "hypothesis": "Chủ shop thiếu video ngắn sẽ nhắn tin hỏi gói; nội dung tập trung vào nỗi đau 'có ảnh mà không có video' tạo lead b2b chất lượng.",
+      "expected_kpi": "≥200 views, ≥5 tin nhắn hỏi giá, ≥1 lead b2b",
+      "rationale_vi": "Phễu b2b_service đang bật trọng số 0.3; dùng định dạng hướng dẫn ngắn gọn đang hiệu quả nhưng đổi mục tiêu sang thu lead dịch vụ, không trùng công cụ đã đăng.",
       "status": "auto_approved",
       "legal_verified": true,
-      "created_at": "2027-01-01T12:12:39+00:00"
+      "created_at": "2027-01-01T12:13:23+00:00"
     },
     {
       "brief_id": "DIR_20270101_2100",
@@ -136,24 +136,24 @@
       "monetization_funnel": "digital_template",
       "monetization_label_vi": "Tài liệu số",
       "pillar": "tech_myth_vs_fact_debate",
-      "title": "Thật Hay Xạo: Tạo Trang Đặt Hàng Bằng Google Forms Hay Tally Đẹp Hơn?",
-      "tool_or_topic": "So sánh Google Forms vs Tally cho người bán hàng nhỏ",
-      "hook_0_2s": "Cùng 1 phút tạo trang nhận đơn — bên nào nhìn chuyên nghiệp hơn?",
+      "title": "Thật hay xạo: 'Phải biết thiết kế mới bán được hàng online?' — Không đúng đâu",
+      "tool_or_topic": "Bộ mẫu đăng bài bán hàng có sẵn cho người không rành thiết kế",
+      "hook_0_2s": "Nhiều người nghĩ không biết thiết kế thì không bán online được. Sai nhé.",
       "body_3_steps": [
-        "So giao diện nhập thông tin trên màn hình điện thoại",
-        "So tốc độ xuất danh sách khách vào bảng tính",
-        "Nói rõ giới hạn bản miễn phí của cả hai công cụ"
+        "Sự thật: khách mua vì ảnh rõ, chữ dễ đọc, giá rõ — không cần đẹp như studio.",
+        "Bạn chỉ cần một bộ mẫu có sẵn: thay ảnh, thay giá, thay tên sản phẩm là xong.",
+        "Dùng đúng mẫu giúp bài đăng gọn gàng, khách tin hơn và chốt đơn nhanh hơn."
       ],
-      "offer_cta": "Bạn chọn Google Forms quen thuộc (1) hay Tally gọn đẹp (2)?",
+      "offer_cta": "Bình luận 'MẪU' để nhận bộ mẫu đăng bài giá 49k dùng ngay.",
       "cta_url_ref": "https://tkdxd.github.io/cineva-studio/go/?ref=DIR_20270101_2100&funnel=digital_template",
       "production_engine": "hyperframes_0usd",
       "estimated_gpu_usd": 0.0,
-      "hypothesis": "So sánh 2 lựa chọn rõ ràng giúp tăng bình luận và tỷ lệ xem lại.",
-      "expected_kpi": ">= 250 views, >= 5% like hoặc >= 1 click/comment",
-      "rationale_vi": "Format tranh luận 2 chiều giúp phá rào cản 0% bình luận hiện tại.",
+      "hypothesis": "Góc 'thật hay xạo' về nỗi sợ thiết kế tạo tranh luận và bình luận; bộ mẫu giá thấp dễ chốt cho người không rành công nghệ.",
+      "expected_kpi": "≥180 views, ≥8 bình luận, ≥2 đơn mẫu 49k",
+      "rationale_vi": "Slot explore thử nghiệm góc kiếm tiền bằng tài liệu số giá thấp, kết hợp định dạng tranh luận 'Thật hay xạo' đã từng có tín hiệu, nhưng chủ đề mới hoàn toàn và không dùng từ kỹ thuật.",
       "status": "auto_approved",
       "legal_verified": true,
-      "created_at": "2027-01-01T12:12:39+00:00"
+      "created_at": "2027-01-01T12:13:23+00:00"
     }
   ],
   "proposals": [
@@ -161,10 +161,10 @@
       "id": "plan_2027-01-01",
       "kind": "daily_plan",
       "title": "Kế hoạch 3 video · 2027-01-01",
-      "summary": "Tạm dùng kế hoạch dự phòng an toàn (lỗi LLM: Expecting ':' delimiter: line 1 column 907 (char 906)).",
+      "summary": "Hôm nay 3 video: 12:00 hướng dẫn Canva xóa nền ảnh sản phẩm để kéo affiliate; 19:45 mời chủ shop gửi ảnh nhận video 9:16 trong 24h để thu lead b2b; 21:00 thử nghiệm góc 'Thật hay xạo' về thiết kế bán hàng để bán bộ mẫu 49k. Cả 3 đều dùng máy 0đ, không trùng chủ đề đã đăng, cuối video có câu hỏi chọn 1 hoặc 2 để kéo bìn",
       "action": "approve_plan",
       "status": "pending",
-      "created_at": "2027-01-01T12:12:39+00:00"
+      "created_at": "2027-01-01T12:13:23+00:00"
     }
   ],
   "recent_decisions": [],
@@ -192,6 +192,16 @@
       "role": "director",
       "text": "Tạm dùng kế hoạch dự phòng an toàn (lỗi LLM: Expecting ':' delimiter: line 1 column 907 (char 906)).",
       "ts": "2027-01-01T12:12:39+00:00",
+      "meta": {
+        "kind": "morning_council",
+        "date_vn": "2027-01-01"
+      }
+    },
+    {
+      "id": "director_20270101121323_2",
+      "role": "director",
+      "text": "Hôm nay 3 video: 12:00 hướng dẫn Canva xóa nền ảnh sản phẩm để kéo affiliate; 19:45 mời chủ shop gửi ảnh nhận video 9:16 trong 24h để thu lead b2b; 21:00 thử nghiệm góc 'Thật hay xạo' về thiết kế bán hàng để bán bộ mẫu 49k. Cả 3 đều dùng máy 0đ, không trùng chủ đề đã đăng, cuối video có câu hỏi chọn 1 hoặc 2 để kéo bình luận.",
+      "ts": "2027-01-01T12:13:23+00:00",
       "meta": {
         "kind": "morning_council",
         "date_vn": "2027-01-01"
