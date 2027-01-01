@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:38:08+00:00",
+  "updated_at": "2027-01-01T12:38:19+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
   "endpoint_url": "https://oecd-log-interesting-provision.trycloudflare.com",
   "budget": {
     "date_utc": "2027-01-01",
-    "mode": "validation_probe",
-    "mode_label_vi": "Thăm dò có kiểm soát",
+    "mode": "lean_zero_gpu",
+    "mode_label_vi": "Tiết kiệm tối đa ($0 GPU)",
     "llm_provider": "deepseek",
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
@@ -16,14 +16,14 @@
     "llm_spent_today_usd": 0.03122,
     "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
-    "gpu_target_daily_usd": 0.5,
+    "gpu_target_daily_usd": 0.0,
     "gpu_hard_cap_daily_usd": 2.0,
     "total_revenue_vnd": 0,
-    "total_leads": 1,
+    "total_leads": 0,
     "total_clicks": 0,
     "tier1_video_count": 0,
     "tier2_video_count": 0,
-    "estimated_roi_note_vi": "Có khách tiềm năng hoặc video vượt Tier-1 — mở hạn mức nhỏ $0.50 GPU/ngày cho cảnh đắt giá."
+    "estimated_roi_note_vi": "Giai đoạn tạo dòng tiền đầu tiên: ưu tiên 100% dựng 0đ trên máy (HyperFrames) để tối ưu biên lợi nhuận."
   },
   "strategy": {
     "explore_ratio_pct": 30,
@@ -49,7 +49,7 @@
         "enabled": true,
         "weight_pct": 30,
         "revenue_vnd": 0,
-        "leads": 1,
+        "leads": 0,
         "orders": 0
       },
       {
@@ -172,7 +172,7 @@
   "monetization": {
     "totals": {
       "revenue_vnd": 0,
-      "leads": 1,
+      "leads": 0,
       "clicks": 0,
       "orders": 0,
       "gpu_spend_usd": 0.0,
@@ -288,24 +288,9 @@
     ]
   },
   "b2b_orders": {
-    "total": 1,
-    "new_count": 1,
-    "items": [
-      {
-        "id": "ORD_1798807087",
-        "created_at": "2027-01-01T12:38:07+00:00",
-        "date_vn": "2027-01-01",
-        "shop_name": "Test Trà Mộc (E2E)",
-        "contact": "***777",
-        "package_id": "single_9x16",
-        "package_label_vi": "1 Video 9:16 Bán Hàng Chuẩn Studio",
-        "price_vnd": 199000,
-        "product_desc": "Trà ô long rang mộc đóng túi 250g, pha lạnh giải nhiệt mùa hè.",
-        "status": "new",
-        "draft_script_vi": "",
-        "reply_quote_vi": ""
-      }
-    ]
+    "total": 0,
+    "new_count": 0,
+    "items": []
   },
   "multiplatform": {
     "youtube_connected": false,
@@ -380,16 +365,6 @@
       "meta": {
         "kind": "mission_result",
         "mission_id": "MSN_1798807031"
-      }
-    },
-    {
-      "id": "director_20270101123807_8",
-      "role": "director",
-      "text": "Có khách mới đặt gói 1 Video 9:16 Bán Hàng Chuẩn Studio từ shop **Test Trà Mộc (E2E)**! Đã soạn sẵn kịch bản 30s & tin nhắn báo giá trong mục Khách đặt dịch vụ B2B.",
-      "ts": "2027-01-01T12:38:07+00:00",
-      "meta": {
-        "kind": "b2b_order",
-        "order_id": "ORD_1798807087"
       }
     }
   ],
