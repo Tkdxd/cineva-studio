@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2027-01-02T06:28:33+00:00",
+  "updated_at": "2027-01-02T06:28:37+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -407,6 +407,12 @@
       "role": "director",
       "text": "Đã chốt duyệt kế hoạch 3 video hôm nay! Lịch sản xuất 06:30 / 10:30 sẽ chạy đúng các ý tưởng này.",
       "ts": "2027-01-02T06:28:32+00:00"
+    },
+    {
+      "id": "director_20270102062833_11",
+      "role": "director",
+      "text": "Đã chốt duyệt kế hoạch 3 video hôm nay! Lịch sản xuất 06:30 / 10:30 sẽ chạy đúng các ý tưởng này.",
+      "ts": "2027-01-02T06:28:33+00:00"
     }
   ],
   "schedule_labels_vi": {
