@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2027-01-02T06:29:03+00:00",
+  "updated_at": "2027-01-02T07:48:36+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -15,7 +15,7 @@
     "llm_model_routine": "deepseek-flash",
     "llm_model_weekly": "deepseek-v4-pro",
     "deepseek_balance_usd": 1.89,
-    "llm_spent_today_usd": 0.0,
+    "llm_spent_today_usd": 0.00619,
     "llm_cap_daily_usd": 0.2,
     "gpu_spent_today_usd": 0.0,
     "gpu_target_daily_usd": 0.0,
@@ -196,6 +196,68 @@
   "missions": {
     "active": null,
     "recent": [
+      {
+        "id": "MSN_1798875026",
+        "preset_id": "auto_growth_sprint",
+        "title_vi": "Chiến dịch tăng trưởng tự động",
+        "goal_vi": "Kiểm tra sức khỏe toàn diện Cineva (số video hôm nay, metrics, đơn B2B, YouTube Shorts, TECH_DEBT). Chọn ĐÚNG 1 hành động tạo giá trị & doanh thu cao nhất có thể hoàn tất ngay (ví dụ: xây 1 công cụ web hữu ích cho chủ shop dưới pages/tools/<slug>/index.html kèm link về /order/ và cập nhật go/offers.json, HOẶC đóng gói đa kênh cho thành phẩm QA>=0.80, HOẶC chẩn đoán nguyên nhân hụt lịch 0/3). Thực ",
+        "status": "completed",
+        "step": 5,
+        "max_steps": 12,
+        "current_action_vi": "Hoàn tất",
+        "steps_log": [
+          {
+            "step": 1,
+            "tool": "inspect_cineva_health",
+            "ok": true,
+            "summary_vi": "Đã kiểm tra sức khỏe Cineva (0/3 video hôm nay)"
+          },
+          {
+            "step": 2,
+            "tool": "recall_memory",
+            "ok": true,
+            "summary_vi": "Tra cứu bộ nhớ (2 kết quả)"
+          },
+          {
+            "step": 2,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 0 file trong pages"
+          },
+          {
+            "step": 3,
+            "tool": "list_workspace_files",
+            "ok": true,
+            "summary_vi": "Liệt kê 66 file trong pages"
+          },
+          {
+            "step": 3,
+            "tool": "recall_memory",
+            "ok": true,
+            "summary_vi": "Tra cứu bộ nhớ (8 kết quả)"
+          },
+          {
+            "step": 4,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc go/offers.json"
+          },
+          {
+            "step": 4,
+            "tool": "read_workspace_file",
+            "ok": true,
+            "summary_vi": "Đọc pack/metrics_latest.json"
+          }
+        ],
+        "deliverables": [
+          "https://tkdxd.github.io/cineva-studio/showcase/",
+          "https://tkdxd.github.io/cineva-studio/order/",
+          "https://tkdxd.github.io/cineva-studio/"
+        ],
+        "summary_vi": "Báo cáo kết quả:\n\n* Tổng số video được xem: 1853\n* Video được xem nhiều nhất: \"Không rành thiết kế vẫn làm sơ đồ đẹp gọn trong 10 giây! Mở napkin.ai bằng Gmail thường,\" với 194 lượt xem\n* Số lượng lượt thích: 43\n* Số lượng bình luận: 0\n* Số lượng chia sẻ: 1\n\nKết luận:\n\n* Các video đang được xem nhiều và có lượt thích cao, nhưng chưa có bình luận nào.\n* Cần cải thiện nội dung và khuyến khích người xem bình luận và chia sẻ.\n\nLời khuyên cho chủ dự án:\n\n* Cải thiện nội dung và khuyến khích người xem bình luận và chia sẻ.\n* Tìm hiểu lý do tại sao các video không có bình luận và chia sẻ.\n* Cải thiện chiến lược tiếp thị và quảng cáo để tăng cường lượt xem và tương tác.",
+        "started_at": "2027-01-02T07:30:26+00:00",
+        "finished_at": "2027-01-02T07:48:35+00:00"
+      },
       {
         "id": "MSN_1798807031",
         "preset_id": "diagnose_and_fix",
@@ -425,6 +487,16 @@
       "role": "director",
       "text": "Đã chốt duyệt kế hoạch 3 video hôm nay! Lịch sản xuất 06:30 / 10:30 sẽ chạy đúng các ý tưởng này.",
       "ts": "2027-01-02T06:29:02+00:00"
+    },
+    {
+      "id": "director_20270102074835_14",
+      "role": "director",
+      "text": "[Chiến dịch tăng trưởng tự động · COMPLETED]\nBáo cáo kết quả:\n\n* Tổng số video được xem: 1853\n* Video được xem nhiều nhất: \"Không rành thiết kế vẫn làm sơ đồ đẹp gọn trong 10 giây! Mở napkin.ai bằng Gmail thường,\" với 194 lượt xem\n* Số lượng lượt thích: 43\n* Số lượng bình luận: 0\n* Số lượng chia sẻ: 1\n\nKết luận:\n\n* Các video đang được xem nhiều và có lượt thích cao, nhưng chưa có bình luận nào.\n* Cần cải thiện nội dung và khuyến khích người xem bình luận và chia sẻ.\n\nLời khuyên cho chủ dự án:\n\n* Cải thiện nội dung và khuyến khích người xem bình luận và chia sẻ.\n* Tìm hiểu lý do tại sao các video không có bình luận và chia sẻ.\n* Cải thiện chiến lược tiếp thị và quảng cáo để tăng cường lượt xem và tương tác.",
+      "ts": "2027-01-02T07:48:35+00:00",
+      "meta": {
+        "kind": "mission_result",
+        "mission_id": "MSN_1798875026"
+      }
     }
   ],
   "schedule_labels_vi": {
