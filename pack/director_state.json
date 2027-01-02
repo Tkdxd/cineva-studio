@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2027-01-02T03:39:53+00:00",
+  "updated_at": "2027-01-02T06:28:33+00:00",
   "agent_name": "Giám đốc AI Cineva",
   "agent_status": "active",
   "active_date_vn": "2027-01-01",
@@ -103,7 +103,7 @@
       "hypothesis": "Chủ shop nhỏ không rành công nghệ cần ảnh sản phẩm sạch để tăng đơn; hướng dẫn Canva xóa nền bằng điện thoại dễ làm theo, tạo lưu và click link affiliate.",
       "expected_kpi": "≥250 views, ≥15 lưu, ≥3 click link affiliate",
       "rationale_vi": "Tận dụng định dạng 'công cụ miễn phí nền sáng' đang thắng (Napkin 193v, NotebookLM 179v), nhưng chuyển sang nhu cầu bán hàng thực tế của chủ shop — dễ kéo affiliate và không trùng chủ đề đã đăng.",
-      "status": "auto_approved",
+      "status": "approved",
       "legal_verified": true,
       "created_at": "2027-01-01T12:13:23+00:00"
     },
@@ -130,7 +130,7 @@
       "hypothesis": "Chủ shop thiếu video ngắn sẽ nhắn tin hỏi gói; nội dung tập trung vào nỗi đau 'có ảnh mà không có video' tạo lead b2b chất lượng.",
       "expected_kpi": "≥200 views, ≥5 tin nhắn hỏi giá, ≥1 lead b2b",
       "rationale_vi": "Phễu b2b_service đang bật trọng số 0.3; dùng định dạng hướng dẫn ngắn gọn đang hiệu quả nhưng đổi mục tiêu sang thu lead dịch vụ, không trùng công cụ đã đăng.",
-      "status": "auto_approved",
+      "status": "approved",
       "legal_verified": true,
       "created_at": "2027-01-01T12:13:23+00:00"
     },
@@ -157,7 +157,7 @@
       "hypothesis": "Góc 'thật hay xạo' về nỗi sợ thiết kế tạo tranh luận và bình luận; bộ mẫu giá thấp dễ chốt cho người không rành công nghệ.",
       "expected_kpi": "≥180 views, ≥8 bình luận, ≥2 đơn mẫu 49k",
       "rationale_vi": "Slot explore thử nghiệm góc kiếm tiền bằng tài liệu số giá thấp, kết hợp định dạng tranh luận 'Thật hay xạo' đã từng có tín hiệu, nhưng chủ đề mới hoàn toàn và không dùng từ kỹ thuật.",
-      "status": "auto_approved",
+      "status": "approved",
       "legal_verified": true,
       "created_at": "2027-01-01T12:13:23+00:00"
     }
@@ -169,7 +169,7 @@
       "title": "Kế hoạch 3 video · 2027-01-01",
       "summary": "Hôm nay 3 video: 12:00 hướng dẫn Canva xóa nền ảnh sản phẩm để kéo affiliate; 19:45 mời chủ shop gửi ảnh nhận video 9:16 trong 24h để thu lead b2b; 21:00 thử nghiệm góc 'Thật hay xạo' về thiết kế bán hàng để bán bộ mẫu 49k. Cả 3 đều dùng máy 0đ, không trùng chủ đề đã đăng, cuối video có câu hỏi chọn 1 hoặc 2 để kéo bìn",
       "action": "approve_plan",
-      "status": "pending",
+      "status": "approved",
       "created_at": "2027-01-01T12:13:23+00:00"
     }
   ],
@@ -395,6 +395,18 @@
       "meta": {
         "kind": "nightly_review"
       }
+    },
+    {
+      "id": "director_20270102062832_9",
+      "role": "director",
+      "text": "Đã chốt duyệt kế hoạch 3 video hôm nay! Lịch sản xuất 06:30 / 10:30 sẽ chạy đúng các ý tưởng này.",
+      "ts": "2027-01-02T06:28:32+00:00"
+    },
+    {
+      "id": "director_20270102062832_10",
+      "role": "director",
+      "text": "Đã chốt duyệt kế hoạch 3 video hôm nay! Lịch sản xuất 06:30 / 10:30 sẽ chạy đúng các ý tưởng này.",
+      "ts": "2027-01-02T06:28:32+00:00"
     }
   ],
   "schedule_labels_vi": {
